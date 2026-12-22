@@ -1,0 +1,10 @@
+Optimizer,Scheduler,Val_MAE,Test_MAE
+adamw,constant,763.3,598.2
+adamw,cosine,768.3,574.7
+adamw,plateau,771.3,568.9
+adam,constant,742.9,581.0
+adam,cosine,765.9,576.2
+adam,plateau,760.5,577.5
+sgd,constant,765.9,595.5
+sgd,cosine,767.8,599.4
+sgd,plateau,765.9,595.5

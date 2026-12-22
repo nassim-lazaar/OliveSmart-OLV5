@@ -1,0 +1,16 @@
+{
+  "ResMLP_vs_BaselineMLP": {
+    "delta_MAE": -98.61,
+    "CI95_low": -202.21,
+    "CI95_high": -15.53,
+    "p_value": 0.013,
+    "n_boot": 2000
+  },
+  "AttnBiGRU_vs_BaselineMLP": {
+    "delta_MAE": -125.68,
+    "CI95_low": -232.56,
+    "CI95_high": -35.74,
+    "p_value": 0.006,
+    "n_boot": 2000
+  }
+}

@@ -1,0 +1,11 @@
+Critere,Sous_groupe,n,MAE_BaseMLP,MAE_ResMLP,Bias_ResMLP
+region,Ameriques/Autres,44,720.9,646.5,56.9
+region,Europe du Sud,49,412.0,409.4,-70.4
+region,Maghreb,16,236.1,222.8,109.1
+region,Moyen-Orient,52,987.3,751.6,71.3
+flag,A,91,792.9,806.6,91.6
+flag,E,66,495.8,236.1,-90.7
+flag,X,4,537.3,540.4,540.4
+SPI6_regime,Sec sévère (<-1),41,531.2,648.2,153.9
+SPI6_regime,Modéré (-1..0),45,847.3,735.1,71.5
+SPI6_regime,Normal/Humide (>=0),75,628.2,419.9,-66.9

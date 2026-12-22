@@ -57,14 +57,14 @@ const PREFERRED_MODEL_ORDER = [
           </div>
 
           @if (isSyntheticDisaggregation()) {
-            <div class="banner banner-warn" style="margin-top: 14px;">
-              <strong>Note méthodologique (intégrité des données) :</strong>
-              <span>
+            <div class="banner banner-warn method-note" style="margin-top: 14px;">
+              <p class="method-note-text">
+                <strong class="method-note-label">Note méthodologique (intégrité des données)&nbsp;:</strong>
                 {{
                   r.data_source_note ||
-                    'Les observations par parcelle intègrent une désagrégation synthétique calibrée à partir des statistiques régionales marocaines et des séries météo NASA POWER réelles. Les métriques inter-région doivent être interprétées avec cette réserve.'
+                    'Track B (banc opérationnel parcellaire marocain) : les métriques de ce tableau reflètent une désagrégation semi-synthétique calibrée avec NASA POWER en direct (timeout 3 s + fallback) et proxies agronomiques déterministes S2/WaPOR. Le benchmark scientifique Track A (notebook M1–M8) repose à 100 % sur des données réelles FAOSTAT QCL (45 pays, 1967–2024) + NASA POWER (6 bassins marocains pondérés, 1981–2025) avec ResMLP, Attn-BiGRU, 1D-TCN, CQR 90 % et SHAP.'
                 }}
-              </span>
+              </p>
             </div>
           }
 
@@ -253,6 +253,19 @@ const PREFERRED_MODEL_ORDER = [
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .method-note {
+      display: block;
+    }
+
+    .method-note-text {
+      margin: 0;
+    }
+
+    .method-note-label {
+      white-space: nowrap;
+      margin-right: 4px;
     }
 
     .champ-star {

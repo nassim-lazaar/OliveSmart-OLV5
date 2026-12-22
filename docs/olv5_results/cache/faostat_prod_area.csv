@@ -1,0 +1,4835 @@
+country,year,element,value,flag
+Afghanistan,1961,area_ha,600.0,E
+Afghanistan,1962,area_ha,600.0,E
+Afghanistan,1963,area_ha,600.0,E
+Afghanistan,1964,area_ha,600.0,E
+Afghanistan,1965,area_ha,600.0,E
+Afghanistan,1966,area_ha,600.0,E
+Afghanistan,1967,area_ha,600.0,E
+Afghanistan,1968,area_ha,600.0,E
+Afghanistan,1969,area_ha,600.0,E
+Afghanistan,1970,area_ha,600.0,E
+Afghanistan,1971,area_ha,600.0,E
+Afghanistan,1972,area_ha,600.0,E
+Afghanistan,1973,area_ha,600.0,E
+Afghanistan,1974,area_ha,600.0,E
+Afghanistan,1975,area_ha,600.0,E
+Afghanistan,1976,area_ha,600.0,E
+Afghanistan,1977,area_ha,600.0,E
+Afghanistan,1978,area_ha,623.0,A
+Afghanistan,1979,area_ha,800.0,E
+Afghanistan,1980,area_ha,1000.0,E
+Afghanistan,1981,area_ha,1200.0,E
+Afghanistan,1982,area_ha,1250.0,E
+Afghanistan,1983,area_ha,1300.0,E
+Afghanistan,1984,area_ha,1385.0,A
+Afghanistan,1985,area_ha,1385.0,A
+Afghanistan,1986,area_ha,1385.0,A
+Afghanistan,1987,area_ha,1300.0,E
+Afghanistan,1988,area_ha,1300.0,E
+Afghanistan,1989,area_ha,1300.0,E
+Afghanistan,1990,area_ha,1420.0,E
+Afghanistan,1991,area_ha,1300.0,A
+Afghanistan,1992,area_ha,1300.0,A
+Afghanistan,1993,area_ha,1300.0,A
+Afghanistan,1994,area_ha,1300.0,A
+Afghanistan,1995,area_ha,1300.0,A
+Afghanistan,1996,area_ha,1300.0,A
+Afghanistan,1997,area_ha,1300.0,A
+Afghanistan,1998,area_ha,1300.0,A
+Afghanistan,1999,area_ha,1300.0,A
+Afghanistan,2000,area_ha,1300.0,A
+Afghanistan,2001,area_ha,1300.0,A
+Afghanistan,2002,area_ha,1300.0,A
+Afghanistan,2003,area_ha,2400.0,A
+Afghanistan,2004,area_ha,1000.0,A
+Afghanistan,2005,area_ha,1105.0,A
+Afghanistan,2006,area_ha,2300.0,A
+Afghanistan,2007,area_ha,2300.0,A
+Afghanistan,2008,area_ha,2300.0,A
+Afghanistan,2009,area_ha,2000.0,A
+Afghanistan,2010,area_ha,2200.0,A
+Afghanistan,2011,area_ha,2200.0,A
+Afghanistan,2012,area_ha,2200.0,A
+Afghanistan,2013,area_ha,2200.0,A
+Afghanistan,2014,area_ha,2200.0,A
+Afghanistan,2015,area_ha,2200.0,A
+Afghanistan,2016,area_ha,2200.0,A
+Afghanistan,2017,area_ha,2209.0,I
+Afghanistan,2018,area_ha,2208.0,I
+Afghanistan,2019,area_ha,2206.0,I
+Afghanistan,2020,area_ha,2163.0,I
+Afghanistan,2021,area_ha,2192.0,E
+Afghanistan,2022,area_ha,2187.0,E
+Afghanistan,2023,area_ha,2181.0,E
+Afghanistan,2024,area_ha,2187.0,E
+Afghanistan,1961,production_t,1000.0,E
+Afghanistan,1962,production_t,1100.0,E
+Afghanistan,1963,production_t,1000.0,E
+Afghanistan,1964,production_t,1100.0,E
+Afghanistan,1965,production_t,1000.0,E
+Afghanistan,1966,production_t,1100.0,E
+Afghanistan,1967,production_t,1000.0,E
+Afghanistan,1968,production_t,1200.0,E
+Afghanistan,1969,production_t,1000.0,E
+Afghanistan,1970,production_t,1200.0,E
+Afghanistan,1971,production_t,1000.0,E
+Afghanistan,1972,production_t,1200.0,E
+Afghanistan,1973,production_t,1000.0,E
+Afghanistan,1974,production_t,1300.0,E
+Afghanistan,1975,production_t,1000.0,E
+Afghanistan,1976,production_t,1336.0,A
+Afghanistan,1977,production_t,1375.0,A
+Afghanistan,1978,production_t,1319.0,A
+Afghanistan,1979,production_t,900.0,E
+Afghanistan,1980,production_t,1170.0,A
+Afghanistan,1981,production_t,1000.0,E
+Afghanistan,1982,production_t,800.0,E
+Afghanistan,1983,production_t,500.0,E
+Afghanistan,1984,production_t,194.0,A
+Afghanistan,1985,production_t,803.0,A
+Afghanistan,1986,production_t,2001.0,A
+Afghanistan,1987,production_t,900.0,E
+Afghanistan,1988,production_t,1070.0,A
+Afghanistan,1989,production_t,800.0,E
+Afghanistan,1990,production_t,1100.0,E
+Afghanistan,1991,production_t,900.0,A
+Afghanistan,1992,production_t,1100.0,A
+Afghanistan,1993,production_t,900.0,A
+Afghanistan,1994,production_t,1100.0,A
+Afghanistan,1995,production_t,900.0,A
+Afghanistan,1996,production_t,1100.0,A
+Afghanistan,1997,production_t,900.0,A
+Afghanistan,1998,production_t,1100.0,A
+Afghanistan,1999,production_t,900.0,A
+Afghanistan,2000,production_t,1100.0,A
+Afghanistan,2001,production_t,900.0,A
+Afghanistan,2002,production_t,1100.0,A
+Afghanistan,2003,production_t,2400.0,A
+Afghanistan,2004,production_t,2550.0,A
+Afghanistan,2005,production_t,2712.0,A
+Afghanistan,2006,production_t,1592.0,A
+Afghanistan,2007,production_t,1592.0,A
+Afghanistan,2008,production_t,5800.0,E
+Afghanistan,2009,production_t,9000.0,A
+Afghanistan,2010,production_t,7300.0,A
+Afghanistan,2011,production_t,6600.0,A
+Afghanistan,2012,production_t,6600.0,A
+Afghanistan,2013,production_t,6684.79,I
+Afghanistan,2014,production_t,6916.19,I
+Afghanistan,2015,production_t,7472.33,I
+Afghanistan,2016,production_t,8000.6,I
+Afghanistan,2017,production_t,7463.04,E
+Afghanistan,2018,production_t,7645.32,E
+Afghanistan,2019,production_t,7926.57,I
+Afghanistan,2020,production_t,7678.31,E
+Afghanistan,2021,production_t,7750.07,E
+Afghanistan,2022,production_t,7954.92,I
+Afghanistan,2023,production_t,8031.1,I
+Afghanistan,2024,production_t,7912.03,E
+Albania,1961,area_ha,18600.0,A
+Albania,1962,area_ha,19400.0,A
+Albania,1963,area_ha,21000.0,A
+Albania,1964,area_ha,22900.0,A
+Albania,1965,area_ha,25100.0,A
+Albania,1966,area_ha,26400.0,A
+Albania,1967,area_ha,29800.0,A
+Albania,1968,area_ha,31400.0,A
+Albania,1969,area_ha,32800.0,A
+Albania,1970,area_ha,36400.0,A
+Albania,1971,area_ha,36900.0,A
+Albania,1972,area_ha,37000.0,E
+Albania,1973,area_ha,39800.0,A
+Albania,1974,area_ha,40000.0,E
+Albania,1975,area_ha,40000.0,E
+Albania,1976,area_ha,42000.0,E
+Albania,1977,area_ha,44000.0,E
+Albania,1978,area_ha,43000.0,E
+Albania,1979,area_ha,42800.0,A
+Albania,1980,area_ha,43400.0,A
+Albania,1981,area_ha,43400.0,A
+Albania,1982,area_ha,43600.0,A
+Albania,1983,area_ha,43700.0,A
+Albania,1984,area_ha,30000.0,E
+Albania,1985,area_ha,44000.0,A
+Albania,1986,area_ha,44000.0,A
+Albania,1987,area_ha,44300.0,A
+Albania,1988,area_ha,44500.0,A
+Albania,1989,area_ha,44600.0,A
+Albania,1990,area_ha,45000.0,A
+Albania,1991,area_ha,45000.0,A
+Albania,1992,area_ha,45000.0,A
+Albania,1993,area_ha,45000.0,A
+Albania,1994,area_ha,45000.0,A
+Albania,1995,area_ha,45000.0,A
+Albania,1996,area_ha,44000.0,A
+Albania,1997,area_ha,44000.0,A
+Albania,1998,area_ha,44011.0,A
+Albania,1999,area_ha,43679.0,A
+Albania,2000,area_ha,32600.0,A
+Albania,2001,area_ha,26396.0,A
+Albania,2002,area_ha,28000.0,A
+Albania,2003,area_ha,33600.0,A
+Albania,2004,area_ha,33500.0,E
+Albania,2005,area_ha,28500.0,E
+Albania,2006,area_ha,35000.0,E
+Albania,2007,area_ha,25000.0,E
+Albania,2008,area_ha,45000.0,E
+Albania,2009,area_ha,40000.0,E
+Albania,2010,area_ha,34242.0,I
+Albania,2011,area_ha,29355.0,I
+Albania,2012,area_ha,36259.0,A
+Albania,2013,area_ha,37941.0,A
+Albania,2014,area_ha,39964.0,A
+Albania,2015,area_ha,41504.0,A
+Albania,2016,area_ha,38889.0,A
+Albania,2017,area_ha,45426.0,A
+Albania,2018,area_ha,46378.0,A
+Albania,2019,area_ha,47136.0,A
+Albania,2020,area_ha,48102.0,A
+Albania,2021,area_ha,48723.0,A
+Albania,2022,area_ha,49476.0,A
+Albania,2023,area_ha,50404.0,A
+Albania,2024,area_ha,51115.0,A
+Albania,1961,production_t,17800.0,E
+Albania,1962,production_t,27000.0,E
+Albania,1963,production_t,27200.0,E
+Albania,1964,production_t,48000.0,E
+Albania,1965,production_t,30000.0,E
+Albania,1966,production_t,32000.0,E
+Albania,1967,production_t,33000.0,E
+Albania,1968,production_t,34000.0,E
+Albania,1969,production_t,31000.0,E
+Albania,1970,production_t,20000.0,E
+Albania,1971,production_t,38000.0,E
+Albania,1972,production_t,40000.0,E
+Albania,1973,production_t,53000.0,E
+Albania,1974,production_t,47000.0,E
+Albania,1975,production_t,52000.0,E
+Albania,1976,production_t,42000.0,E
+Albania,1977,production_t,52000.0,E
+Albania,1978,production_t,38000.0,E
+Albania,1979,production_t,32000.0,E
+Albania,1980,production_t,26900.0,A
+Albania,1981,production_t,24000.0,A
+Albania,1982,production_t,17700.0,A
+Albania,1983,production_t,45000.0,A
+Albania,1984,production_t,25000.0,E
+Albania,1985,production_t,33400.0,A
+Albania,1986,production_t,17900.0,A
+Albania,1987,production_t,37700.0,A
+Albania,1988,production_t,23400.0,A
+Albania,1989,production_t,31100.0,A
+Albania,1990,production_t,10000.0,A
+Albania,1991,production_t,35300.0,A
+Albania,1992,production_t,20200.0,A
+Albania,1993,production_t,25300.0,A
+Albania,1994,production_t,30000.0,A
+Albania,1995,production_t,38763.0,A
+Albania,1996,production_t,27660.0,A
+Albania,1997,production_t,33347.0,A
+Albania,1998,production_t,46876.0,A
+Albania,1999,production_t,42012.0,A
+Albania,2000,production_t,36200.0,A
+Albania,2001,production_t,39600.0,A
+Albania,2002,production_t,27300.0,A
+Albania,2003,production_t,27933.0,A
+Albania,2004,production_t,58700.0,A
+Albania,2005,production_t,30200.0,A
+Albania,2006,production_t,40200.0,A
+Albania,2007,production_t,27600.0,A
+Albania,2008,production_t,56200.0,A
+Albania,2009,production_t,78000.0,A
+Albania,2010,production_t,70000.0,A
+Albania,2011,production_t,65400.0,A
+Albania,2012,production_t,108000.0,A
+Albania,2013,production_t,92000.0,A
+Albania,2014,production_t,98000.0,A
+Albania,2015,production_t,96000.05,A
+Albania,2016,production_t,99075.0,A
+Albania,2017,production_t,107830.0,A
+Albania,2018,production_t,117573.0,A
+Albania,2019,production_t,98313.0,A
+Albania,2020,production_t,131971.0,A
+Albania,2021,production_t,110164.5,A
+Albania,2022,production_t,157710.0,A
+Albania,2023,production_t,117618.05,A
+Albania,2024,production_t,146726.0,A
+Algeria,1961,area_ha,0.0,A
+Algeria,1962,area_ha,0.0,A
+Algeria,1963,area_ha,0.0,A
+Algeria,1964,area_ha,0.0,A
+Algeria,1965,area_ha,0.0,A
+Algeria,1966,area_ha,0.0,A
+Algeria,1967,area_ha,0.0,A
+Algeria,1968,area_ha,0.0,A
+Algeria,1969,area_ha,97260.0,A
+Algeria,1970,area_ha,98840.0,A
+Algeria,1971,area_ha,125090.0,A
+Algeria,1972,area_ha,146300.0,A
+Algeria,1973,area_ha,151130.0,A
+Algeria,1974,area_ha,166220.0,A
+Algeria,1975,area_ha,175910.0,A
+Algeria,1976,area_ha,184080.0,A
+Algeria,1977,area_ha,167020.0,A
+Algeria,1978,area_ha,171220.0,A
+Algeria,1979,area_ha,182180.0,A
+Algeria,1980,area_ha,179540.0,A
+Algeria,1981,area_ha,176370.0,A
+Algeria,1982,area_ha,176880.0,A
+Algeria,1983,area_ha,184260.0,A
+Algeria,1984,area_ha,161260.0,A
+Algeria,1985,area_ha,162740.0,A
+Algeria,1986,area_ha,164630.0,A
+Algeria,1987,area_ha,161680.0,A
+Algeria,1988,area_ha,161150.0,A
+Algeria,1989,area_ha,161500.0,A
+Algeria,1990,area_ha,170170.0,A
+Algeria,1991,area_ha,164520.0,A
+Algeria,1992,area_ha,164290.0,A
+Algeria,1993,area_ha,161380.0,A
+Algeria,1994,area_ha,161260.0,A
+Algeria,1995,area_ha,160780.0,A
+Algeria,1996,area_ha,165040.0,A
+Algeria,1997,area_ha,162840.0,A
+Algeria,1998,area_ha,165260.0,A
+Algeria,1999,area_ha,165600.0,A
+Algeria,2000,area_ha,168080.0,A
+Algeria,2001,area_ha,177220.0,A
+Algeria,2002,area_ha,190550.0,A
+Algeria,2003,area_ha,209730.0,A
+Algeria,2004,area_ha,226337.0,A
+Algeria,2005,area_ha,239352.0,A
+Algeria,2006,area_ha,263352.0,A
+Algeria,2007,area_ha,276253.0,A
+Algeria,2008,area_ha,282460.0,A
+Algeria,2009,area_ha,288442.0,A
+Algeria,2010,area_ha,294200.0,A
+Algeria,2011,area_ha,311930.0,A
+Algeria,2012,area_ha,328884.0,A
+Algeria,2013,area_ha,348196.0,A
+Algeria,2014,area_ha,383443.0,A
+Algeria,2015,area_ha,406571.0,A
+Algeria,2016,area_ha,423683.0,A
+Algeria,2017,area_ha,432959.0,A
+Algeria,2018,area_ha,431009.0,A
+Algeria,2019,area_ha,431506.0,A
+Algeria,2020,area_ha,438828.0,A
+Algeria,2021,area_ha,440008.0,A
+Algeria,2022,area_ha,470759.0,I
+Algeria,2023,area_ha,486141.0,I
+Algeria,2024,area_ha,474116.0,I
+Algeria,1961,production_t,160000.0,A
+Algeria,1962,production_t,143000.0,A
+Algeria,1963,production_t,148300.0,A
+Algeria,1964,production_t,148559.0,A
+Algeria,1965,production_t,153169.0,A
+Algeria,1966,production_t,143030.0,A
+Algeria,1967,production_t,138189.0,A
+Algeria,1968,production_t,171639.0,A
+Algeria,1969,production_t,118902.0,A
+Algeria,1970,production_t,137571.0,A
+Algeria,1971,production_t,167836.0,A
+Algeria,1972,production_t,171550.0,A
+Algeria,1973,production_t,119061.0,A
+Algeria,1974,production_t,172896.0,A
+Algeria,1975,production_t,197267.0,A
+Algeria,1976,production_t,221015.0,A
+Algeria,1977,production_t,116363.0,A
+Algeria,1978,production_t,88414.0,A
+Algeria,1979,production_t,156920.0,A
+Algeria,1980,production_t,103431.0,A
+Algeria,1981,production_t,213812.0,A
+Algeria,1982,production_t,143265.0,A
+Algeria,1983,production_t,135317.0,A
+Algeria,1984,production_t,102031.0,A
+Algeria,1985,production_t,159155.0,A
+Algeria,1986,production_t,201625.0,A
+Algeria,1987,production_t,168172.0,A
+Algeria,1988,production_t,142892.0,A
+Algeria,1989,production_t,92453.0,A
+Algeria,1990,production_t,177907.0,A
+Algeria,1991,production_t,87736.0,A
+Algeria,1992,production_t,265520.0,A
+Algeria,1993,production_t,206073.0,A
+Algeria,1994,production_t,170360.0,A
+Algeria,1995,production_t,130964.0,A
+Algeria,1996,production_t,313334.0,A
+Algeria,1997,production_t,319474.0,A
+Algeria,1998,production_t,124060.0,A
+Algeria,1999,production_t,363381.0,A
+Algeria,2000,production_t,217112.0,A
+Algeria,2001,production_t,200339.0,A
+Algeria,2002,production_t,191926.0,A
+Algeria,2003,production_t,167627.0,A
+Algeria,2004,production_t,468800.0,A
+Algeria,2005,production_t,316489.0,A
+Algeria,2006,production_t,264733.0,A
+Algeria,2007,production_t,208952.0,A
+Algeria,2008,production_t,254067.0,A
+Algeria,2009,production_t,475182.0,A
+Algeria,2010,production_t,311252.0,A
+Algeria,2011,production_t,610776.0,A
+Algeria,2012,production_t,393840.0,A
+Algeria,2013,production_t,578740.0,A
+Algeria,2014,production_t,482860.0,A
+Algeria,2015,production_t,653725.0,A
+Algeria,2016,production_t,696431.48,A
+Algeria,2017,production_t,684460.56,A
+Algeria,2018,production_t,860784.44,A
+Algeria,2019,production_t,868754.0,A
+Algeria,2020,production_t,1079508.0,A
+Algeria,2021,production_t,704619.0,A
+Algeria,2022,production_t,850868.13,I
+Algeria,2023,production_t,913339.99,I
+Algeria,2024,production_t,913242.78,I
+Argentina,1961,area_ha,,M
+Argentina,1962,area_ha,,M
+Argentina,1963,area_ha,,M
+Argentina,1964,area_ha,,M
+Argentina,1965,area_ha,,M
+Argentina,1966,area_ha,,M
+Argentina,1967,area_ha,,M
+Argentina,1968,area_ha,,M
+Argentina,1969,area_ha,,M
+Argentina,1970,area_ha,,M
+Argentina,1971,area_ha,,M
+Argentina,1972,area_ha,,M
+Argentina,1973,area_ha,,M
+Argentina,1974,area_ha,,M
+Argentina,1975,area_ha,,M
+Argentina,1976,area_ha,,M
+Argentina,1977,area_ha,,M
+Argentina,1978,area_ha,,M
+Argentina,1979,area_ha,,M
+Argentina,1980,area_ha,,M
+Argentina,1981,area_ha,,M
+Argentina,1982,area_ha,,M
+Argentina,1983,area_ha,,M
+Argentina,1984,area_ha,,M
+Argentina,1985,area_ha,23000.0,E
+Argentina,1986,area_ha,25000.0,E
+Argentina,1987,area_ha,24000.0,E
+Argentina,1988,area_ha,37000.0,E
+Argentina,1989,area_ha,24000.0,E
+Argentina,1990,area_ha,29000.0,E
+Argentina,1991,area_ha,40000.0,E
+Argentina,1992,area_ha,23000.0,E
+Argentina,1993,area_ha,26000.0,E
+Argentina,1994,area_ha,27903.0,A
+Argentina,1995,area_ha,28465.0,A
+Argentina,1996,area_ha,27703.0,A
+Argentina,1997,area_ha,27700.0,E
+Argentina,1998,area_ha,27000.0,E
+Argentina,1999,area_ha,29000.0,E
+Argentina,2000,area_ha,35000.0,E
+Argentina,2001,area_ha,29000.0,E
+Argentina,2002,area_ha,30000.0,E
+Argentina,2003,area_ha,33000.0,E
+Argentina,2004,area_ha,45000.0,E
+Argentina,2005,area_ha,50000.0,E
+Argentina,2006,area_ha,55000.0,E
+Argentina,2007,area_ha,58500.0,E
+Argentina,2008,area_ha,61000.0,E
+Argentina,2009,area_ha,56000.0,E
+Argentina,2010,area_ha,126400.0,E
+Argentina,2011,area_ha,88700.0,E
+Argentina,2012,area_ha,128900.0,E
+Argentina,2013,area_ha,77400.0,E
+Argentina,2014,area_ha,122410.0,I
+Argentina,2015,area_ha,118548.0,I
+Argentina,2016,area_ha,87295.0,I
+Argentina,2017,area_ha,141571.0,I
+Argentina,2018,area_ha,108213.0,I
+Argentina,2019,area_ha,114945.0,I
+Argentina,2020,area_ha,115467.0,I
+Argentina,2021,area_ha,122291.0,I
+Argentina,2022,area_ha,128115.0,I
+Argentina,2023,area_ha,124403.0,I
+Argentina,2024,area_ha,126720.0,I
+Argentina,1961,production_t,36000.0,A
+Argentina,1962,production_t,45000.0,A
+Argentina,1963,production_t,54000.0,A
+Argentina,1964,production_t,55600.0,A
+Argentina,1965,production_t,65200.0,A
+Argentina,1966,production_t,49000.0,A
+Argentina,1967,production_t,78077.0,A
+Argentina,1968,production_t,45647.0,A
+Argentina,1969,production_t,75981.0,A
+Argentina,1970,production_t,48992.0,A
+Argentina,1971,production_t,86262.0,A
+Argentina,1972,production_t,59034.0,A
+Argentina,1973,production_t,128000.0,A
+Argentina,1974,production_t,92200.0,A
+Argentina,1975,production_t,89000.0,A
+Argentina,1976,production_t,79300.0,A
+Argentina,1977,production_t,94000.0,A
+Argentina,1978,production_t,75000.0,A
+Argentina,1979,production_t,95000.0,A
+Argentina,1980,production_t,82000.0,A
+Argentina,1981,production_t,99000.0,A
+Argentina,1982,production_t,88400.0,A
+Argentina,1983,production_t,108000.0,A
+Argentina,1984,production_t,81500.0,A
+Argentina,1985,production_t,64800.0,A
+Argentina,1986,production_t,75600.0,A
+Argentina,1987,production_t,73700.0,A
+Argentina,1988,production_t,111200.0,A
+Argentina,1989,production_t,79000.0,E
+Argentina,1990,production_t,88000.0,E
+Argentina,1991,production_t,121000.0,E
+Argentina,1992,production_t,68000.0,E
+Argentina,1993,production_t,80000.0,A
+Argentina,1994,production_t,77452.0,A
+Argentina,1995,production_t,88683.0,A
+Argentina,1996,production_t,91940.0,A
+Argentina,1997,production_t,91940.0,E
+Argentina,1998,production_t,88000.0,E
+Argentina,1999,production_t,90000.0,E
+Argentina,2000,production_t,110000.0,E
+Argentina,2001,production_t,90000.0,E
+Argentina,2002,production_t,93000.0,E
+Argentina,2003,production_t,99000.0,E
+Argentina,2004,production_t,147600.0,E
+Argentina,2005,production_t,155000.0,E
+Argentina,2006,production_t,170000.0,E
+Argentina,2007,production_t,176000.0,E
+Argentina,2008,production_t,183000.0,E
+Argentina,2009,production_t,169000.0,E
+Argentina,2010,production_t,353842.0,E
+Argentina,2011,production_t,248261.0,E
+Argentina,2012,production_t,360922.0,E
+Argentina,2013,production_t,216609.0,E
+Argentina,2014,production_t,341865.0,E
+Argentina,2015,production_t,334848.0,E
+Argentina,2016,production_t,247555.0,E
+Argentina,2017,production_t,400000.0,X
+Argentina,2018,production_t,303989.13,E
+Argentina,2019,production_t,321000.0,E
+Argentina,2020,production_t,321000.0,E
+Argentina,2021,production_t,339371.71,I
+Argentina,2022,production_t,353955.6,I
+Argentina,2023,production_t,342363.8,I
+Argentina,2024,production_t,347381.23,I
+Australia,1961,area_ha,1088.0,A
+Australia,1962,area_ha,1018.0,A
+Australia,1963,area_ha,1045.0,A
+Australia,1964,area_ha,1088.0,A
+Australia,1965,area_ha,1109.0,A
+Australia,1966,area_ha,1108.0,A
+Australia,1967,area_ha,862.0,A
+Australia,1968,area_ha,1293.0,A
+Australia,1969,area_ha,1264.0,A
+Australia,1970,area_ha,1296.0,A
+Australia,1971,area_ha,1300.0,E
+Australia,1972,area_ha,1300.0,E
+Australia,1973,area_ha,1300.0,E
+Australia,1974,area_ha,1300.0,E
+Australia,1975,area_ha,1200.0,E
+Australia,1976,area_ha,1300.0,E
+Australia,1977,area_ha,1500.0,E
+Australia,1978,area_ha,1300.0,E
+Australia,1979,area_ha,1400.0,E
+Australia,1980,area_ha,1000.0,E
+Australia,1981,area_ha,1500.0,E
+Australia,1982,area_ha,1500.0,E
+Australia,1983,area_ha,1000.0,E
+Australia,1984,area_ha,800.0,E
+Australia,1985,area_ha,800.0,E
+Australia,1986,area_ha,800.0,E
+Australia,1987,area_ha,500.0,E
+Australia,1988,area_ha,400.0,E
+Australia,1989,area_ha,400.0,E
+Australia,1990,area_ha,300.0,E
+Australia,1991,area_ha,400.0,E
+Australia,1992,area_ha,600.0,E
+Australia,1993,area_ha,513.0,I
+Australia,1994,area_ha,595.0,I
+Australia,1995,area_ha,571.0,I
+Australia,1996,area_ha,550.0,E
+Australia,1997,area_ha,450.0,E
+Australia,1998,area_ha,500.0,E
+Australia,1999,area_ha,1200.0,E
+Australia,2000,area_ha,763.0,I
+Australia,2001,area_ha,1454.0,X
+Australia,2002,area_ha,1000.0,E
+Australia,2003,area_ha,1500.0,E
+Australia,2004,area_ha,3150.0,E
+Australia,2005,area_ha,11000.0,E
+Australia,2006,area_ha,20000.0,E
+Australia,2007,area_ha,27000.0,E
+Australia,2008,area_ha,28600.0,E
+Australia,2009,area_ha,30000.0,E
+Australia,2010,area_ha,41000.0,E
+Australia,2011,area_ha,42010.0,I
+Australia,2012,area_ha,45228.0,I
+Australia,2013,area_ha,41949.0,I
+Australia,2014,area_ha,29245.0,I
+Australia,2015,area_ha,36726.0,I
+Australia,2016,area_ha,37508.0,I
+Australia,2017,area_ha,52586.0,I
+Australia,2018,area_ha,38213.0,I
+Australia,2019,area_ha,36314.0,I
+Australia,2020,area_ha,20143.0,I
+Australia,2021,area_ha,53095.0,I
+Australia,2022,area_ha,31482.0,I
+Australia,2023,area_ha,40758.0,I
+Australia,2024,area_ha,32889.0,I
+Australia,1961,production_t,1080.0,A
+Australia,1962,production_t,958.0,A
+Australia,1963,production_t,1056.0,A
+Australia,1964,production_t,1627.0,A
+Australia,1965,production_t,1058.0,A
+Australia,1966,production_t,1762.0,A
+Australia,1967,production_t,1314.0,A
+Australia,1968,production_t,2189.0,A
+Australia,1969,production_t,2243.0,A
+Australia,1970,production_t,1939.0,A
+Australia,1971,production_t,2256.0,A
+Australia,1972,production_t,2283.0,A
+Australia,1973,production_t,2503.0,A
+Australia,1974,production_t,2521.0,A
+Australia,1975,production_t,1979.0,A
+Australia,1976,production_t,3144.0,A
+Australia,1977,production_t,1981.0,A
+Australia,1978,production_t,2724.0,A
+Australia,1979,production_t,3000.0,E
+Australia,1980,production_t,1537.0,A
+Australia,1981,production_t,1537.0,A
+Australia,1982,production_t,2788.0,A
+Australia,1983,production_t,868.0,A
+Australia,1984,production_t,1475.0,A
+Australia,1985,production_t,1520.0,A
+Australia,1986,production_t,1284.0,A
+Australia,1987,production_t,486.0,A
+Australia,1988,production_t,597.0,A
+Australia,1989,production_t,523.0,A
+Australia,1990,production_t,534.0,A
+Australia,1991,production_t,684.0,A
+Australia,1992,production_t,933.0,A
+Australia,1993,production_t,801.0,A
+Australia,1994,production_t,936.0,A
+Australia,1995,production_t,900.0,E
+Australia,1996,production_t,800.0,E
+Australia,1997,production_t,642.0,A
+Australia,1998,production_t,763.0,A
+Australia,1999,production_t,2404.0,A
+Australia,2000,production_t,1397.0,A
+Australia,2001,production_t,2370.0,A
+Australia,2002,production_t,1428.0,A
+Australia,2003,production_t,3191.0,A
+Australia,2004,production_t,6540.0,A
+Australia,2005,production_t,23041.0,A
+Australia,2006,production_t,42177.0,A
+Australia,2007,production_t,57123.0,A
+Australia,2008,production_t,60000.0,E
+Australia,2009,production_t,62655.0,A
+Australia,2010,production_t,90000.0,E
+Australia,2011,production_t,91067.0,A
+Australia,2012,production_t,99483.3,I
+Australia,2013,production_t,93516.0,A
+Australia,2014,production_t,65851.0,A
+Australia,2015,production_t,84500.0,E
+Australia,2016,production_t,86800.0,E
+Australia,2017,production_t,122570.0,A
+Australia,2018,production_t,89700.0,E
+Australia,2019,production_t,86192.0,A
+Australia,2020,production_t,48204.03,A
+Australia,2021,production_t,130000.0,A
+Australia,2022,production_t,77000.0,A
+Australia,2023,production_t,100536.0,A
+Australia,2024,production_t,81809.0,A
+Azerbaijan,1992,area_ha,1953.0,A
+Azerbaijan,1993,area_ha,1912.0,A
+Azerbaijan,1994,area_ha,1898.0,A
+Azerbaijan,1995,area_ha,1862.0,A
+Azerbaijan,1996,area_ha,1495.0,A
+Azerbaijan,1997,area_ha,1409.0,A
+Azerbaijan,1998,area_ha,1276.0,A
+Azerbaijan,1999,area_ha,1470.0,A
+Azerbaijan,2000,area_ha,1468.0,A
+Azerbaijan,2001,area_ha,1483.0,A
+Azerbaijan,2002,area_ha,1551.0,A
+Azerbaijan,2003,area_ha,1524.0,A
+Azerbaijan,2004,area_ha,1508.0,A
+Azerbaijan,2005,area_ha,1518.0,A
+Azerbaijan,2006,area_ha,1542.0,A
+Azerbaijan,2007,area_ha,1768.0,A
+Azerbaijan,2008,area_ha,1775.0,A
+Azerbaijan,2009,area_ha,1857.0,A
+Azerbaijan,2010,area_ha,1856.0,A
+Azerbaijan,2011,area_ha,1856.0,A
+Azerbaijan,2012,area_ha,1817.0,A
+Azerbaijan,2013,area_ha,1692.0,A
+Azerbaijan,2014,area_ha,1725.0,A
+Azerbaijan,2015,area_ha,1724.0,A
+Azerbaijan,2016,area_ha,2979.0,A
+Azerbaijan,2017,area_ha,2777.0,A
+Azerbaijan,2018,area_ha,3259.0,A
+Azerbaijan,2019,area_ha,2741.0,A
+Azerbaijan,2020,area_ha,4164.0,A
+Azerbaijan,2021,area_ha,4365.0,A
+Azerbaijan,2022,area_ha,6014.0,A
+Azerbaijan,2023,area_ha,6320.0,A
+Azerbaijan,2024,area_ha,8742.0,I
+Azerbaijan,1992,production_t,112.0,A
+Azerbaijan,1993,production_t,97.0,A
+Azerbaijan,1994,production_t,91.0,A
+Azerbaijan,1995,production_t,91.0,A
+Azerbaijan,1996,production_t,90.0,A
+Azerbaijan,1997,production_t,86.0,A
+Azerbaijan,1998,production_t,109.0,A
+Azerbaijan,1999,production_t,345.0,A
+Azerbaijan,2000,production_t,952.0,A
+Azerbaijan,2001,production_t,1083.0,A
+Azerbaijan,2002,production_t,656.0,A
+Azerbaijan,2003,production_t,1325.0,A
+Azerbaijan,2004,production_t,1857.0,A
+Azerbaijan,2005,production_t,984.0,A
+Azerbaijan,2006,production_t,1148.0,A
+Azerbaijan,2007,production_t,836.0,A
+Azerbaijan,2008,production_t,1517.0,A
+Azerbaijan,2009,production_t,1498.0,A
+Azerbaijan,2010,production_t,1863.0,A
+Azerbaijan,2011,production_t,1659.0,A
+Azerbaijan,2012,production_t,1335.0,A
+Azerbaijan,2013,production_t,840.0,A
+Azerbaijan,2014,production_t,847.0,A
+Azerbaijan,2015,production_t,1066.0,A
+Azerbaijan,2016,production_t,1586.2,A
+Azerbaijan,2017,production_t,1679.5,A
+Azerbaijan,2018,production_t,1073.0,A
+Azerbaijan,2019,production_t,1162.6,A
+Azerbaijan,2020,production_t,968.6,A
+Azerbaijan,2021,production_t,1510.5,A
+Azerbaijan,2022,production_t,3171.7,A
+Azerbaijan,2023,production_t,5691.4,A
+Azerbaijan,2024,production_t,4385.77,E
+Bosnia and Herzegovina,1992,area_ha,,M
+Bosnia and Herzegovina,1993,area_ha,,M
+Bosnia and Herzegovina,1994,area_ha,,M
+Bosnia and Herzegovina,1995,area_ha,,M
+Bosnia and Herzegovina,1996,area_ha,,M
+Bosnia and Herzegovina,1997,area_ha,,M
+Bosnia and Herzegovina,1998,area_ha,,M
+Bosnia and Herzegovina,1999,area_ha,,M
+Bosnia and Herzegovina,2000,area_ha,,M
+Bosnia and Herzegovina,2001,area_ha,,M
+Bosnia and Herzegovina,2002,area_ha,,M
+Bosnia and Herzegovina,2003,area_ha,,M
+Bosnia and Herzegovina,2004,area_ha,50.0,E
+Bosnia and Herzegovina,2005,area_ha,47.0,I
+Bosnia and Herzegovina,2006,area_ha,45.0,I
+Bosnia and Herzegovina,2007,area_ha,80.0,E
+Bosnia and Herzegovina,2008,area_ha,110.0,E
+Bosnia and Herzegovina,2009,area_ha,100.0,E
+Bosnia and Herzegovina,2010,area_ha,114.0,I
+Bosnia and Herzegovina,2011,area_ha,129.0,I
+Bosnia and Herzegovina,2012,area_ha,110.0,E
+Bosnia and Herzegovina,2013,area_ha,110.0,E
+Bosnia and Herzegovina,2014,area_ha,135.0,E
+Bosnia and Herzegovina,2015,area_ha,209.0,I
+Bosnia and Herzegovina,2016,area_ha,241.0,I
+Bosnia and Herzegovina,2017,area_ha,184.0,I
+Bosnia and Herzegovina,2018,area_ha,322.0,I
+Bosnia and Herzegovina,2019,area_ha,325.0,I
+Bosnia and Herzegovina,2020,area_ha,459.0,I
+Bosnia and Herzegovina,2021,area_ha,414.0,I
+Bosnia and Herzegovina,2022,area_ha,310.0,A
+Bosnia and Herzegovina,2023,area_ha,310.0,A
+Bosnia and Herzegovina,2024,area_ha,347.0,A
+Bosnia and Herzegovina,1992,production_t,,M
+Bosnia and Herzegovina,1993,production_t,,M
+Bosnia and Herzegovina,1994,production_t,,M
+Bosnia and Herzegovina,1995,production_t,,M
+Bosnia and Herzegovina,1996,production_t,,M
+Bosnia and Herzegovina,1997,production_t,,M
+Bosnia and Herzegovina,1998,production_t,,M
+Bosnia and Herzegovina,1999,production_t,,M
+Bosnia and Herzegovina,2000,production_t,,M
+Bosnia and Herzegovina,2001,production_t,,M
+Bosnia and Herzegovina,2002,production_t,,M
+Bosnia and Herzegovina,2003,production_t,,M
+Bosnia and Herzegovina,2004,production_t,49.0,A
+Bosnia and Herzegovina,2005,production_t,44.0,A
+Bosnia and Herzegovina,2006,production_t,41.0,A
+Bosnia and Herzegovina,2007,production_t,66.0,A
+Bosnia and Herzegovina,2008,production_t,101.0,A
+Bosnia and Herzegovina,2009,production_t,97.0,A
+Bosnia and Herzegovina,2010,production_t,123.0,A
+Bosnia and Herzegovina,2011,production_t,153.0,A
+Bosnia and Herzegovina,2012,production_t,153.0,A
+Bosnia and Herzegovina,2013,production_t,153.0,A
+Bosnia and Herzegovina,2014,production_t,190.0,A
+Bosnia and Herzegovina,2015,production_t,303.0,A
+Bosnia and Herzegovina,2016,production_t,359.0,A
+Bosnia and Herzegovina,2017,production_t,281.4,A
+Bosnia and Herzegovina,2018,production_t,610.0,A
+Bosnia and Herzegovina,2019,production_t,776.0,A
+Bosnia and Herzegovina,2020,production_t,985.0,A
+Bosnia and Herzegovina,2021,production_t,839.0,A
+Bosnia and Herzegovina,2022,production_t,576.0,A
+Bosnia and Herzegovina,2023,production_t,504.0,A
+Bosnia and Herzegovina,2024,production_t,564.0,A
+Brazil,1961,area_ha,,M
+Brazil,1962,area_ha,,M
+Brazil,1963,area_ha,,M
+Brazil,1964,area_ha,,M
+Brazil,1965,area_ha,,M
+Brazil,1966,area_ha,,M
+Brazil,1967,area_ha,,M
+Brazil,1968,area_ha,,M
+Brazil,1969,area_ha,,M
+Brazil,1970,area_ha,,M
+Brazil,1971,area_ha,,M
+Brazil,1972,area_ha,,M
+Brazil,1973,area_ha,,M
+Brazil,1974,area_ha,,M
+Brazil,1975,area_ha,,M
+Brazil,1976,area_ha,,M
+Brazil,1977,area_ha,,M
+Brazil,1978,area_ha,,M
+Brazil,1979,area_ha,,M
+Brazil,1980,area_ha,,M
+Brazil,1981,area_ha,,M
+Brazil,1982,area_ha,,M
+Brazil,1983,area_ha,,M
+Brazil,1984,area_ha,,M
+Brazil,1985,area_ha,40.0,E
+Brazil,1986,area_ha,40.0,E
+Brazil,1987,area_ha,40.0,E
+Brazil,1988,area_ha,40.0,E
+Brazil,1989,area_ha,40.0,E
+Brazil,1990,area_ha,39.0,A
+Brazil,1991,area_ha,10.0,A
+Brazil,1992,area_ha,7.0,A
+Brazil,1993,area_ha,16.0,A
+Brazil,1994,area_ha,4.0,A
+Brazil,1995,area_ha,3.0,A
+Brazil,1996,area_ha,43.0,A
+Brazil,1997,area_ha,45.0,A
+Brazil,1998,area_ha,46.0,A
+Brazil,1999,area_ha,5.0,A
+Brazil,2000,area_ha,11.0,A
+Brazil,2001,area_ha,6.0,A
+Brazil,2002,area_ha,6.0,E
+Brazil,2003,area_ha,6.0,E
+Brazil,2004,area_ha,9.0,E
+Brazil,2005,area_ha,6.0,E
+Brazil,2006,area_ha,6.0,E
+Brazil,2007,area_ha,6.0,A
+Brazil,2008,area_ha,6.0,A
+Brazil,2009,area_ha,6.0,E
+Brazil,2010,area_ha,43.0,I
+Brazil,2011,area_ha,43.0,A
+Brazil,2012,area_ha,96.0,A
+Brazil,2013,area_ha,146.0,A
+Brazil,2014,area_ha,241.0,A
+Brazil,2015,area_ha,366.0,A
+Brazil,2016,area_ha,574.0,A
+Brazil,2017,area_ha,946.0,A
+Brazil,2018,area_ha,1116.0,A
+Brazil,2019,area_ha,1418.0,A
+Brazil,2020,area_ha,1894.0,A
+Brazil,2021,area_ha,2121.0,A
+Brazil,2022,area_ha,3103.0,A
+Brazil,2023,area_ha,3856.0,A
+Brazil,2024,area_ha,4266.0,A
+Brazil,1961,production_t,442.0,A
+Brazil,1962,production_t,575.0,A
+Brazil,1963,production_t,718.0,A
+Brazil,1964,production_t,865.0,A
+Brazil,1965,production_t,871.0,A
+Brazil,1966,production_t,889.0,A
+Brazil,1967,production_t,1042.0,A
+Brazil,1968,production_t,1044.0,A
+Brazil,1969,production_t,1042.0,A
+Brazil,1970,production_t,1086.0,A
+Brazil,1971,production_t,1000.0,A
+Brazil,1972,production_t,832.0,A
+Brazil,1973,production_t,834.0,A
+Brazil,1974,production_t,1027.0,A
+Brazil,1975,production_t,1059.0,A
+Brazil,1976,production_t,1190.0,A
+Brazil,1977,production_t,977.0,A
+Brazil,1978,production_t,973.0,A
+Brazil,1979,production_t,975.0,A
+Brazil,1980,production_t,956.0,A
+Brazil,1981,production_t,248.0,A
+Brazil,1982,production_t,207.0,A
+Brazil,1983,production_t,171.0,A
+Brazil,1984,production_t,95.0,A
+Brazil,1985,production_t,61.0,A
+Brazil,1986,production_t,35.0,A
+Brazil,1987,production_t,24.0,A
+Brazil,1988,production_t,11.0,A
+Brazil,1989,production_t,29.0,A
+Brazil,1990,production_t,52.0,A
+Brazil,1991,production_t,10.0,A
+Brazil,1992,production_t,7.0,A
+Brazil,1993,production_t,21.0,A
+Brazil,1994,production_t,4.0,A
+Brazil,1995,production_t,3.0,A
+Brazil,1996,production_t,63.0,A
+Brazil,1997,production_t,64.0,A
+Brazil,1998,production_t,62.0,A
+Brazil,1999,production_t,1.0,A
+Brazil,2000,production_t,4.0,A
+Brazil,2001,production_t,2.0,A
+Brazil,2002,production_t,2.0,E
+Brazil,2003,production_t,2.0,E
+Brazil,2004,production_t,3.0,E
+Brazil,2005,production_t,2.0,E
+Brazil,2006,production_t,2.0,E
+Brazil,2007,production_t,1.0,A
+Brazil,2008,production_t,1.0,A
+Brazil,2009,production_t,1.0,E
+Brazil,2010,production_t,39.16,I
+Brazil,2011,production_t,77.0,A
+Brazil,2012,production_t,291.0,A
+Brazil,2013,production_t,265.0,A
+Brazil,2014,production_t,512.0,A
+Brazil,2015,production_t,435.0,A
+Brazil,2016,production_t,647.0,A
+Brazil,2017,production_t,1250.0,A
+Brazil,2018,production_t,1620.0,A
+Brazil,2019,production_t,2496.0,A
+Brazil,2020,production_t,2651.0,A
+Brazil,2021,production_t,3417.0,A
+Brazil,2022,production_t,4588.0,A
+Brazil,2023,production_t,6862.0,A
+Brazil,2024,production_t,4499.0,A
+Chile,1961,area_ha,,M
+Chile,1962,area_ha,,M
+Chile,1963,area_ha,,M
+Chile,1964,area_ha,,M
+Chile,1965,area_ha,,M
+Chile,1966,area_ha,,M
+Chile,1967,area_ha,,M
+Chile,1968,area_ha,,M
+Chile,1969,area_ha,,M
+Chile,1970,area_ha,,M
+Chile,1971,area_ha,,M
+Chile,1972,area_ha,,M
+Chile,1973,area_ha,,M
+Chile,1974,area_ha,,M
+Chile,1975,area_ha,,M
+Chile,1976,area_ha,,M
+Chile,1977,area_ha,,M
+Chile,1978,area_ha,,M
+Chile,1979,area_ha,,M
+Chile,1980,area_ha,,M
+Chile,1981,area_ha,,M
+Chile,1982,area_ha,,M
+Chile,1983,area_ha,,M
+Chile,1984,area_ha,,M
+Chile,1985,area_ha,3400.0,E
+Chile,1986,area_ha,3400.0,E
+Chile,1987,area_ha,3400.0,E
+Chile,1988,area_ha,3400.0,E
+Chile,1989,area_ha,3400.0,E
+Chile,1990,area_ha,3115.0,E
+Chile,1991,area_ha,4383.0,I
+Chile,1992,area_ha,3055.0,I
+Chile,1993,area_ha,4472.0,I
+Chile,1994,area_ha,2895.0,A
+Chile,1995,area_ha,2916.0,A
+Chile,1996,area_ha,3035.0,A
+Chile,1997,area_ha,4507.0,A
+Chile,1998,area_ha,2800.0,E
+Chile,1999,area_ha,4481.0,A
+Chile,2000,area_ha,5051.0,A
+Chile,2001,area_ha,5306.0,A
+Chile,2002,area_ha,5624.0,A
+Chile,2003,area_ha,5850.0,A
+Chile,2004,area_ha,6000.0,A
+Chile,2005,area_ha,5700.0,A
+Chile,2006,area_ha,5800.0,A
+Chile,2007,area_ha,8000.0,A
+Chile,2008,area_ha,8600.0,A
+Chile,2009,area_ha,12000.0,A
+Chile,2010,area_ha,12874.0,A
+Chile,2011,area_ha,15091.0,A
+Chile,2012,area_ha,15110.0,A
+Chile,2013,area_ha,18307.0,A
+Chile,2014,area_ha,19737.0,A
+Chile,2015,area_ha,20221.0,A
+Chile,2016,area_ha,20343.0,A
+Chile,2017,area_ha,21904.0,A
+Chile,2018,area_ha,22210.0,A
+Chile,2019,area_ha,21951.0,A
+Chile,2020,area_ha,22152.0,A
+Chile,2021,area_ha,21364.0,A
+Chile,2022,area_ha,21141.0,A
+Chile,2023,area_ha,20956.0,A
+Chile,2024,area_ha,19906.0,A
+Chile,1961,production_t,20000.0,E
+Chile,1962,production_t,20000.0,E
+Chile,1963,production_t,20000.0,E
+Chile,1964,production_t,20000.0,E
+Chile,1965,production_t,20000.0,E
+Chile,1966,production_t,20000.0,E
+Chile,1967,production_t,20000.0,E
+Chile,1968,production_t,20000.0,E
+Chile,1969,production_t,15000.0,E
+Chile,1970,production_t,11000.0,X
+Chile,1971,production_t,11000.0,X
+Chile,1972,production_t,11000.0,X
+Chile,1973,production_t,8000.0,X
+Chile,1974,production_t,9350.0,A
+Chile,1975,production_t,11420.0,A
+Chile,1976,production_t,7410.0,A
+Chile,1977,production_t,10300.0,A
+Chile,1978,production_t,7200.0,X
+Chile,1979,production_t,11225.0,A
+Chile,1980,production_t,10200.0,X
+Chile,1981,production_t,8525.0,A
+Chile,1982,production_t,9165.0,A
+Chile,1983,production_t,7150.0,A
+Chile,1984,production_t,6000.0,A
+Chile,1985,production_t,6440.0,A
+Chile,1986,production_t,5900.0,A
+Chile,1987,production_t,8400.0,A
+Chile,1988,production_t,5200.0,A
+Chile,1989,production_t,11200.0,A
+Chile,1990,production_t,6500.0,A
+Chile,1991,production_t,10000.0,A
+Chile,1992,production_t,7000.0,A
+Chile,1993,production_t,11000.0,A
+Chile,1994,production_t,7000.0,A
+Chile,1995,production_t,9000.0,A
+Chile,1996,production_t,8000.0,A
+Chile,1997,production_t,12000.0,A
+Chile,1998,production_t,7000.0,A
+Chile,1999,production_t,12000.0,A
+Chile,2000,production_t,11500.0,E
+Chile,2001,production_t,14500.0,A
+Chile,2002,production_t,18000.0,A
+Chile,2003,production_t,22000.0,A
+Chile,2004,production_t,26000.0,A
+Chile,2005,production_t,26000.0,A
+Chile,2006,production_t,30000.0,A
+Chile,2007,production_t,36000.0,A
+Chile,2008,production_t,38700.0,E
+Chile,2009,production_t,54000.0,E
+Chile,2010,production_t,59932.37,I
+Chile,2011,production_t,73854.65,I
+Chile,2012,production_t,73613.39,I
+Chile,2013,production_t,90779.65,I
+Chile,2014,production_t,103470.0,E
+Chile,2015,production_t,120075.0,E
+Chile,2016,production_t,114225.0,E
+Chile,2017,production_t,129570.0,E
+Chile,2018,production_t,126000.0,E
+Chile,2019,production_t,126800.0,E
+Chile,2020,production_t,137646.33,I
+Chile,2021,production_t,146700.0,E
+Chile,2022,production_t,126500.0,E
+Chile,2023,production_t,137500.0,E
+Chile,2024,production_t,131656.75,I
+China,1961,area_ha,186.0,A
+China,1962,area_ha,178.0,A
+China,1963,area_ha,191.0,A
+China,1964,area_ha,191.0,A
+China,1965,area_ha,207.0,A
+China,1966,area_ha,202.0,A
+China,1967,area_ha,199.0,A
+China,1968,area_ha,204.0,A
+China,1969,area_ha,175.0,A
+China,1970,area_ha,168.0,A
+China,1971,area_ha,148.0,A
+China,1972,area_ha,134.0,A
+China,1973,area_ha,114.0,A
+China,1974,area_ha,109.0,A
+China,1975,area_ha,105.0,A
+China,1976,area_ha,139.0,A
+China,1977,area_ha,77.0,A
+China,1978,area_ha,65.0,A
+China,1979,area_ha,55.0,A
+China,1980,area_ha,64.0,A
+China,1981,area_ha,122.0,A
+China,1982,area_ha,47.0,A
+China,1983,area_ha,47.0,A
+China,1984,area_ha,56.0,A
+China,1985,area_ha,95.0,A
+China,1986,area_ha,144.0,A
+China,1987,area_ha,194.0,A
+China,1988,area_ha,290.0,A
+China,1989,area_ha,294.0,A
+China,1990,area_ha,346.0,A
+China,1991,area_ha,306.0,A
+China,1992,area_ha,303.0,A
+China,1993,area_ha,326.0,A
+China,1994,area_ha,303.0,A
+China,1995,area_ha,277.0,A
+China,1996,area_ha,390.0,A
+China,1997,area_ha,434.0,A
+China,1998,area_ha,406.0,A
+China,1999,area_ha,512.0,A
+China,2000,area_ha,314.0,A
+China,2001,area_ha,327.0,A
+China,2002,area_ha,311.0,A
+China,2003,area_ha,303.0,A
+China,2004,area_ha,300.0,E
+China,2005,area_ha,290.0,E
+China,2006,area_ha,300.0,E
+China,2007,area_ha,314.0,E
+China,2008,area_ha,300.0,E
+China,2009,area_ha,295.0,E
+China,2010,area_ha,311.0,E
+China,2011,area_ha,317.0,E
+China,2012,area_ha,318.0,E
+China,2013,area_ha,317.0,E
+China,2014,area_ha,315.0,E
+China,2015,area_ha,315.0,E
+China,2016,area_ha,313.0,E
+China,2017,area_ha,313.0,E
+China,2018,area_ha,313.0,E
+China,2019,area_ha,313.0,E
+China,2020,area_ha,312.0,E
+China,2021,area_ha,313.0,E
+China,2022,area_ha,315.0,E
+China,2023,area_ha,315.0,E
+China,2024,area_ha,315.0,E
+China,1961,production_t,1276.0,A
+China,1962,production_t,1864.0,A
+China,1963,production_t,1868.0,A
+China,1964,production_t,2643.0,A
+China,1965,production_t,1766.0,A
+China,1966,production_t,1680.0,A
+China,1967,production_t,1799.0,A
+China,1968,production_t,3064.0,A
+China,1969,production_t,2164.0,A
+China,1970,production_t,1321.0,A
+China,1971,production_t,1250.0,A
+China,1972,production_t,910.0,A
+China,1973,production_t,1125.0,A
+China,1974,production_t,957.0,A
+China,1975,production_t,758.0,A
+China,1976,production_t,1236.0,A
+China,1977,production_t,855.0,A
+China,1978,production_t,570.0,A
+China,1979,production_t,509.0,A
+China,1980,production_t,522.0,A
+China,1981,production_t,648.0,A
+China,1982,production_t,503.0,A
+China,1983,production_t,639.0,A
+China,1984,production_t,756.0,A
+China,1985,production_t,876.0,A
+China,1986,production_t,1060.0,A
+China,1987,production_t,1506.0,A
+China,1988,production_t,1900.0,A
+China,1989,production_t,3421.0,A
+China,1990,production_t,3501.0,A
+China,1991,production_t,3121.0,A
+China,1992,production_t,2296.0,A
+China,1993,production_t,2661.0,A
+China,1994,production_t,2503.0,A
+China,1995,production_t,2521.0,A
+China,1996,production_t,2890.0,A
+China,1997,production_t,3506.0,A
+China,1998,production_t,2813.0,A
+China,1999,production_t,4038.0,A
+China,2000,production_t,2604.0,A
+China,2001,production_t,2691.0,A
+China,2002,production_t,2565.0,A
+China,2003,production_t,2481.0,A
+China,2004,production_t,2584.0,A
+China,2005,production_t,2400.0,A
+China,2006,production_t,2499.0,A
+China,2007,production_t,2579.0,A
+China,2008,production_t,2452.0,A
+China,2009,production_t,2583.0,A
+China,2010,production_t,2587.72,E
+China,2011,production_t,2614.2,E
+China,2012,production_t,2649.24,E
+China,2013,production_t,2643.87,E
+China,2014,production_t,2611.15,E
+China,2015,production_t,2617.05,E
+China,2016,production_t,2603.15,E
+China,2017,production_t,2599.55,E
+China,2018,production_t,2598.49,E
+China,2019,production_t,2599.51,E
+China,2020,production_t,2594.21,E
+China,2021,production_t,2604.32,E
+China,2022,production_t,2620.45,E
+China,2023,production_t,2620.11,E
+China,2024,production_t,2619.78,E
+"China, Taiwan Province of",1961,area_ha,186.0,A
+"China, Taiwan Province of",1962,area_ha,178.0,A
+"China, Taiwan Province of",1963,area_ha,191.0,A
+"China, Taiwan Province of",1964,area_ha,191.0,A
+"China, Taiwan Province of",1965,area_ha,207.0,A
+"China, Taiwan Province of",1966,area_ha,202.0,A
+"China, Taiwan Province of",1967,area_ha,199.0,A
+"China, Taiwan Province of",1968,area_ha,204.0,A
+"China, Taiwan Province of",1969,area_ha,175.0,A
+"China, Taiwan Province of",1970,area_ha,168.0,A
+"China, Taiwan Province of",1971,area_ha,148.0,A
+"China, Taiwan Province of",1972,area_ha,134.0,A
+"China, Taiwan Province of",1973,area_ha,114.0,A
+"China, Taiwan Province of",1974,area_ha,109.0,A
+"China, Taiwan Province of",1975,area_ha,105.0,A
+"China, Taiwan Province of",1976,area_ha,139.0,A
+"China, Taiwan Province of",1977,area_ha,77.0,A
+"China, Taiwan Province of",1978,area_ha,65.0,A
+"China, Taiwan Province of",1979,area_ha,55.0,A
+"China, Taiwan Province of",1980,area_ha,64.0,A
+"China, Taiwan Province of",1981,area_ha,122.0,A
+"China, Taiwan Province of",1982,area_ha,47.0,A
+"China, Taiwan Province of",1983,area_ha,47.0,A
+"China, Taiwan Province of",1984,area_ha,56.0,A
+"China, Taiwan Province of",1985,area_ha,95.0,A
+"China, Taiwan Province of",1986,area_ha,144.0,A
+"China, Taiwan Province of",1987,area_ha,194.0,A
+"China, Taiwan Province of",1988,area_ha,290.0,A
+"China, Taiwan Province of",1989,area_ha,294.0,A
+"China, Taiwan Province of",1990,area_ha,346.0,A
+"China, Taiwan Province of",1991,area_ha,306.0,A
+"China, Taiwan Province of",1992,area_ha,303.0,A
+"China, Taiwan Province of",1993,area_ha,326.0,A
+"China, Taiwan Province of",1994,area_ha,303.0,A
+"China, Taiwan Province of",1995,area_ha,277.0,A
+"China, Taiwan Province of",1996,area_ha,390.0,A
+"China, Taiwan Province of",1997,area_ha,434.0,A
+"China, Taiwan Province of",1998,area_ha,406.0,A
+"China, Taiwan Province of",1999,area_ha,512.0,A
+"China, Taiwan Province of",2000,area_ha,314.0,A
+"China, Taiwan Province of",2001,area_ha,327.0,A
+"China, Taiwan Province of",2002,area_ha,311.0,A
+"China, Taiwan Province of",2003,area_ha,303.0,A
+"China, Taiwan Province of",2004,area_ha,300.0,E
+"China, Taiwan Province of",2005,area_ha,290.0,I
+"China, Taiwan Province of",2006,area_ha,300.0,E
+"China, Taiwan Province of",2007,area_ha,314.0,I
+"China, Taiwan Province of",2008,area_ha,300.0,E
+"China, Taiwan Province of",2009,area_ha,295.0,E
+"China, Taiwan Province of",2010,area_ha,311.0,I
+"China, Taiwan Province of",2011,area_ha,317.0,I
+"China, Taiwan Province of",2012,area_ha,318.0,I
+"China, Taiwan Province of",2013,area_ha,317.0,I
+"China, Taiwan Province of",2014,area_ha,315.0,I
+"China, Taiwan Province of",2015,area_ha,315.0,I
+"China, Taiwan Province of",2016,area_ha,313.0,I
+"China, Taiwan Province of",2017,area_ha,313.0,I
+"China, Taiwan Province of",2018,area_ha,313.0,I
+"China, Taiwan Province of",2019,area_ha,313.0,I
+"China, Taiwan Province of",2020,area_ha,312.0,I
+"China, Taiwan Province of",2021,area_ha,313.0,I
+"China, Taiwan Province of",2022,area_ha,315.0,I
+"China, Taiwan Province of",2023,area_ha,315.0,I
+"China, Taiwan Province of",2024,area_ha,315.0,I
+"China, Taiwan Province of",1961,production_t,1276.0,A
+"China, Taiwan Province of",1962,production_t,1864.0,A
+"China, Taiwan Province of",1963,production_t,1868.0,A
+"China, Taiwan Province of",1964,production_t,2643.0,A
+"China, Taiwan Province of",1965,production_t,1766.0,A
+"China, Taiwan Province of",1966,production_t,1680.0,A
+"China, Taiwan Province of",1967,production_t,1799.0,A
+"China, Taiwan Province of",1968,production_t,3064.0,A
+"China, Taiwan Province of",1969,production_t,2164.0,A
+"China, Taiwan Province of",1970,production_t,1321.0,A
+"China, Taiwan Province of",1971,production_t,1250.0,A
+"China, Taiwan Province of",1972,production_t,910.0,A
+"China, Taiwan Province of",1973,production_t,1125.0,A
+"China, Taiwan Province of",1974,production_t,957.0,A
+"China, Taiwan Province of",1975,production_t,758.0,A
+"China, Taiwan Province of",1976,production_t,1236.0,A
+"China, Taiwan Province of",1977,production_t,855.0,A
+"China, Taiwan Province of",1978,production_t,570.0,A
+"China, Taiwan Province of",1979,production_t,509.0,A
+"China, Taiwan Province of",1980,production_t,522.0,A
+"China, Taiwan Province of",1981,production_t,648.0,A
+"China, Taiwan Province of",1982,production_t,503.0,A
+"China, Taiwan Province of",1983,production_t,639.0,A
+"China, Taiwan Province of",1984,production_t,756.0,A
+"China, Taiwan Province of",1985,production_t,876.0,A
+"China, Taiwan Province of",1986,production_t,1060.0,A
+"China, Taiwan Province of",1987,production_t,1506.0,A
+"China, Taiwan Province of",1988,production_t,1900.0,A
+"China, Taiwan Province of",1989,production_t,3421.0,A
+"China, Taiwan Province of",1990,production_t,3501.0,A
+"China, Taiwan Province of",1991,production_t,3121.0,A
+"China, Taiwan Province of",1992,production_t,2296.0,A
+"China, Taiwan Province of",1993,production_t,2661.0,A
+"China, Taiwan Province of",1994,production_t,2503.0,A
+"China, Taiwan Province of",1995,production_t,2521.0,A
+"China, Taiwan Province of",1996,production_t,2890.0,A
+"China, Taiwan Province of",1997,production_t,3506.0,A
+"China, Taiwan Province of",1998,production_t,2813.0,A
+"China, Taiwan Province of",1999,production_t,4038.0,A
+"China, Taiwan Province of",2000,production_t,2604.0,A
+"China, Taiwan Province of",2001,production_t,2691.0,A
+"China, Taiwan Province of",2002,production_t,2565.0,A
+"China, Taiwan Province of",2003,production_t,2481.0,A
+"China, Taiwan Province of",2004,production_t,2584.0,A
+"China, Taiwan Province of",2005,production_t,2400.0,A
+"China, Taiwan Province of",2006,production_t,2499.0,A
+"China, Taiwan Province of",2007,production_t,2579.0,A
+"China, Taiwan Province of",2008,production_t,2452.0,A
+"China, Taiwan Province of",2009,production_t,2583.0,A
+"China, Taiwan Province of",2010,production_t,2587.72,I
+"China, Taiwan Province of",2011,production_t,2614.2,I
+"China, Taiwan Province of",2012,production_t,2649.24,I
+"China, Taiwan Province of",2013,production_t,2643.87,I
+"China, Taiwan Province of",2014,production_t,2611.15,I
+"China, Taiwan Province of",2015,production_t,2617.05,I
+"China, Taiwan Province of",2016,production_t,2603.15,I
+"China, Taiwan Province of",2017,production_t,2599.55,I
+"China, Taiwan Province of",2018,production_t,2598.49,I
+"China, Taiwan Province of",2019,production_t,2599.51,I
+"China, Taiwan Province of",2020,production_t,2594.21,I
+"China, Taiwan Province of",2021,production_t,2604.32,I
+"China, Taiwan Province of",2022,production_t,2620.45,I
+"China, Taiwan Province of",2023,production_t,2620.11,I
+"China, Taiwan Province of",2024,production_t,2619.78,I
+Croatia,1992,area_ha,15000.0,A
+Croatia,1993,area_ha,15000.0,A
+Croatia,1994,area_ha,15000.0,A
+Croatia,1995,area_ha,15000.0,A
+Croatia,1996,area_ha,15000.0,A
+Croatia,1997,area_ha,15000.0,A
+Croatia,1998,area_ha,15000.0,A
+Croatia,1999,area_ha,15000.0,A
+Croatia,2000,area_ha,11398.0,A
+Croatia,2001,area_ha,11412.0,A
+Croatia,2002,area_ha,11480.0,A
+Croatia,2003,area_ha,11275.0,A
+Croatia,2004,area_ha,12391.0,A
+Croatia,2005,area_ha,12357.0,A
+Croatia,2006,area_ha,13363.0,A
+Croatia,2007,area_ha,14346.0,A
+Croatia,2008,area_ha,14971.0,A
+Croatia,2009,area_ha,15304.0,A
+Croatia,2010,area_ha,17096.0,A
+Croatia,2011,area_ha,17200.0,A
+Croatia,2012,area_ha,18100.0,A
+Croatia,2013,area_ha,18590.0,A
+Croatia,2014,area_ha,19082.0,A
+Croatia,2015,area_ha,19100.0,A
+Croatia,2016,area_ha,18184.0,A
+Croatia,2017,area_ha,18683.0,A
+Croatia,2018,area_ha,18700.0,A
+Croatia,2019,area_ha,18610.0,A
+Croatia,2020,area_ha,20280.0,A
+Croatia,2021,area_ha,19940.0,A
+Croatia,2022,area_ha,19900.0,A
+Croatia,2023,area_ha,20790.0,A
+Croatia,2024,area_ha,20110.0,A
+Croatia,1992,production_t,20181.0,A
+Croatia,1993,production_t,8940.0,A
+Croatia,1994,production_t,16742.0,A
+Croatia,1995,production_t,34107.0,A
+Croatia,1996,production_t,16071.0,A
+Croatia,1997,production_t,10405.0,A
+Croatia,1998,production_t,20558.0,A
+Croatia,1999,production_t,35200.0,A
+Croatia,2000,production_t,16215.0,A
+Croatia,2001,production_t,19413.0,A
+Croatia,2002,production_t,32955.0,A
+Croatia,2003,production_t,9482.0,A
+Croatia,2004,production_t,20613.0,A
+Croatia,2005,production_t,36602.0,A
+Croatia,2006,production_t,27530.0,A
+Croatia,2007,production_t,34527.0,A
+Croatia,2008,production_t,35955.0,A
+Croatia,2009,production_t,32592.0,A
+Croatia,2010,production_t,38001.0,A
+Croatia,2011,production_t,31423.0,A
+Croatia,2012,production_t,50945.0,A
+Croatia,2013,production_t,34269.0,A
+Croatia,2014,production_t,8840.0,A
+Croatia,2015,production_t,28267.0,A
+Croatia,2016,production_t,31183.0,A
+Croatia,2017,production_t,28947.0,A
+Croatia,2018,production_t,28420.0,A
+Croatia,2019,production_t,33220.0,A
+Croatia,2020,production_t,33230.0,A
+Croatia,2021,production_t,23870.0,A
+Croatia,2022,production_t,40130.0,A
+Croatia,2023,production_t,29850.0,A
+Croatia,2024,production_t,54410.0,A
+Cyprus,1961,area_ha,20350.0,X
+Cyprus,1962,area_ha,20480.0,X
+Cyprus,1963,area_ha,20610.0,X
+Cyprus,1964,area_ha,20700.0,X
+Cyprus,1965,area_ha,20830.0,X
+Cyprus,1966,area_ha,21010.0,X
+Cyprus,1967,area_ha,21140.0,X
+Cyprus,1968,area_ha,21320.0,X
+Cyprus,1969,area_ha,21360.0,X
+Cyprus,1970,area_ha,21405.0,A
+Cyprus,1971,area_ha,21405.0,A
+Cyprus,1972,area_ha,21405.0,A
+Cyprus,1973,area_ha,20067.0,A
+Cyprus,1974,area_ha,10702.0,A
+Cyprus,1975,area_ha,10702.0,A
+Cyprus,1976,area_ha,10769.0,A
+Cyprus,1977,area_ha,10836.0,A
+Cyprus,1978,area_ha,5351.0,A
+Cyprus,1979,area_ha,5485.0,A
+Cyprus,1980,area_ha,5753.0,A
+Cyprus,1981,area_ha,5819.0,A
+Cyprus,1982,area_ha,6020.0,A
+Cyprus,1983,area_ha,6087.0,A
+Cyprus,1984,area_ha,6288.0,A
+Cyprus,1985,area_ha,6288.0,A
+Cyprus,1986,area_ha,6288.0,A
+Cyprus,1987,area_ha,6287.0,A
+Cyprus,1988,area_ha,6300.0,A
+Cyprus,1989,area_ha,6300.0,A
+Cyprus,1990,area_ha,6300.0,A
+Cyprus,1991,area_ha,6300.0,A
+Cyprus,1992,area_ha,6100.0,A
+Cyprus,1993,area_ha,6050.0,A
+Cyprus,1994,area_ha,5700.0,A
+Cyprus,1995,area_ha,5750.0,A
+Cyprus,1996,area_ha,5770.0,A
+Cyprus,1997,area_ha,6100.0,A
+Cyprus,1998,area_ha,6600.0,A
+Cyprus,1999,area_ha,6700.0,A
+Cyprus,2000,area_ha,7200.0,A
+Cyprus,2001,area_ha,7800.0,A
+Cyprus,2002,area_ha,8600.0,A
+Cyprus,2003,area_ha,12611.0,A
+Cyprus,2004,area_ha,12935.0,A
+Cyprus,2005,area_ha,13740.0,A
+Cyprus,2006,area_ha,14867.0,A
+Cyprus,2007,area_ha,11639.0,A
+Cyprus,2008,area_ha,10475.0,A
+Cyprus,2009,area_ha,12019.0,A
+Cyprus,2010,area_ha,11645.0,A
+Cyprus,2011,area_ha,10762.0,A
+Cyprus,2012,area_ha,10465.0,A
+Cyprus,2013,area_ha,10653.0,A
+Cyprus,2014,area_ha,10889.0,A
+Cyprus,2015,area_ha,10012.0,A
+Cyprus,2016,area_ha,10612.0,A
+Cyprus,2017,area_ha,10830.0,A
+Cyprus,2018,area_ha,10760.0,A
+Cyprus,2019,area_ha,11060.0,A
+Cyprus,2020,area_ha,9690.0,A
+Cyprus,2021,area_ha,9980.0,A
+Cyprus,2022,area_ha,10590.0,A
+Cyprus,2023,area_ha,11220.0,A
+Cyprus,2024,area_ha,11450.0,A
+Cyprus,1961,production_t,27940.0,A
+Cyprus,1962,production_t,6299.0,A
+Cyprus,1963,production_t,12192.0,A
+Cyprus,1964,production_t,6604.0,A
+Cyprus,1965,production_t,23673.0,A
+Cyprus,1966,production_t,17272.0,A
+Cyprus,1967,production_t,30480.0,A
+Cyprus,1968,production_t,15240.0,A
+Cyprus,1969,production_t,19304.0,A
+Cyprus,1970,production_t,7620.0,A
+Cyprus,1971,production_t,15240.0,A
+Cyprus,1972,production_t,20320.0,A
+Cyprus,1973,production_t,1524.0,A
+Cyprus,1974,production_t,8128.0,A
+Cyprus,1975,production_t,13208.0,A
+Cyprus,1976,production_t,10160.0,A
+Cyprus,1977,production_t,8636.0,A
+Cyprus,1978,production_t,10363.0,A
+Cyprus,1979,production_t,10668.0,A
+Cyprus,1980,production_t,15240.0,A
+Cyprus,1981,production_t,10668.0,A
+Cyprus,1982,production_t,13208.0,A
+Cyprus,1983,production_t,3000.0,A
+Cyprus,1984,production_t,12000.0,A
+Cyprus,1985,production_t,11500.0,A
+Cyprus,1986,production_t,12000.0,A
+Cyprus,1987,production_t,8000.0,A
+Cyprus,1988,production_t,18000.0,A
+Cyprus,1989,production_t,9000.0,A
+Cyprus,1990,production_t,10500.0,A
+Cyprus,1991,production_t,7000.0,A
+Cyprus,1992,production_t,19000.0,A
+Cyprus,1993,production_t,11500.0,A
+Cyprus,1994,production_t,12000.0,A
+Cyprus,1995,production_t,13500.0,A
+Cyprus,1996,production_t,12500.0,A
+Cyprus,1997,production_t,9000.0,A
+Cyprus,1998,production_t,10700.0,A
+Cyprus,1999,production_t,14000.0,A
+Cyprus,2000,production_t,21000.0,A
+Cyprus,2001,production_t,17500.0,A
+Cyprus,2002,production_t,27500.0,A
+Cyprus,2003,production_t,17765.0,A
+Cyprus,2004,production_t,22633.0,A
+Cyprus,2005,production_t,16415.0,A
+Cyprus,2006,production_t,23400.0,A
+Cyprus,2007,production_t,13705.0,A
+Cyprus,2008,production_t,15573.0,A
+Cyprus,2009,production_t,13329.0,A
+Cyprus,2010,production_t,14873.0,A
+Cyprus,2011,production_t,10650.0,A
+Cyprus,2012,production_t,12640.0,A
+Cyprus,2013,production_t,12728.0,A
+Cyprus,2014,production_t,17266.0,A
+Cyprus,2015,production_t,13416.0,A
+Cyprus,2016,production_t,10061.0,A
+Cyprus,2017,production_t,19495.0,A
+Cyprus,2018,production_t,20030.0,A
+Cyprus,2019,production_t,25520.0,A
+Cyprus,2020,production_t,22010.0,A
+Cyprus,2021,production_t,18240.0,A
+Cyprus,2022,production_t,24770.0,A
+Cyprus,2023,production_t,21290.0,A
+Cyprus,2024,production_t,20870.0,A
+Egypt,1961,area_ha,2800.0,E
+Egypt,1962,area_ha,4000.0,E
+Egypt,1963,area_ha,2700.0,E
+Egypt,1964,area_ha,3500.0,E
+Egypt,1965,area_ha,3500.0,E
+Egypt,1966,area_ha,2300.0,E
+Egypt,1967,area_ha,3700.0,E
+Egypt,1968,area_ha,2500.0,E
+Egypt,1969,area_ha,2500.0,E
+Egypt,1970,area_ha,2300.0,E
+Egypt,1971,area_ha,2000.0,E
+Egypt,1972,area_ha,2500.0,E
+Egypt,1973,area_ha,2500.0,E
+Egypt,1974,area_ha,2500.0,E
+Egypt,1975,area_ha,2500.0,E
+Egypt,1976,area_ha,2700.0,E
+Egypt,1977,area_ha,1680.0,X
+Egypt,1978,area_ha,1660.0,E
+Egypt,1979,area_ha,1699.0,A
+Egypt,1980,area_ha,2152.0,A
+Egypt,1981,area_ha,2226.0,A
+Egypt,1982,area_ha,2300.0,A
+Egypt,1983,area_ha,2500.0,A
+Egypt,1984,area_ha,2520.0,A
+Egypt,1985,area_ha,2520.0,A
+Egypt,1986,area_ha,7980.0,A
+Egypt,1987,area_ha,9660.0,A
+Egypt,1988,area_ha,9240.0,A
+Egypt,1989,area_ha,9660.0,A
+Egypt,1990,area_ha,9050.0,A
+Egypt,1991,area_ha,10700.0,A
+Egypt,1992,area_ha,22683.0,A
+Egypt,1993,area_ha,26805.0,A
+Egypt,1994,area_ha,20121.0,A
+Egypt,1995,area_ha,22076.0,A
+Egypt,1996,area_ha,23445.0,A
+Egypt,1997,area_ha,24000.0,E
+Egypt,1998,area_ha,25000.0,A
+Egypt,1999,area_ha,43669.0,A
+Egypt,2000,area_ha,45513.0,A
+Egypt,2001,area_ha,47519.0,A
+Egypt,2002,area_ha,49532.0,A
+Egypt,2003,area_ha,49873.0,A
+Egypt,2004,area_ha,49086.0,A
+Egypt,2005,area_ha,49000.0,E
+Egypt,2006,area_ha,49000.0,A
+Egypt,2007,area_ha,46540.0,A
+Egypt,2008,area_ha,46200.0,A
+Egypt,2009,area_ha,46274.0,A
+Egypt,2010,area_ha,50161.0,A
+Egypt,2011,area_ha,52668.0,A
+Egypt,2012,area_ha,57551.0,A
+Egypt,2013,area_ha,61711.0,A
+Egypt,2014,area_ha,60837.0,A
+Egypt,2015,area_ha,69707.0,A
+Egypt,2016,area_ha,78968.0,A
+Egypt,2017,area_ha,91826.0,A
+Egypt,2018,area_ha,89955.0,A
+Egypt,2019,area_ha,103000.0,A
+Egypt,2020,area_ha,101000.0,A
+Egypt,2021,area_ha,108360.0,A
+Egypt,2022,area_ha,112657.0,A
+Egypt,2023,area_ha,116687.0,A
+Egypt,2024,area_ha,117744.0,I
+Egypt,1961,production_t,8564.0,A
+Egypt,1962,production_t,11725.0,A
+Egypt,1963,production_t,7805.0,A
+Egypt,1964,production_t,10329.0,A
+Egypt,1965,production_t,10370.0,A
+Egypt,1966,production_t,6952.0,A
+Egypt,1967,production_t,11000.0,A
+Egypt,1968,production_t,8000.0,A
+Egypt,1969,production_t,8000.0,A
+Egypt,1970,production_t,7000.0,A
+Egypt,1971,production_t,5875.0,A
+Egypt,1972,production_t,8000.0,A
+Egypt,1973,production_t,8000.0,A
+Egypt,1974,production_t,8000.0,A
+Egypt,1975,production_t,8000.0,A
+Egypt,1976,production_t,7617.0,A
+Egypt,1977,production_t,5498.0,A
+Egypt,1978,production_t,5590.0,A
+Egypt,1979,production_t,6108.0,A
+Egypt,1980,production_t,4191.0,A
+Egypt,1981,production_t,5396.0,A
+Egypt,1982,production_t,7600.0,A
+Egypt,1983,production_t,9000.0,A
+Egypt,1984,production_t,8000.0,A
+Egypt,1985,production_t,9000.0,A
+Egypt,1986,production_t,27000.0,A
+Egypt,1987,production_t,29000.0,A
+Egypt,1988,production_t,30609.0,A
+Egypt,1989,production_t,32297.0,A
+Egypt,1990,production_t,41962.0,A
+Egypt,1991,production_t,48725.0,A
+Egypt,1992,production_t,94991.0,A
+Egypt,1993,production_t,111687.0,A
+Egypt,1994,production_t,130287.0,A
+Egypt,1995,production_t,207982.0,A
+Egypt,1996,production_t,208133.0,A
+Egypt,1997,production_t,200000.0,E
+Egypt,1998,production_t,200000.0,A
+Egypt,1999,production_t,287080.0,A
+Egypt,2000,production_t,281745.0,A
+Egypt,2001,production_t,293903.0,A
+Egypt,2002,production_t,336442.0,A
+Egypt,2003,production_t,204722.0,A
+Egypt,2004,production_t,315193.0,A
+Egypt,2005,production_t,310000.0,E
+Egypt,2006,production_t,500000.0,A
+Egypt,2007,production_t,507053.0,A
+Egypt,2008,production_t,480071.0,A
+Egypt,2009,production_t,449009.0,A
+Egypt,2010,production_t,390932.0,A
+Egypt,2011,production_t,459650.0,A
+Egypt,2012,production_t,563070.0,A
+Egypt,2013,production_t,541790.0,A
+Egypt,2014,production_t,565669.0,A
+Egypt,2015,production_t,698927.0,A
+Egypt,2016,production_t,874748.0,A
+Egypt,2017,production_t,1094724.0,A
+Egypt,2018,production_t,1083771.0,A
+Egypt,2019,production_t,981000.0,A
+Egypt,2020,production_t,968400.0,A
+Egypt,2021,production_t,1056548.0,A
+Egypt,2022,production_t,1011444.0,A
+Egypt,2023,production_t,1185196.0,A
+Egypt,2024,production_t,1269795.45,I
+El Salvador,1961,area_ha,2300.0,A
+El Salvador,1962,area_ha,2300.0,A
+El Salvador,1963,area_ha,2300.0,A
+El Salvador,1964,area_ha,2300.0,A
+El Salvador,1965,area_ha,2300.0,A
+El Salvador,1966,area_ha,2300.0,A
+El Salvador,1967,area_ha,2300.0,A
+El Salvador,1968,area_ha,2300.0,A
+El Salvador,1969,area_ha,2300.0,A
+El Salvador,1970,area_ha,2300.0,A
+El Salvador,1971,area_ha,2700.0,E
+El Salvador,1972,area_ha,3000.0,E
+El Salvador,1973,area_ha,3400.0,E
+El Salvador,1974,area_ha,3650.0,E
+El Salvador,1975,area_ha,4000.0,E
+El Salvador,1976,area_ha,4300.0,E
+El Salvador,1977,area_ha,4600.0,E
+El Salvador,1978,area_ha,4600.0,E
+El Salvador,1979,area_ha,4500.0,E
+El Salvador,1980,area_ha,4500.0,E
+El Salvador,1981,area_ha,4600.0,E
+El Salvador,1982,area_ha,4700.0,E
+El Salvador,1983,area_ha,4800.0,E
+El Salvador,1984,area_ha,4900.0,E
+El Salvador,1985,area_ha,5000.0,E
+El Salvador,1986,area_ha,5000.0,E
+El Salvador,1987,area_ha,5000.0,E
+El Salvador,1988,area_ha,5000.0,E
+El Salvador,1989,area_ha,5000.0,E
+El Salvador,1990,area_ha,5676.0,E
+El Salvador,1991,area_ha,2365.0,I
+El Salvador,1992,area_ha,2411.0,I
+El Salvador,1993,area_ha,2546.0,I
+El Salvador,1994,area_ha,2641.0,I
+El Salvador,1995,area_ha,2740.0,I
+El Salvador,1996,area_ha,2842.0,I
+El Salvador,1997,area_ha,2948.0,I
+El Salvador,1998,area_ha,3058.0,I
+El Salvador,1999,area_ha,3172.0,I
+El Salvador,2000,area_ha,3290.0,I
+El Salvador,2001,area_ha,3412.0,I
+El Salvador,2002,area_ha,3539.0,I
+El Salvador,2003,area_ha,3670.0,I
+El Salvador,2004,area_ha,3802.0,I
+El Salvador,2005,area_ha,3933.0,I
+El Salvador,2006,area_ha,4069.0,I
+El Salvador,2007,area_ha,4211.0,I
+El Salvador,2008,area_ha,4416.0,I
+El Salvador,2009,area_ha,5605.0,I
+El Salvador,2010,area_ha,4800.0,E
+El Salvador,2011,area_ha,4798.0,I
+El Salvador,2012,area_ha,5000.0,E
+El Salvador,2013,area_ha,5000.0,E
+El Salvador,2014,area_ha,5421.0,I
+El Salvador,2015,area_ha,5655.0,I
+El Salvador,2016,area_ha,5359.0,E
+El Salvador,2017,area_ha,5557.0,I
+El Salvador,2018,area_ha,5677.0,I
+El Salvador,2019,area_ha,5668.0,I
+El Salvador,2020,area_ha,5678.0,I
+El Salvador,2021,area_ha,5844.0,I
+El Salvador,2022,area_ha,5730.0,E
+El Salvador,2023,area_ha,5751.0,E
+El Salvador,2024,area_ha,5775.0,E
+El Salvador,1961,production_t,1500.0,A
+El Salvador,1962,production_t,1500.0,A
+El Salvador,1963,production_t,1500.0,A
+El Salvador,1964,production_t,1500.0,A
+El Salvador,1965,production_t,1500.0,A
+El Salvador,1966,production_t,1500.0,A
+El Salvador,1967,production_t,1500.0,A
+El Salvador,1968,production_t,1500.0,A
+El Salvador,1969,production_t,1500.0,A
+El Salvador,1970,production_t,1500.0,A
+El Salvador,1971,production_t,1800.0,E
+El Salvador,1972,production_t,2000.0,E
+El Salvador,1973,production_t,2200.0,E
+El Salvador,1974,production_t,2400.0,E
+El Salvador,1975,production_t,2600.0,E
+El Salvador,1976,production_t,2800.0,E
+El Salvador,1977,production_t,3000.0,E
+El Salvador,1978,production_t,3000.0,E
+El Salvador,1979,production_t,3000.0,E
+El Salvador,1980,production_t,3000.0,E
+El Salvador,1981,production_t,3100.0,E
+El Salvador,1982,production_t,3150.0,E
+El Salvador,1983,production_t,3200.0,E
+El Salvador,1984,production_t,3300.0,E
+El Salvador,1985,production_t,3400.0,E
+El Salvador,1986,production_t,3400.0,E
+El Salvador,1987,production_t,3400.0,E
+El Salvador,1988,production_t,3400.0,E
+El Salvador,1989,production_t,3400.0,E
+El Salvador,1990,production_t,3142.0,E
+El Salvador,1991,production_t,3374.48,I
+El Salvador,1992,production_t,3500.0,E
+El Salvador,1993,production_t,3758.48,I
+El Salvador,1994,production_t,3964.64,I
+El Salvador,1995,production_t,4180.61,I
+El Salvador,1996,production_t,4406.84,I
+El Salvador,1997,production_t,4643.84,I
+El Salvador,1998,production_t,4892.13,I
+El Salvador,1999,production_t,5152.27,I
+El Salvador,2000,production_t,5424.88,I
+El Salvador,2001,production_t,5710.63,I
+El Salvador,2002,production_t,6010.24,I
+El Salvador,2003,production_t,6324.48,I
+El Salvador,2004,production_t,6654.19,I
+El Salvador,2005,production_t,7000.24,I
+El Salvador,2006,production_t,7363.57,I
+El Salvador,2007,production_t,7745.17,I
+El Salvador,2008,production_t,8146.06,I
+El Salvador,2009,production_t,8567.33,I
+El Salvador,2010,production_t,9000.0,E
+El Salvador,2011,production_t,9475.7,I
+El Salvador,2012,production_t,10250.0,E
+El Salvador,2013,production_t,10250.0,E
+El Salvador,2014,production_t,10887.27,I
+El Salvador,2015,production_t,11449.29,I
+El Salvador,2016,production_t,10862.19,E
+El Salvador,2017,production_t,11409.14,I
+El Salvador,2018,production_t,11240.2,E
+El Salvador,2019,production_t,11629.14,I
+El Salvador,2020,production_t,11426.16,E
+El Salvador,2021,production_t,11431.84,E
+El Salvador,2022,production_t,11495.71,E
+El Salvador,2023,production_t,11451.24,E
+El Salvador,2024,production_t,11459.6,E
+France,1961,area_ha,44756.0,A
+France,1962,area_ha,42191.0,A
+France,1963,area_ha,40753.0,A
+France,1964,area_ha,36348.0,A
+France,1965,area_ha,34482.0,A
+France,1966,area_ha,34400.0,A
+France,1967,area_ha,29405.0,A
+France,1968,area_ha,30855.0,A
+France,1969,area_ha,31139.0,A
+France,1970,area_ha,31000.0,E
+France,1971,area_ha,31317.0,A
+France,1972,area_ha,29890.0,A
+France,1973,area_ha,29315.0,A
+France,1974,area_ha,29590.0,A
+France,1975,area_ha,29715.0,A
+France,1976,area_ha,29890.0,A
+France,1977,area_ha,29710.0,A
+France,1978,area_ha,29843.0,A
+France,1979,area_ha,26000.0,E
+France,1980,area_ha,25000.0,E
+France,1981,area_ha,23565.0,A
+France,1982,area_ha,20000.0,E
+France,1983,area_ha,19000.0,E
+France,1984,area_ha,18318.0,A
+France,1985,area_ha,17813.0,A
+France,1986,area_ha,17542.0,A
+France,1987,area_ha,17388.0,A
+France,1988,area_ha,15915.0,A
+France,1989,area_ha,15600.0,A
+France,1990,area_ha,15412.0,A
+France,1991,area_ha,15216.0,A
+France,1992,area_ha,14977.0,A
+France,1993,area_ha,13514.0,A
+France,1994,area_ha,14911.0,A
+France,1995,area_ha,15090.0,A
+France,1996,area_ha,14992.0,A
+France,1997,area_ha,14020.0,A
+France,1998,area_ha,14263.0,A
+France,1999,area_ha,15313.0,A
+France,2000,area_ha,15558.0,A
+France,2001,area_ha,15889.0,A
+France,2002,area_ha,17037.0,A
+France,2003,area_ha,17353.0,A
+France,2004,area_ha,17813.0,A
+France,2005,area_ha,18339.0,A
+France,2006,area_ha,18805.0,A
+France,2007,area_ha,18853.0,A
+France,2008,area_ha,18851.0,A
+France,2009,area_ha,18961.0,A
+France,2010,area_ha,16875.0,A
+France,2011,area_ha,16945.0,A
+France,2012,area_ha,17055.0,A
+France,2013,area_ha,17174.0,A
+France,2014,area_ha,17214.0,A
+France,2015,area_ha,17326.0,A
+France,2016,area_ha,17379.0,A
+France,2017,area_ha,17379.0,A
+France,2018,area_ha,17400.0,A
+France,2019,area_ha,17720.0,A
+France,2020,area_ha,16700.0,A
+France,2021,area_ha,17010.0,A
+France,2022,area_ha,17180.0,A
+France,2023,area_ha,16790.0,A
+France,2024,area_ha,16310.0,A
+France,1961,production_t,2009.0,A
+France,1962,production_t,9424.0,A
+France,1963,production_t,10384.0,A
+France,1964,production_t,4826.0,A
+France,1965,production_t,7034.0,A
+France,1966,production_t,7800.0,A
+France,1967,production_t,7566.0,A
+France,1968,production_t,11123.0,A
+France,1969,production_t,20257.0,A
+France,1970,production_t,5583.0,A
+France,1971,production_t,17562.0,A
+France,1972,production_t,6680.0,A
+France,1973,production_t,14668.0,A
+France,1974,production_t,11570.0,A
+France,1975,production_t,15534.0,A
+France,1976,production_t,16212.0,A
+France,1977,production_t,10304.0,A
+France,1978,production_t,14707.0,A
+France,1979,production_t,13000.0,A
+France,1980,production_t,15100.0,A
+France,1981,production_t,10500.0,A
+France,1982,production_t,13900.0,A
+France,1983,production_t,15500.0,A
+France,1984,production_t,13570.0,A
+France,1985,production_t,8500.0,A
+France,1986,production_t,8100.0,A
+France,1987,production_t,13300.0,A
+France,1988,production_t,7400.0,A
+France,1989,production_t,11000.0,A
+France,1990,production_t,8450.0,A
+France,1991,production_t,14139.5,A
+France,1992,production_t,12197.9,A
+France,1993,production_t,11350.8,A
+France,1994,production_t,15342.6,A
+France,1995,production_t,11631.5,A
+France,1996,production_t,15616.1,A
+France,1997,production_t,13587.8,A
+France,1998,production_t,20244.1,A
+France,1999,production_t,16448.5,A
+France,2000,production_t,16541.5,A
+France,2001,production_t,16787.5,A
+France,2002,production_t,20611.0,A
+France,2003,production_t,22558.2,A
+France,2004,production_t,19962.2,A
+France,2005,production_t,21861.0,A
+France,2006,production_t,18382.0,A
+France,2007,production_t,22668.0,A
+France,2008,production_t,32116.0,A
+France,2009,production_t,31255.2,A
+France,2010,production_t,31706.0,A
+France,2011,production_t,23319.6,A
+France,2012,production_t,29561.3,A
+France,2013,production_t,29403.0,A
+France,2014,production_t,13006.0,A
+France,2015,production_t,34675.0,A
+France,2016,production_t,18333.0,A
+France,2017,production_t,18332.5,A
+France,2018,production_t,26040.0,A
+France,2019,production_t,23520.0,A
+France,2020,production_t,27690.0,A
+France,2021,production_t,27560.0,A
+France,2022,production_t,21930.0,A
+France,2023,production_t,29740.0,A
+France,2024,production_t,28200.0,A
+Greece,1961,area_ha,,M
+Greece,1962,area_ha,,M
+Greece,1963,area_ha,,M
+Greece,1964,area_ha,,M
+Greece,1965,area_ha,,M
+Greece,1966,area_ha,,M
+Greece,1967,area_ha,,M
+Greece,1968,area_ha,,M
+Greece,1969,area_ha,,M
+Greece,1970,area_ha,,M
+Greece,1971,area_ha,,M
+Greece,1972,area_ha,,M
+Greece,1973,area_ha,,M
+Greece,1974,area_ha,,M
+Greece,1975,area_ha,,M
+Greece,1976,area_ha,,M
+Greece,1977,area_ha,,M
+Greece,1978,area_ha,,M
+Greece,1979,area_ha,,M
+Greece,1980,area_ha,,M
+Greece,1981,area_ha,,M
+Greece,1982,area_ha,,M
+Greece,1983,area_ha,,M
+Greece,1984,area_ha,,M
+Greece,1985,area_ha,718000.0,E
+Greece,1986,area_ha,721000.0,E
+Greece,1987,area_ha,726000.0,E
+Greece,1988,area_ha,678000.0,A
+Greece,1989,area_ha,684000.0,A
+Greece,1990,area_ha,691000.0,A
+Greece,1991,area_ha,705000.0,A
+Greece,1992,area_ha,713000.0,A
+Greece,1993,area_ha,718514.0,A
+Greece,1994,area_ha,725718.0,A
+Greece,1995,area_ha,729344.0,A
+Greece,1996,area_ha,741568.0,A
+Greece,1997,area_ha,749090.0,A
+Greece,1998,area_ha,758138.0,A
+Greece,1999,area_ha,771980.0,A
+Greece,2000,area_ha,780357.0,A
+Greece,2001,area_ha,787500.0,A
+Greece,2002,area_ha,793449.0,A
+Greece,2003,area_ha,790840.0,A
+Greece,2004,area_ha,794160.0,A
+Greece,2005,area_ha,797321.0,A
+Greece,2006,area_ha,796972.0,A
+Greece,2007,area_ha,795724.0,A
+Greece,2008,area_ha,797906.0,A
+Greece,2009,area_ha,801533.0,A
+Greece,2010,area_ha,806451.0,A
+Greece,2011,area_ha,807567.0,A
+Greece,2012,area_ha,807696.0,A
+Greece,2013,area_ha,796674.0,A
+Greece,2014,area_ha,818285.0,A
+Greece,2015,area_ha,821206.0,A
+Greece,2016,area_ha,797820.0,A
+Greece,2017,area_ha,792643.0,A
+Greece,2018,area_ha,963120.0,A
+Greece,2019,area_ha,903080.0,A
+Greece,2020,area_ha,906020.0,A
+Greece,2021,area_ha,826390.0,A
+Greece,2022,area_ha,846660.0,A
+Greece,2023,area_ha,840620.0,A
+Greece,2024,area_ha,848400.0,A
+Greece,1961,production_t,1502500.0,A
+Greece,1962,production_t,469700.0,A
+Greece,1963,production_t,1254000.0,A
+Greece,1964,production_t,711900.0,A
+Greece,1965,production_t,969640.0,A
+Greece,1966,production_t,983080.0,A
+Greece,1967,production_t,1088490.0,A
+Greece,1968,production_t,830920.0,A
+Greece,1969,production_t,718900.0,A
+Greece,1970,production_t,992170.0,A
+Greece,1971,production_t,915450.0,A
+Greece,1972,production_t,1235320.0,A
+Greece,1973,production_t,1078660.0,A
+Greece,1974,production_t,1234960.0,A
+Greece,1975,production_t,1364880.0,A
+Greece,1976,production_t,1099240.0,A
+Greece,1977,production_t,1304120.0,A
+Greece,1978,production_t,1283250.0,A
+Greece,1979,production_t,1182380.0,A
+Greece,1980,production_t,1746370.0,A
+Greece,1981,production_t,1466990.0,A
+Greece,1982,production_t,1783230.0,A
+Greece,1983,production_t,1430530.0,A
+Greece,1984,production_t,1306623.0,A
+Greece,1985,production_t,1907000.0,A
+Greece,1986,production_t,1336761.0,A
+Greece,1987,production_t,1372315.0,A
+Greece,1988,production_t,1603430.0,A
+Greece,1989,production_t,1646725.0,A
+Greece,1990,production_t,1003724.0,A
+Greece,1991,production_t,2031000.0,A
+Greece,1992,production_t,1847000.0,A
+Greece,1993,production_t,1681065.92,A
+Greece,1994,production_t,2001782.49,A
+Greece,1995,production_t,2161730.87,A
+Greece,1996,production_t,2131711.22,A
+Greece,1997,production_t,2087160.79,A
+Greece,1998,production_t,2427612.57,A
+Greece,1999,production_t,2415049.29,A
+Greece,2000,production_t,2501916.4,A
+Greece,2001,production_t,2349933.77,A
+Greece,2002,production_t,2862958.42,A
+Greece,2003,production_t,2202856.49,A
+Greece,2004,production_t,2204020.0,A
+Greece,2005,production_t,2628910.54,A
+Greece,2006,production_t,2425149.0,A
+Greece,2007,production_t,2313016.63,A
+Greece,2008,production_t,2291979.69,A
+Greece,2009,production_t,2400580.2,A
+Greece,2010,production_t,2559567.11,A
+Greece,2011,production_t,2491025.8,A
+Greece,2012,production_t,2764017.32,A
+Greece,2013,production_t,1752074.83,A
+Greece,2014,production_t,2592375.17,A
+Greece,2015,production_t,2907865.78,A
+Greece,2016,production_t,2755431.0,A
+Greece,2017,production_t,2837778.0,A
+Greece,2018,production_t,2764628.38,A
+Greece,2019,production_t,3240063.0,A
+Greece,2020,production_t,3051400.0,A
+Greece,2021,production_t,3045100.0,A
+Greece,2022,production_t,3208908.0,A
+Greece,2023,production_t,2498942.0,A
+Iran (Islamic Republic of),1961,area_ha,5000.0,E
+Iran (Islamic Republic of),1962,area_ha,5000.0,E
+Iran (Islamic Republic of),1963,area_ha,5000.0,E
+Iran (Islamic Republic of),1964,area_ha,5000.0,E
+Iran (Islamic Republic of),1965,area_ha,5000.0,E
+Iran (Islamic Republic of),1966,area_ha,5000.0,E
+Iran (Islamic Republic of),1967,area_ha,5000.0,E
+Iran (Islamic Republic of),1968,area_ha,5000.0,E
+Iran (Islamic Republic of),1969,area_ha,5000.0,E
+Iran (Islamic Republic of),1970,area_ha,5000.0,E
+Iran (Islamic Republic of),1971,area_ha,2000.0,E
+Iran (Islamic Republic of),1972,area_ha,5000.0,E
+Iran (Islamic Republic of),1973,area_ha,5000.0,E
+Iran (Islamic Republic of),1974,area_ha,5000.0,E
+Iran (Islamic Republic of),1975,area_ha,5000.0,E
+Iran (Islamic Republic of),1976,area_ha,4800.0,E
+Iran (Islamic Republic of),1977,area_ha,4800.0,E
+Iran (Islamic Republic of),1978,area_ha,4500.0,E
+Iran (Islamic Republic of),1979,area_ha,4500.0,E
+Iran (Islamic Republic of),1980,area_ha,4500.0,E
+Iran (Islamic Republic of),1981,area_ha,2600.0,E
+Iran (Islamic Republic of),1982,area_ha,2598.0,A
+Iran (Islamic Republic of),1983,area_ha,3467.0,A
+Iran (Islamic Republic of),1984,area_ha,4104.0,A
+Iran (Islamic Republic of),1985,area_ha,4425.0,A
+Iran (Islamic Republic of),1986,area_ha,4494.0,A
+Iran (Islamic Republic of),1987,area_ha,5162.0,A
+Iran (Islamic Republic of),1988,area_ha,5871.0,A
+Iran (Islamic Republic of),1989,area_ha,6350.0,A
+Iran (Islamic Republic of),1990,area_ha,6935.0,A
+Iran (Islamic Republic of),1991,area_ha,3708.0,A
+Iran (Islamic Republic of),1992,area_ha,3732.0,A
+Iran (Islamic Republic of),1993,area_ha,4081.0,A
+Iran (Islamic Republic of),1994,area_ha,4411.0,A
+Iran (Islamic Republic of),1995,area_ha,4844.0,A
+Iran (Islamic Republic of),1996,area_ha,5161.0,A
+Iran (Islamic Republic of),1997,area_ha,6130.0,A
+Iran (Islamic Republic of),1998,area_ha,7056.0,A
+Iran (Islamic Republic of),1999,area_ha,8035.0,A
+Iran (Islamic Republic of),2000,area_ha,9787.0,A
+Iran (Islamic Republic of),2001,area_ha,12132.0,A
+Iran (Islamic Republic of),2002,area_ha,18539.0,A
+Iran (Islamic Republic of),2003,area_ha,15491.0,A
+Iran (Islamic Republic of),2004,area_ha,20641.0,A
+Iran (Islamic Republic of),2005,area_ha,23780.0,A
+Iran (Islamic Republic of),2006,area_ha,19562.0,A
+Iran (Islamic Republic of),2007,area_ha,29590.0,A
+Iran (Islamic Republic of),2008,area_ha,29683.0,A
+Iran (Islamic Republic of),2009,area_ha,53587.0,A
+Iran (Islamic Republic of),2010,area_ha,53129.0,A
+Iran (Islamic Republic of),2011,area_ha,50731.0,A
+Iran (Islamic Republic of),2012,area_ha,48909.0,A
+Iran (Islamic Republic of),2013,area_ha,51255.0,A
+Iran (Islamic Republic of),2014,area_ha,44803.0,A
+Iran (Islamic Republic of),2015,area_ha,38756.0,I
+Iran (Islamic Republic of),2016,area_ha,33214.0,I
+Iran (Islamic Republic of),2017,area_ha,24562.0,A
+Iran (Islamic Republic of),2018,area_ha,25468.0,I
+Iran (Islamic Republic of),2019,area_ha,33922.0,A
+Iran (Islamic Republic of),2020,area_ha,38351.0,I
+Iran (Islamic Republic of),2021,area_ha,24995.0,I
+Iran (Islamic Republic of),2022,area_ha,36301.0,I
+Iran (Islamic Republic of),2023,area_ha,33080.0,I
+Iran (Islamic Republic of),2024,area_ha,34142.0,I
+Iran (Islamic Republic of),1961,production_t,15000.0,X
+Iran (Islamic Republic of),1962,production_t,15000.0,X
+Iran (Islamic Republic of),1963,production_t,15000.0,X
+Iran (Islamic Republic of),1964,production_t,15000.0,X
+Iran (Islamic Republic of),1965,production_t,15000.0,X
+Iran (Islamic Republic of),1966,production_t,15000.0,X
+Iran (Islamic Republic of),1967,production_t,15000.0,X
+Iran (Islamic Republic of),1968,production_t,15000.0,X
+Iran (Islamic Republic of),1969,production_t,12000.0,X
+Iran (Islamic Republic of),1970,production_t,15000.0,X
+Iran (Islamic Republic of),1971,production_t,2950.0,A
+Iran (Islamic Republic of),1972,production_t,13500.0,A
+Iran (Islamic Republic of),1973,production_t,13000.0,X
+Iran (Islamic Republic of),1974,production_t,16000.0,X
+Iran (Islamic Republic of),1975,production_t,13000.0,X
+Iran (Islamic Republic of),1976,production_t,9000.0,A
+Iran (Islamic Republic of),1977,production_t,11000.0,E
+Iran (Islamic Republic of),1978,production_t,9000.0,E
+Iran (Islamic Republic of),1979,production_t,7000.0,E
+Iran (Islamic Republic of),1980,production_t,10000.0,E
+Iran (Islamic Republic of),1981,production_t,9000.0,E
+Iran (Islamic Republic of),1982,production_t,9848.0,A
+Iran (Islamic Republic of),1983,production_t,7541.0,A
+Iran (Islamic Republic of),1984,production_t,10302.0,A
+Iran (Islamic Republic of),1985,production_t,8278.0,A
+Iran (Islamic Republic of),1986,production_t,13972.0,A
+Iran (Islamic Republic of),1987,production_t,8382.0,A
+Iran (Islamic Republic of),1988,production_t,14312.0,A
+Iran (Islamic Republic of),1989,production_t,12637.0,A
+Iran (Islamic Republic of),1990,production_t,16153.0,A
+Iran (Islamic Republic of),1991,production_t,8322.3,A
+Iran (Islamic Republic of),1992,production_t,11366.0,A
+Iran (Islamic Republic of),1993,production_t,7555.0,A
+Iran (Islamic Republic of),1994,production_t,17562.0,A
+Iran (Islamic Republic of),1995,production_t,19310.0,A
+Iran (Islamic Republic of),1996,production_t,24781.0,A
+Iran (Islamic Republic of),1997,production_t,23349.1,A
+Iran (Islamic Republic of),1998,production_t,25819.0,A
+Iran (Islamic Republic of),1999,production_t,23392.0,A
+Iran (Islamic Republic of),2000,production_t,34649.4,A
+Iran (Islamic Republic of),2001,production_t,38040.0,A
+Iran (Islamic Republic of),2002,production_t,47252.1,A
+Iran (Islamic Republic of),2003,production_t,45420.0,A
+Iran (Islamic Republic of),2004,production_t,38397.0,A
+Iran (Islamic Republic of),2005,production_t,61339.0,A
+Iran (Islamic Republic of),2006,production_t,54713.0,A
+Iran (Islamic Republic of),2007,production_t,62411.3,A
+Iran (Islamic Republic of),2008,production_t,27777.1,A
+Iran (Islamic Republic of),2009,production_t,78450.2,A
+Iran (Islamic Republic of),2010,production_t,58900.2,A
+Iran (Islamic Republic of),2011,production_t,102980.0,A
+Iran (Islamic Republic of),2012,production_t,69480.0,A
+Iran (Islamic Republic of),2013,production_t,98810.0,A
+Iran (Islamic Republic of),2014,production_t,43797.0,A
+Iran (Islamic Republic of),2015,production_t,85498.51,I
+Iran (Islamic Republic of),2016,production_t,93995.91,I
+Iran (Islamic Republic of),2017,production_t,137869.0,A
+Iran (Islamic Republic of),2018,production_t,85913.18,A
+Iran (Islamic Republic of),2019,production_t,101355.11,A
+Iran (Islamic Republic of),2020,production_t,101176.88,I
+Iran (Islamic Republic of),2021,production_t,78235.06,A
+Iran (Islamic Republic of),2022,production_t,114599.87,A
+Iran (Islamic Republic of),2023,production_t,112637.16,I
+Iran (Islamic Republic of),2024,production_t,115860.51,I
+Iraq,1961,area_ha,,M
+Iraq,1962,area_ha,,M
+Iraq,1963,area_ha,,M
+Iraq,1964,area_ha,,M
+Iraq,1965,area_ha,,M
+Iraq,1966,area_ha,,M
+Iraq,1967,area_ha,,M
+Iraq,1968,area_ha,,M
+Iraq,1969,area_ha,,M
+Iraq,1970,area_ha,,M
+Iraq,1971,area_ha,,M
+Iraq,1972,area_ha,,M
+Iraq,1973,area_ha,,M
+Iraq,1974,area_ha,,M
+Iraq,1975,area_ha,,M
+Iraq,1976,area_ha,,M
+Iraq,1977,area_ha,,M
+Iraq,1978,area_ha,,M
+Iraq,1979,area_ha,,M
+Iraq,1980,area_ha,,M
+Iraq,1981,area_ha,,M
+Iraq,1982,area_ha,,M
+Iraq,1983,area_ha,,M
+Iraq,1984,area_ha,,M
+Iraq,1985,area_ha,3500.0,E
+Iraq,1986,area_ha,3500.0,E
+Iraq,1987,area_ha,3500.0,E
+Iraq,1988,area_ha,3500.0,E
+Iraq,1989,area_ha,3500.0,E
+Iraq,1990,area_ha,3631.0,E
+Iraq,1991,area_ha,2026.0,I
+Iraq,1992,area_ha,4052.0,I
+Iraq,1993,area_ha,4342.0,I
+Iraq,1994,area_ha,4087.0,I
+Iraq,1995,area_ha,3800.0,I
+Iraq,1996,area_ha,3550.0,E
+Iraq,1997,area_ha,3600.0,E
+Iraq,1998,area_ha,3650.0,E
+Iraq,1999,area_ha,3000.0,E
+Iraq,2000,area_ha,2000.0,E
+Iraq,2001,area_ha,1700.0,E
+Iraq,2002,area_ha,1620.0,I
+Iraq,2003,area_ha,1250.0,E
+Iraq,2004,area_ha,950.0,E
+Iraq,2005,area_ha,927.0,I
+Iraq,2006,area_ha,921.0,I
+Iraq,2007,area_ha,2800.0,E
+Iraq,2008,area_ha,3400.0,E
+Iraq,2009,area_ha,4050.0,E
+Iraq,2010,area_ha,4700.0,E
+Iraq,2011,area_ha,4543.0,I
+Iraq,2012,area_ha,4500.0,E
+Iraq,2013,area_ha,4650.0,E
+Iraq,2014,area_ha,4530.0,I
+Iraq,2015,area_ha,2001.0,I
+Iraq,2016,area_ha,2319.0,I
+Iraq,2017,area_ha,2663.0,I
+Iraq,2018,area_ha,3246.0,I
+Iraq,2019,area_ha,9720.0,A
+Iraq,2020,area_ha,6640.0,A
+Iraq,2021,area_ha,8170.0,A
+Iraq,2022,area_ha,7479.0,I
+Iraq,2023,area_ha,6748.0,I
+Iraq,2024,area_ha,7115.0,I
+Iraq,1961,production_t,8000.0,X
+Iraq,1962,production_t,8000.0,X
+Iraq,1963,production_t,8000.0,X
+Iraq,1964,production_t,9000.0,X
+Iraq,1965,production_t,9000.0,X
+Iraq,1966,production_t,9000.0,X
+Iraq,1967,production_t,9000.0,X
+Iraq,1968,production_t,9000.0,X
+Iraq,1969,production_t,7000.0,X
+Iraq,1970,production_t,10000.0,X
+Iraq,1971,production_t,10000.0,E
+Iraq,1972,production_t,10000.0,E
+Iraq,1973,production_t,9000.0,E
+Iraq,1974,production_t,8500.0,E
+Iraq,1975,production_t,8000.0,E
+Iraq,1976,production_t,7000.0,E
+Iraq,1977,production_t,6500.0,E
+Iraq,1978,production_t,5000.0,E
+Iraq,1979,production_t,3500.0,E
+Iraq,1980,production_t,2100.0,A
+Iraq,1981,production_t,2000.0,A
+Iraq,1982,production_t,2500.0,A
+Iraq,1983,production_t,3000.0,A
+Iraq,1984,production_t,5000.0,A
+Iraq,1985,production_t,6000.0,E
+Iraq,1986,production_t,7000.0,E
+Iraq,1987,production_t,9000.0,E
+Iraq,1988,production_t,11000.0,X
+Iraq,1989,production_t,12000.0,X
+Iraq,1990,production_t,12000.0,X
+Iraq,1991,production_t,7000.0,E
+Iraq,1992,production_t,14000.0,X
+Iraq,1993,production_t,15000.0,X
+Iraq,1994,production_t,14000.0,E
+Iraq,1995,production_t,13000.0,E
+Iraq,1996,production_t,12500.0,E
+Iraq,1997,production_t,13000.0,E
+Iraq,1998,production_t,13500.0,E
+Iraq,1999,production_t,11500.0,E
+Iraq,2000,production_t,6000.0,A
+Iraq,2001,production_t,6000.0,A
+Iraq,2002,production_t,5500.0,A
+Iraq,2003,production_t,4000.0,A
+Iraq,2004,production_t,3000.0,A
+Iraq,2005,production_t,3000.0,A
+Iraq,2006,production_t,3000.0,A
+Iraq,2007,production_t,9052.0,A
+Iraq,2008,production_t,10840.0,A
+Iraq,2009,production_t,12992.0,A
+Iraq,2010,production_t,15113.0,A
+Iraq,2011,production_t,17421.0,A
+Iraq,2012,production_t,20379.0,A
+Iraq,2013,production_t,24136.0,A
+Iraq,2014,production_t,24768.0,A
+Iraq,2015,production_t,8268.0,A
+Iraq,2016,production_t,9332.0,A
+Iraq,2017,production_t,10203.0,A
+Iraq,2018,production_t,12292.0,A
+Iraq,2019,production_t,34501.0,A
+Iraq,2020,production_t,33912.0,A
+Iraq,2021,production_t,33314.0,A
+Iraq,2022,production_t,30629.35,I
+Iraq,2023,production_t,28101.77,I
+Iraq,2024,production_t,29534.27,I
+Israel,1961,area_ha,10000.0,E
+Israel,1962,area_ha,5000.0,E
+Israel,1963,area_ha,10000.0,E
+Israel,1964,area_ha,11000.0,E
+Israel,1965,area_ha,11000.0,E
+Israel,1966,area_ha,11400.0,A
+Israel,1967,area_ha,11000.0,A
+Israel,1968,area_ha,10900.0,A
+Israel,1969,area_ha,10700.0,A
+Israel,1970,area_ha,10600.0,A
+Israel,1971,area_ha,10300.0,A
+Israel,1972,area_ha,10300.0,A
+Israel,1973,area_ha,10000.0,A
+Israel,1974,area_ha,9900.0,A
+Israel,1975,area_ha,10000.0,A
+Israel,1976,area_ha,10070.0,A
+Israel,1977,area_ha,10430.0,A
+Israel,1978,area_ha,11350.0,A
+Israel,1979,area_ha,12240.0,A
+Israel,1980,area_ha,9500.0,A
+Israel,1981,area_ha,9890.0,A
+Israel,1982,area_ha,11260.0,A
+Israel,1983,area_ha,12860.0,A
+Israel,1984,area_ha,11780.0,A
+Israel,1985,area_ha,11390.0,A
+Israel,1986,area_ha,12250.0,A
+Israel,1987,area_ha,12480.0,A
+Israel,1988,area_ha,12470.0,A
+Israel,1989,area_ha,12400.0,A
+Israel,1990,area_ha,12650.0,A
+Israel,1991,area_ha,12989.0,A
+Israel,1992,area_ha,13130.0,A
+Israel,1993,area_ha,12970.0,A
+Israel,1994,area_ha,13920.0,A
+Israel,1995,area_ha,14310.0,A
+Israel,1996,area_ha,15420.0,A
+Israel,1997,area_ha,15730.0,A
+Israel,1998,area_ha,15830.0,A
+Israel,1999,area_ha,17490.0,A
+Israel,2000,area_ha,18740.0,A
+Israel,2001,area_ha,19450.0,A
+Israel,2002,area_ha,20060.0,A
+Israel,2003,area_ha,20700.0,E
+Israel,2004,area_ha,21300.0,E
+Israel,2005,area_ha,22000.0,E
+Israel,2006,area_ha,20000.0,E
+Israel,2007,area_ha,16000.0,E
+Israel,2008,area_ha,20000.0,E
+Israel,2009,area_ha,19000.0,E
+Israel,2010,area_ha,33001.0,I
+Israel,2011,area_ha,22000.0,A
+Israel,2012,area_ha,33700.0,A
+Israel,2013,area_ha,33700.0,A
+Israel,2014,area_ha,33700.0,A
+Israel,2015,area_ha,33700.0,A
+Israel,2016,area_ha,33700.0,A
+Israel,2017,area_ha,33700.0,A
+Israel,2018,area_ha,33700.0,A
+Israel,2019,area_ha,33700.0,A
+Israel,2020,area_ha,33700.0,A
+Israel,2021,area_ha,33700.0,A
+Israel,2022,area_ha,33700.0,A
+Israel,2023,area_ha,33700.0,A
+Israel,2024,area_ha,33700.0,A
+Israel,1961,production_t,20800.0,A
+Israel,1962,production_t,4800.0,A
+Israel,1963,production_t,13000.0,A
+Israel,1964,production_t,21000.0,A
+Israel,1965,production_t,10500.0,A
+Israel,1966,production_t,10900.0,A
+Israel,1967,production_t,24500.0,A
+Israel,1968,production_t,9500.0,A
+Israel,1969,production_t,21100.0,A
+Israel,1970,production_t,6600.0,A
+Israel,1971,production_t,12500.0,A
+Israel,1972,production_t,27000.0,A
+Israel,1973,production_t,4000.0,A
+Israel,1974,production_t,30200.0,A
+Israel,1975,production_t,4900.0,A
+Israel,1976,production_t,19500.0,A
+Israel,1977,production_t,8100.0,A
+Israel,1978,production_t,35000.0,A
+Israel,1979,production_t,8200.0,A
+Israel,1980,production_t,45000.0,A
+Israel,1981,production_t,19700.0,A
+Israel,1982,production_t,37200.0,A
+Israel,1983,production_t,37200.0,A
+Israel,1984,production_t,17300.0,A
+Israel,1985,production_t,39000.0,A
+Israel,1986,production_t,38000.0,A
+Israel,1987,production_t,25000.0,A
+Israel,1988,production_t,39000.0,A
+Israel,1989,production_t,19500.0,A
+Israel,1990,production_t,41500.0,A
+Israel,1991,production_t,17000.0,A
+Israel,1992,production_t,48000.0,A
+Israel,1993,production_t,9500.0,A
+Israel,1994,production_t,26500.0,A
+Israel,1995,production_t,36500.0,A
+Israel,1996,production_t,41000.0,A
+Israel,1997,production_t,18700.0,A
+Israel,1998,production_t,32000.0,A
+Israel,1999,production_t,23200.0,A
+Israel,2000,production_t,56000.0,A
+Israel,2001,production_t,26000.0,A
+Israel,2002,production_t,56000.0,A
+Israel,2003,production_t,21500.0,A
+Israel,2004,production_t,62000.0,A
+Israel,2005,production_t,29000.0,A
+Israel,2006,production_t,60000.0,A
+Israel,2007,production_t,29500.0,A
+Israel,2008,production_t,48750.0,A
+Israel,2009,production_t,30500.0,A
+Israel,2010,production_t,73500.0,A
+Israel,2011,production_t,66000.0,A
+Israel,2012,production_t,63000.0,A
+Israel,2013,production_t,77000.0,A
+Israel,2014,production_t,90000.0,A
+Israel,2015,production_t,98000.0,A
+Israel,2016,production_t,91000.0,A
+Israel,2017,production_t,87000.0,A
+Israel,2018,production_t,54500.0,A
+Israel,2019,production_t,108000.0,A
+Israel,2020,production_t,83000.0,A
+Israel,2021,production_t,70000.0,A
+Israel,2022,production_t,138000.0,A
+Israel,2023,production_t,46000.0,A
+Israel,2024,production_t,29000.0,A
+Italy,1961,area_ha,1228800.0,X
+Italy,1962,area_ha,1248300.0,X
+Italy,1963,area_ha,1225300.0,X
+Italy,1964,area_ha,1234200.0,X
+Italy,1965,area_ha,1242700.0,X
+Italy,1966,area_ha,1262800.0,X
+Italy,1967,area_ha,1266100.0,X
+Italy,1968,area_ha,1269600.0,X
+Italy,1969,area_ha,1272200.0,X
+Italy,1970,area_ha,1305900.0,X
+Italy,1971,area_ha,1352700.0,X
+Italy,1972,area_ha,1345400.0,X
+Italy,1973,area_ha,1349400.0,X
+Italy,1974,area_ha,1389200.0,X
+Italy,1975,area_ha,1386800.0,X
+Italy,1976,area_ha,1385700.0,X
+Italy,1977,area_ha,1386300.0,X
+Italy,1978,area_ha,1385100.0,X
+Italy,1979,area_ha,1248200.0,X
+Italy,1980,area_ha,1246900.0,X
+Italy,1981,area_ha,1245000.0,X
+Italy,1982,area_ha,1242800.0,X
+Italy,1983,area_ha,1241126.0,A
+Italy,1984,area_ha,1242704.0,A
+Italy,1985,area_ha,1183467.0,A
+Italy,1986,area_ha,1150949.0,A
+Italy,1987,area_ha,1149676.0,A
+Italy,1988,area_ha,1141145.0,A
+Italy,1989,area_ha,1137672.0,A
+Italy,1990,area_ha,1134133.0,A
+Italy,1991,area_ha,1115322.0,A
+Italy,1992,area_ha,1125435.0,A
+Italy,1993,area_ha,1119210.0,A
+Italy,1994,area_ha,1118740.0,A
+Italy,1995,area_ha,1106662.0,A
+Italy,1996,area_ha,1104120.0,A
+Italy,1997,area_ha,1124320.0,A
+Italy,1998,area_ha,1115100.0,A
+Italy,1999,area_ha,1128266.0,A
+Italy,2000,area_ha,1161600.0,A
+Italy,2001,area_ha,1164558.0,A
+Italy,2002,area_ha,1170362.0,A
+Italy,2003,area_ha,1162713.0,A
+Italy,2004,area_ha,1166000.0,A
+Italy,2005,area_ha,1168600.0,A
+Italy,2006,area_ha,1167862.0,A
+Italy,2007,area_ha,1161311.0,A
+Italy,2008,area_ha,1180500.0,A
+Italy,2009,area_ha,1190000.0,A
+Italy,2010,area_ha,1190800.0,A
+Italy,2011,area_ha,1144422.0,A
+Italy,2012,area_ha,1125382.0,A
+Italy,2013,area_ha,1146863.0,A
+Italy,2014,area_ha,1156784.0,A
+Italy,2015,area_ha,1147877.0,A
+Italy,2016,area_ha,1144947.0,A
+Italy,2017,area_ha,1141893.0,A
+Italy,2018,area_ha,1142120.0,A
+Italy,2019,area_ha,1139470.0,A
+Italy,2020,area_ha,1145520.0,A
+Italy,2021,area_ha,1129000.0,A
+Italy,2022,area_ha,1076520.0,A
+Italy,2023,area_ha,1080060.0,A
+Italy,2024,area_ha,1083010.0,A
+Italy,1961,production_t,2250000.0,A
+Italy,1962,production_t,1741000.0,A
+Italy,1963,production_t,2861000.0,A
+Italy,1964,production_t,1878000.0,A
+Italy,1965,production_t,2232000.0,A
+Italy,1966,production_t,1808400.0,A
+Italy,1967,production_t,2712200.0,A
+Italy,1968,production_t,1932900.0,A
+Italy,1969,production_t,2412800.0,A
+Italy,1970,production_t,2120500.0,A
+Italy,1971,production_t,3055900.0,A
+Italy,1972,production_t,1779200.0,A
+Italy,1973,production_t,2695800.0,A
+Italy,1974,production_t,2237000.0,A
+Italy,1975,production_t,3228000.0,A
+Italy,1976,production_t,1668100.0,A
+Italy,1977,production_t,3459500.0,A
+Italy,1978,production_t,2308100.0,A
+Italy,1979,production_t,2370000.0,A
+Italy,1980,production_t,3490800.0,A
+Italy,1981,production_t,3024000.0,A
+Italy,1982,production_t,2131700.0,A
+Italy,1983,production_t,4206000.0,A
+Italy,1984,production_t,1844500.0,A
+Italy,1985,production_t,3387900.0,A
+Italy,1986,production_t,1820400.0,A
+Italy,1987,production_t,3457400.0,A
+Italy,1988,production_t,2218130.0,A
+Italy,1989,production_t,3055810.0,A
+Italy,1990,production_t,912540.0,A
+Italy,1991,production_t,3945830.0,A
+Italy,1992,production_t,2366366.0,A
+Italy,1993,production_t,2992866.0,A
+Italy,1994,production_t,2640328.0,A
+Italy,1995,production_t,3288580.0,A
+Italy,1996,production_t,2147340.0,A
+Italy,1997,production_t,3591085.0,A
+Italy,1998,production_t,2548510.0,A
+Italy,1999,production_t,3765100.0,A
+Italy,2000,production_t,2821000.0,A
+Italy,2001,production_t,3016200.0,A
+Italy,2002,production_t,3231300.0,A
+Italy,2003,production_t,3546130.0,A
+Italy,2004,production_t,4534231.0,A
+Italy,2005,production_t,3774812.0,A
+Italy,2006,production_t,3415683.0,A
+Italy,2007,production_t,3249800.0,A
+Italy,2008,production_t,3473600.0,A
+Italy,2009,production_t,3286600.0,A
+Italy,2010,production_t,3170700.0,A
+Italy,2011,production_t,3182204.0,A
+Italy,2012,production_t,3017537.1,A
+Italy,2013,production_t,2940545.2,A
+Italy,2014,production_t,1963676.0,A
+Italy,2015,production_t,2732893.9,A
+Italy,2016,production_t,2038303.0,A
+Italy,2017,production_t,2597974.0,A
+Italy,2018,production_t,1953540.0,A
+Italy,2019,production_t,2194110.0,A
+Italy,2020,production_t,2207150.0,A
+Italy,2021,production_t,2270630.0,A
+Italy,2022,production_t,2160400.0,A
+Italy,2023,production_t,2397880.0,A
+Italy,2024,production_t,2299660.0,A
+Jordan,1961,area_ha,63500.0,E
+Jordan,1962,area_ha,12800.0,E
+Jordan,1963,area_ha,56374.0,A
+Jordan,1964,area_ha,58029.0,A
+Jordan,1965,area_ha,65358.0,A
+Jordan,1966,area_ha,65358.0,A
+Jordan,1967,area_ha,62157.0,A
+Jordan,1968,area_ha,8815.0,A
+Jordan,1969,area_ha,14863.0,A
+Jordan,1970,area_ha,9634.0,A
+Jordan,1971,area_ha,27810.0,A
+Jordan,1972,area_ha,31780.0,A
+Jordan,1973,area_ha,32420.0,A
+Jordan,1974,area_ha,32106.0,A
+Jordan,1975,area_ha,21519.0,A
+Jordan,1976,area_ha,25571.0,A
+Jordan,1977,area_ha,18382.0,A
+Jordan,1978,area_ha,21569.0,A
+Jordan,1979,area_ha,32471.0,A
+Jordan,1980,area_ha,27660.0,A
+Jordan,1981,area_ha,29202.0,A
+Jordan,1982,area_ha,30305.0,A
+Jordan,1983,area_ha,27795.0,A
+Jordan,1984,area_ha,30620.0,A
+Jordan,1985,area_ha,29775.0,A
+Jordan,1986,area_ha,34493.0,A
+Jordan,1987,area_ha,38145.0,A
+Jordan,1988,area_ha,36276.0,A
+Jordan,1989,area_ha,36397.0,A
+Jordan,1990,area_ha,36457.0,A
+Jordan,1991,area_ha,36607.0,A
+Jordan,1992,area_ha,39215.0,A
+Jordan,1993,area_ha,39547.0,A
+Jordan,1994,area_ha,53435.0,A
+Jordan,1995,area_ha,54253.0,A
+Jordan,1996,area_ha,54782.0,A
+Jordan,1997,area_ha,61602.0,A
+Jordan,1998,area_ha,62604.0,A
+Jordan,1999,area_ha,63260.0,A
+Jordan,2000,area_ha,63753.0,A
+Jordan,2001,area_ha,64101.0,A
+Jordan,2002,area_ha,64484.0,A
+Jordan,2003,area_ha,64441.0,A
+Jordan,2004,area_ha,64495.0,A
+Jordan,2005,area_ha,64523.0,A
+Jordan,2006,area_ha,64532.0,A
+Jordan,2007,area_ha,60140.0,A
+Jordan,2008,area_ha,60531.0,A
+Jordan,2009,area_ha,60660.0,A
+Jordan,2010,area_ha,60879.0,A
+Jordan,2011,area_ha,62088.0,A
+Jordan,2012,area_ha,62687.0,A
+Jordan,2013,area_ha,62390.0,A
+Jordan,2014,area_ha,62656.0,A
+Jordan,2015,area_ha,63883.0,A
+Jordan,2016,area_ha,63963.0,A
+Jordan,2017,area_ha,56214.0,A
+Jordan,2018,area_ha,56599.0,A
+Jordan,2019,area_ha,56952.0,A
+Jordan,2020,area_ha,57052.0,A
+Jordan,2021,area_ha,56953.0,A
+Jordan,2022,area_ha,57198.0,A
+Jordan,2023,area_ha,57840.0,A
+Jordan,2024,area_ha,57840.0,A
+Jordan,1961,production_t,114428.0,A
+Jordan,1962,production_t,7354.0,A
+Jordan,1963,production_t,38655.0,A
+Jordan,1964,production_t,98312.0,A
+Jordan,1965,production_t,37417.0,A
+Jordan,1966,production_t,32700.0,A
+Jordan,1967,production_t,106753.0,A
+Jordan,1968,production_t,16715.0,A
+Jordan,1969,production_t,23676.0,A
+Jordan,1970,production_t,10373.0,A
+Jordan,1971,production_t,18500.0,A
+Jordan,1972,production_t,35000.0,A
+Jordan,1973,production_t,9489.0,A
+Jordan,1974,production_t,40529.0,A
+Jordan,1975,production_t,4683.0,A
+Jordan,1976,production_t,22540.0,A
+Jordan,1977,production_t,8320.0,A
+Jordan,1978,production_t,36938.0,A
+Jordan,1979,production_t,6842.0,A
+Jordan,1980,production_t,44461.0,A
+Jordan,1981,production_t,18851.0,A
+Jordan,1982,production_t,40366.0,A
+Jordan,1983,production_t,22200.0,A
+Jordan,1984,production_t,49951.0,A
+Jordan,1985,production_t,19700.0,A
+Jordan,1986,production_t,31781.0,A
+Jordan,1987,production_t,20474.0,A
+Jordan,1988,production_t,70795.0,A
+Jordan,1989,production_t,25683.0,A
+Jordan,1990,production_t,63669.0,A
+Jordan,1991,production_t,40571.0,A
+Jordan,1992,production_t,81808.0,A
+Jordan,1993,production_t,31809.0,A
+Jordan,1994,production_t,94071.0,A
+Jordan,1995,production_t,63151.0,A
+Jordan,1996,production_t,88590.0,A
+Jordan,1997,production_t,57145.0,A
+Jordan,1998,production_t,137546.0,A
+Jordan,1999,production_t,38313.0,A
+Jordan,2000,production_t,134285.0,A
+Jordan,2001,production_t,65701.0,A
+Jordan,2002,production_t,180900.0,A
+Jordan,2003,production_t,117958.0,A
+Jordan,2004,production_t,160738.0,A
+Jordan,2005,production_t,113070.0,A
+Jordan,2006,production_t,146829.0,A
+Jordan,2007,production_t,125029.0,A
+Jordan,2008,production_t,94068.0,A
+Jordan,2009,production_t,140719.0,A
+Jordan,2010,production_t,171672.0,A
+Jordan,2011,production_t,131847.0,A
+Jordan,2012,production_t,155640.0,A
+Jordan,2013,production_t,128186.0,A
+Jordan,2014,production_t,155764.0,A
+Jordan,2015,production_t,200896.0,A
+Jordan,2016,production_t,115812.0,A
+Jordan,2017,production_t,145332.0,A
+Jordan,2018,production_t,125150.0,A
+Jordan,2019,production_t,214994.0,A
+Jordan,2020,production_t,169265.0,A
+Jordan,2021,production_t,151308.0,A
+Jordan,2022,production_t,162661.2,A
+Jordan,2023,production_t,169457.6,A
+Jordan,2024,production_t,220746.36,A
+Kuwait,1961,area_ha,0.0,A
+Kuwait,1962,area_ha,0.0,A
+Kuwait,1963,area_ha,0.0,A
+Kuwait,1964,area_ha,0.0,A
+Kuwait,1965,area_ha,0.0,A
+Kuwait,1966,area_ha,0.0,A
+Kuwait,1967,area_ha,0.0,A
+Kuwait,1968,area_ha,0.0,A
+Kuwait,1969,area_ha,0.0,A
+Kuwait,1970,area_ha,0.0,A
+Kuwait,1971,area_ha,0.0,A
+Kuwait,1972,area_ha,0.0,A
+Kuwait,1973,area_ha,0.0,A
+Kuwait,1974,area_ha,0.0,A
+Kuwait,1975,area_ha,4.0,E
+Kuwait,1976,area_ha,4.0,E
+Kuwait,1977,area_ha,5.0,E
+Kuwait,1978,area_ha,1.0,E
+Kuwait,1979,area_ha,5.0,E
+Kuwait,1980,area_ha,5.0,E
+Kuwait,1981,area_ha,5.0,E
+Kuwait,1982,area_ha,5.0,E
+Kuwait,1983,area_ha,5.0,E
+Kuwait,1984,area_ha,5.0,E
+Kuwait,1985,area_ha,6.0,E
+Kuwait,1986,area_ha,7.0,E
+Kuwait,1987,area_ha,6.0,E
+Kuwait,1988,area_ha,8.0,E
+Kuwait,1989,area_ha,7.0,E
+Kuwait,1990,area_ha,10.0,E
+Kuwait,1991,area_ha,9.0,E
+Kuwait,1992,area_ha,0.0,A
+Kuwait,1993,area_ha,0.0,A
+Kuwait,1994,area_ha,0.0,A
+Kuwait,1995,area_ha,0.0,A
+Kuwait,1996,area_ha,0.0,A
+Kuwait,1997,area_ha,1.0,A
+Kuwait,1998,area_ha,1.0,A
+Kuwait,1999,area_ha,1.0,A
+Kuwait,2000,area_ha,0.0,A
+Kuwait,2001,area_ha,1.0,A
+Kuwait,2002,area_ha,2.0,A
+Kuwait,2003,area_ha,2.0,A
+Kuwait,2004,area_ha,2.0,A
+Kuwait,2005,area_ha,9.0,A
+Kuwait,2006,area_ha,16.0,A
+Kuwait,2007,area_ha,17.0,A
+Kuwait,2008,area_ha,15.0,A
+Kuwait,2009,area_ha,16.0,A
+Kuwait,2010,area_ha,18.0,A
+Kuwait,2011,area_ha,82.0,A
+Kuwait,2012,area_ha,21.0,A
+Kuwait,2013,area_ha,27.0,A
+Kuwait,2014,area_ha,38.0,A
+Kuwait,2015,area_ha,29.0,A
+Kuwait,2016,area_ha,33.0,A
+Kuwait,2017,area_ha,30.0,A
+Kuwait,2018,area_ha,35.0,A
+Kuwait,2019,area_ha,42.0,A
+Kuwait,2020,area_ha,70.0,A
+Kuwait,2021,area_ha,60.0,A
+Kuwait,2022,area_ha,55.0,I
+Kuwait,2023,area_ha,57.0,I
+Kuwait,2024,area_ha,56.0,I
+Kuwait,1961,production_t,0.0,A
+Kuwait,1962,production_t,0.0,A
+Kuwait,1963,production_t,0.0,A
+Kuwait,1964,production_t,0.0,A
+Kuwait,1965,production_t,0.0,A
+Kuwait,1966,production_t,0.0,A
+Kuwait,1967,production_t,0.0,A
+Kuwait,1968,production_t,0.0,A
+Kuwait,1969,production_t,0.0,A
+Kuwait,1970,production_t,0.0,A
+Kuwait,1971,production_t,0.0,A
+Kuwait,1972,production_t,0.0,A
+Kuwait,1973,production_t,0.0,A
+Kuwait,1974,production_t,0.0,A
+Kuwait,1975,production_t,4.0,A
+Kuwait,1976,production_t,4.0,A
+Kuwait,1977,production_t,5.0,A
+Kuwait,1978,production_t,1.0,A
+Kuwait,1979,production_t,5.0,A
+Kuwait,1980,production_t,5.0,A
+Kuwait,1981,production_t,5.0,E
+Kuwait,1982,production_t,5.0,E
+Kuwait,1983,production_t,5.0,E
+Kuwait,1984,production_t,6.0,E
+Kuwait,1985,production_t,7.0,E
+Kuwait,1986,production_t,9.0,A
+Kuwait,1987,production_t,6.0,E
+Kuwait,1988,production_t,10.0,E
+Kuwait,1989,production_t,7.0,E
+Kuwait,1990,production_t,12.0,E
+Kuwait,1991,production_t,8.0,E
+Kuwait,1992,production_t,0.04,A
+Kuwait,1993,production_t,0.05,A
+Kuwait,1994,production_t,0.5,A
+Kuwait,1995,production_t,0.6,A
+Kuwait,1996,production_t,0.5,A
+Kuwait,1997,production_t,1.6,A
+Kuwait,1998,production_t,1.0,A
+Kuwait,1999,production_t,1.1,A
+Kuwait,2000,production_t,0.5,A
+Kuwait,2001,production_t,0.9,A
+Kuwait,2002,production_t,3.2,A
+Kuwait,2003,production_t,2.6,A
+Kuwait,2004,production_t,3.6,A
+Kuwait,2005,production_t,15.2,A
+Kuwait,2006,production_t,26.5,A
+Kuwait,2007,production_t,27.6,A
+Kuwait,2008,production_t,24.0,A
+Kuwait,2009,production_t,25.8,A
+Kuwait,2010,production_t,28.9,A
+Kuwait,2011,production_t,137.22,I
+Kuwait,2012,production_t,33.6,A
+Kuwait,2013,production_t,44.1,A
+Kuwait,2014,production_t,62.0,A
+Kuwait,2015,production_t,56.9,A
+Kuwait,2016,production_t,64.0,A
+Kuwait,2017,production_t,68.0,A
+Kuwait,2018,production_t,784.3,A
+Kuwait,2019,production_t,809.0,A
+Kuwait,2020,production_t,740.0,A
+Kuwait,2021,production_t,640.0,A
+Kuwait,2022,production_t,593.89,I
+Kuwait,2023,production_t,708.68,I
+Kuwait,2024,production_t,754.84,I
+Lebanon,1961,area_ha,27000.0,E
+Lebanon,1962,area_ha,10000.0,E
+Lebanon,1963,area_ha,27500.0,A
+Lebanon,1964,area_ha,28618.0,A
+Lebanon,1965,area_ha,26618.0,A
+Lebanon,1966,area_ha,26965.0,A
+Lebanon,1967,area_ha,26837.0,A
+Lebanon,1968,area_ha,26863.0,A
+Lebanon,1969,area_ha,27663.0,A
+Lebanon,1970,area_ha,27066.0,A
+Lebanon,1971,area_ha,27518.0,A
+Lebanon,1972,area_ha,28021.0,A
+Lebanon,1973,area_ha,28251.0,A
+Lebanon,1974,area_ha,28337.0,A
+Lebanon,1975,area_ha,28000.0,E
+Lebanon,1976,area_ha,27000.0,E
+Lebanon,1977,area_ha,27000.0,E
+Lebanon,1978,area_ha,21000.0,X
+Lebanon,1979,area_ha,23000.0,E
+Lebanon,1980,area_ha,31000.0,A
+Lebanon,1981,area_ha,31000.0,A
+Lebanon,1982,area_ha,31000.0,A
+Lebanon,1983,area_ha,31000.0,E
+Lebanon,1984,area_ha,31000.0,E
+Lebanon,1985,area_ha,33000.0,X
+Lebanon,1986,area_ha,33000.0,X
+Lebanon,1987,area_ha,40789.0,A
+Lebanon,1988,area_ha,40955.0,A
+Lebanon,1989,area_ha,42515.0,A
+Lebanon,1990,area_ha,42989.0,A
+Lebanon,1991,area_ha,43031.0,A
+Lebanon,1992,area_ha,43026.0,A
+Lebanon,1993,area_ha,43000.0,E
+Lebanon,1994,area_ha,42765.0,A
+Lebanon,1995,area_ha,43000.0,E
+Lebanon,1996,area_ha,47525.0,A
+Lebanon,1997,area_ha,50789.0,A
+Lebanon,1998,area_ha,51552.0,A
+Lebanon,1999,area_ha,51100.0,A
+Lebanon,2000,area_ha,55646.0,A
+Lebanon,2001,area_ha,56834.0,A
+Lebanon,2002,area_ha,57570.0,A
+Lebanon,2003,area_ha,57564.0,A
+Lebanon,2004,area_ha,58531.0,A
+Lebanon,2005,area_ha,58824.0,A
+Lebanon,2006,area_ha,59100.0,A
+Lebanon,2007,area_ha,58600.0,A
+Lebanon,2008,area_ha,56000.0,A
+Lebanon,2009,area_ha,57800.0,A
+Lebanon,2010,area_ha,53647.0,A
+Lebanon,2011,area_ha,53600.0,X
+Lebanon,2012,area_ha,53600.0,X
+Lebanon,2013,area_ha,53600.0,X
+Lebanon,2014,area_ha,58820.0,X
+Lebanon,2015,area_ha,59628.0,X
+Lebanon,2016,area_ha,59780.0,A
+Lebanon,2017,area_ha,61380.0,A
+Lebanon,2018,area_ha,62233.0,X
+Lebanon,2019,area_ha,63404.0,X
+Lebanon,2020,area_ha,64139.0,X
+Lebanon,2021,area_ha,64074.0,X
+Lebanon,2022,area_ha,64071.0,X
+Lebanon,2023,area_ha,64082.0,X
+Lebanon,2024,area_ha,64600.0,X
+Lebanon,1961,production_t,65000.0,A
+Lebanon,1962,production_t,16000.0,A
+Lebanon,1963,production_t,60000.0,A
+Lebanon,1964,production_t,30000.0,A
+Lebanon,1965,production_t,49000.0,A
+Lebanon,1966,production_t,29376.0,A
+Lebanon,1967,production_t,67773.0,A
+Lebanon,1968,production_t,32184.0,A
+Lebanon,1969,production_t,46268.0,A
+Lebanon,1970,production_t,44396.0,A
+Lebanon,1971,production_t,54759.0,A
+Lebanon,1972,production_t,39603.0,A
+Lebanon,1973,production_t,30178.0,A
+Lebanon,1974,production_t,81167.0,A
+Lebanon,1975,production_t,35000.0,E
+Lebanon,1976,production_t,51000.0,E
+Lebanon,1977,production_t,25000.0,X
+Lebanon,1978,production_t,65000.0,X
+Lebanon,1979,production_t,15000.0,X
+Lebanon,1980,production_t,80000.0,A
+Lebanon,1981,production_t,15000.0,A
+Lebanon,1982,production_t,75000.0,A
+Lebanon,1983,production_t,20000.0,A
+Lebanon,1984,production_t,50000.0,A
+Lebanon,1985,production_t,33000.0,X
+Lebanon,1986,production_t,50000.0,X
+Lebanon,1987,production_t,68328.0,A
+Lebanon,1988,production_t,39420.0,A
+Lebanon,1989,production_t,45906.0,A
+Lebanon,1990,production_t,62335.0,A
+Lebanon,1991,production_t,43841.0,A
+Lebanon,1992,production_t,103119.0,A
+Lebanon,1993,production_t,50000.0,E
+Lebanon,1994,production_t,77889.0,A
+Lebanon,1995,production_t,54000.0,E
+Lebanon,1996,production_t,96475.0,A
+Lebanon,1997,production_t,93910.0,A
+Lebanon,1998,production_t,100000.0,A
+Lebanon,1999,production_t,66400.0,A
+Lebanon,2000,production_t,189500.0,A
+Lebanon,2001,production_t,85800.0,A
+Lebanon,2002,production_t,184421.0,A
+Lebanon,2003,production_t,83200.0,A
+Lebanon,2004,production_t,167300.0,A
+Lebanon,2005,production_t,76500.0,A
+Lebanon,2006,production_t,177300.0,A
+Lebanon,2007,production_t,76200.0,A
+Lebanon,2008,production_t,85000.0,A
+Lebanon,2009,production_t,79000.0,A
+Lebanon,2010,production_t,200000.0,A
+Lebanon,2011,production_t,88000.0,A
+Lebanon,2012,production_t,70000.0,A
+Lebanon,2013,production_t,106200.22,I
+Lebanon,2014,production_t,113700.0,X
+Lebanon,2015,production_t,176659.0,X
+Lebanon,2016,production_t,157646.0,A
+Lebanon,2017,production_t,157710.0,A
+Lebanon,2018,production_t,164188.0,X
+Lebanon,2019,production_t,170127.0,X
+Lebanon,2020,production_t,183941.0,X
+Lebanon,2021,production_t,122077.0,X
+Lebanon,2022,production_t,122323.0,X
+Lebanon,2023,production_t,121769.0,X
+Lebanon,2024,production_t,141179.0,X
+Libya,1961,area_ha,,M
+Libya,1962,area_ha,,M
+Libya,1963,area_ha,,M
+Libya,1964,area_ha,,M
+Libya,1965,area_ha,,M
+Libya,1966,area_ha,,M
+Libya,1967,area_ha,,M
+Libya,1968,area_ha,,M
+Libya,1969,area_ha,,M
+Libya,1970,area_ha,,M
+Libya,1971,area_ha,,M
+Libya,1972,area_ha,,M
+Libya,1973,area_ha,,M
+Libya,1974,area_ha,,M
+Libya,1975,area_ha,,M
+Libya,1976,area_ha,,M
+Libya,1977,area_ha,,M
+Libya,1978,area_ha,,M
+Libya,1979,area_ha,,M
+Libya,1980,area_ha,,M
+Libya,1981,area_ha,,M
+Libya,1982,area_ha,,M
+Libya,1983,area_ha,,M
+Libya,1984,area_ha,,M
+Libya,1985,area_ha,62000.0,E
+Libya,1986,area_ha,62000.0,E
+Libya,1987,area_ha,60000.0,E
+Libya,1988,area_ha,60000.0,E
+Libya,1989,area_ha,60000.0,E
+Libya,1990,area_ha,62247.0,E
+Libya,1991,area_ha,65000.0,E
+Libya,1992,area_ha,70000.0,E
+Libya,1993,area_ha,80000.0,E
+Libya,1994,area_ha,85000.0,E
+Libya,1995,area_ha,90000.0,E
+Libya,1996,area_ha,100000.0,E
+Libya,1997,area_ha,105000.0,E
+Libya,1998,area_ha,110000.0,E
+Libya,1999,area_ha,160000.0,E
+Libya,2000,area_ha,130000.0,A
+Libya,2001,area_ha,100000.0,A
+Libya,2002,area_ha,100000.0,A
+Libya,2003,area_ha,135402.0,I
+Libya,2004,area_ha,200000.0,A
+Libya,2005,area_ha,195147.0,I
+Libya,2006,area_ha,200000.0,X
+Libya,2007,area_ha,200000.0,X
+Libya,2008,area_ha,200000.0,X
+Libya,2009,area_ha,205150.0,X
+Libya,2010,area_ha,227602.0,I
+Libya,2011,area_ha,234277.0,I
+Libya,2012,area_ha,241106.0,I
+Libya,2013,area_ha,251558.0,I
+Libya,2014,area_ha,253467.0,I
+Libya,2015,area_ha,224513.0,I
+Libya,2016,area_ha,243179.0,E
+Libya,2017,area_ha,245452.0,I
+Libya,2018,area_ha,204510.0,A
+Libya,2019,area_ha,205940.0,A
+Libya,2020,area_ha,238760.0,A
+Libya,2021,area_ha,235500.0,A
+Libya,2022,area_ha,228473.0,I
+Libya,2023,area_ha,207252.0,I
+Libya,2024,area_ha,185238.0,I
+Libya,1961,production_t,35100.0,A
+Libya,1962,production_t,36700.0,A
+Libya,1963,production_t,32000.0,A
+Libya,1964,production_t,18600.0,A
+Libya,1965,production_t,101372.0,A
+Libya,1966,production_t,94988.0,A
+Libya,1967,production_t,134294.0,A
+Libya,1968,production_t,143109.0,A
+Libya,1969,production_t,33610.0,A
+Libya,1970,production_t,73254.0,A
+Libya,1971,production_t,6000.0,A
+Libya,1972,production_t,94533.0,A
+Libya,1973,production_t,149313.0,A
+Libya,1974,production_t,95000.0,A
+Libya,1975,production_t,150918.0,A
+Libya,1976,production_t,155096.0,A
+Libya,1977,production_t,42028.0,A
+Libya,1978,production_t,143400.0,A
+Libya,1979,production_t,100000.0,A
+Libya,1980,production_t,160983.0,A
+Libya,1981,production_t,154800.0,A
+Libya,1982,production_t,143000.0,A
+Libya,1983,production_t,144000.0,A
+Libya,1984,production_t,121600.0,A
+Libya,1985,production_t,128000.0,A
+Libya,1986,production_t,120000.0,X
+Libya,1987,production_t,58002.0,A
+Libya,1988,production_t,61958.0,A
+Libya,1989,production_t,64998.0,A
+Libya,1990,production_t,67998.0,A
+Libya,1991,production_t,80000.0,E
+Libya,1992,production_t,100000.0,E
+Libya,1993,production_t,120000.0,E
+Libya,1994,production_t,140000.0,E
+Libya,1995,production_t,168000.0,X
+Libya,1996,production_t,185680.0,X
+Libya,1997,production_t,190000.0,E
+Libya,1998,production_t,200000.0,E
+Libya,1999,production_t,275000.0,A
+Libya,2000,production_t,165000.0,A
+Libya,2001,production_t,150000.0,A
+Libya,2002,production_t,150000.0,A
+Libya,2003,production_t,167375.99,I
+Libya,2004,production_t,180000.0,E
+Libya,2005,production_t,181118.26,I
+Libya,2006,production_t,180000.0,X
+Libya,2007,production_t,180000.0,X
+Libya,2008,production_t,180000.0,X
+Libya,2009,production_t,170890.0,X
+Libya,2010,production_t,177144.0,I
+Libya,2011,production_t,187310.39,I
+Libya,2012,production_t,184951.46,I
+Libya,2013,production_t,185762.17,I
+Libya,2014,production_t,180668.04,I
+Libya,2015,production_t,162743.91,I
+Libya,2016,production_t,176391.37,E
+Libya,2017,production_t,175437.38,I
+Libya,2018,production_t,141680.0,A
+Libya,2019,production_t,140180.0,A
+Libya,2020,production_t,172520.0,A
+Libya,2021,production_t,173260.0,A
+Libya,2022,production_t,168323.88,I
+Libya,2023,production_t,143083.59,I
+Libya,2024,production_t,128893.28,I
+Malta,1961,area_ha,14.0,E
+Malta,1962,area_ha,16.0,E
+Malta,1963,area_ha,15.0,E
+Malta,1964,area_ha,19.0,E
+Malta,1965,area_ha,18.0,E
+Malta,1966,area_ha,17.0,E
+Malta,1967,area_ha,16.0,E
+Malta,1968,area_ha,17.0,A
+Malta,1969,area_ha,15.0,A
+Malta,1970,area_ha,18.0,A
+Malta,1971,area_ha,14.0,A
+Malta,1972,area_ha,15.0,A
+Malta,1973,area_ha,14.0,A
+Malta,1974,area_ha,30.0,A
+Malta,1975,area_ha,30.0,A
+Malta,1976,area_ha,28.0,A
+Malta,1977,area_ha,19.0,A
+Malta,1978,area_ha,22.0,A
+Malta,1979,area_ha,22.0,A
+Malta,1980,area_ha,14.0,A
+Malta,1981,area_ha,13.0,A
+Malta,1982,area_ha,12.0,A
+Malta,1983,area_ha,12.0,A
+Malta,1984,area_ha,12.0,E
+Malta,1985,area_ha,12.0,E
+Malta,1986,area_ha,12.0,E
+Malta,1987,area_ha,12.0,E
+Malta,1988,area_ha,12.0,E
+Malta,1989,area_ha,10.0,A
+Malta,1990,area_ha,9.0,E
+Malta,1991,area_ha,8.0,E
+Malta,1992,area_ha,11.0,E
+Malta,1993,area_ha,10.0,E
+Malta,1994,area_ha,9.0,E
+Malta,1995,area_ha,13.0,A
+Malta,1996,area_ha,5.0,A
+Malta,1997,area_ha,7.0,E
+Malta,1998,area_ha,2.0,E
+Malta,1999,area_ha,3.0,E
+Malta,2000,area_ha,2.0,E
+Malta,2001,area_ha,1.0,E
+Malta,2002,area_ha,2.0,E
+Malta,2003,area_ha,3.0,E
+Malta,2004,area_ha,3.0,E
+Malta,2005,area_ha,3.0,E
+Malta,2006,area_ha,5.0,E
+Malta,2007,area_ha,6.0,E
+Malta,2008,area_ha,6.0,E
+Malta,2009,area_ha,6.0,E
+Malta,2010,area_ha,14.0,I
+Malta,2011,area_ha,24.0,I
+Malta,2012,area_ha,32.0,I
+Malta,2013,area_ha,44.0,I
+Malta,2014,area_ha,61.0,E
+Malta,2015,area_ha,93.0,E
+Malta,2016,area_ha,31.0,I
+Malta,2017,area_ha,63.0,E
+Malta,2023,area_ha,190.0,A
+Malta,2024,area_ha,190.0,A
+Malta,1961,production_t,15.0,E
+Malta,1962,production_t,16.0,E
+Malta,1963,production_t,17.0,E
+Malta,1964,production_t,20.0,E
+Malta,1965,production_t,19.0,E
+Malta,1966,production_t,18.0,E
+Malta,1967,production_t,17.0,E
+Malta,1968,production_t,18.0,A
+Malta,1969,production_t,17.0,A
+Malta,1970,production_t,11.0,A
+Malta,1971,production_t,19.0,A
+Malta,1972,production_t,8.0,A
+Malta,1973,production_t,11.0,A
+Malta,1974,production_t,21.0,A
+Malta,1975,production_t,19.0,A
+Malta,1976,production_t,18.0,A
+Malta,1977,production_t,23.0,A
+Malta,1978,production_t,17.0,A
+Malta,1979,production_t,17.0,A
+Malta,1980,production_t,15.0,A
+Malta,1981,production_t,14.0,A
+Malta,1982,production_t,20.0,A
+Malta,1983,production_t,21.0,A
+Malta,1984,production_t,20.0,E
+Malta,1985,production_t,20.0,E
+Malta,1986,production_t,20.0,E
+Malta,1987,production_t,21.0,E
+Malta,1988,production_t,18.0,E
+Malta,1989,production_t,15.0,A
+Malta,1990,production_t,16.0,E
+Malta,1991,production_t,13.0,E
+Malta,1992,production_t,15.0,E
+Malta,1993,production_t,10.0,E
+Malta,1994,production_t,8.0,E
+Malta,1995,production_t,10.0,A
+Malta,1996,production_t,10.0,A
+Malta,1997,production_t,8.75,I
+Malta,1998,production_t,2.0,A
+Malta,1999,production_t,4.0,A
+Malta,2000,production_t,3.0,A
+Malta,2001,production_t,1.0,A
+Malta,2002,production_t,3.0,E
+Malta,2003,production_t,3.0,E
+Malta,2004,production_t,3.0,E
+Malta,2005,production_t,3.29,I
+Malta,2006,production_t,5.0,E
+Malta,2007,production_t,6.0,E
+Malta,2008,production_t,6.0,E
+Malta,2009,production_t,5.0,E
+Malta,2010,production_t,13.95,I
+Malta,2011,production_t,24.78,I
+Malta,2012,production_t,33.16,I
+Malta,2013,production_t,45.7,I
+Malta,2014,production_t,60.0,X
+Malta,2015,production_t,90.0,X
+Malta,2016,production_t,30.0,X
+Malta,2017,production_t,60.0,E
+Malta,2019,production_t,30.0,A
+Malta,2021,production_t,20.0,A
+Malta,2022,production_t,600.0,A
+Malta,2023,production_t,440.0,A
+Malta,2024,production_t,120.0,A
+Mexico,1961,area_ha,2600.0,A
+Mexico,1962,area_ha,2708.0,A
+Mexico,1963,area_ha,2794.0,A
+Mexico,1964,area_ha,2895.0,A
+Mexico,1965,area_ha,3107.0,A
+Mexico,1966,area_ha,3126.0,A
+Mexico,1967,area_ha,3378.0,A
+Mexico,1968,area_ha,3593.0,A
+Mexico,1969,area_ha,3667.0,A
+Mexico,1970,area_ha,3705.0,A
+Mexico,1971,area_ha,3240.0,A
+Mexico,1972,area_ha,4479.0,A
+Mexico,1973,area_ha,4449.0,A
+Mexico,1974,area_ha,5492.0,A
+Mexico,1975,area_ha,5596.0,A
+Mexico,1976,area_ha,5570.0,A
+Mexico,1977,area_ha,5299.0,A
+Mexico,1978,area_ha,6903.0,A
+Mexico,1979,area_ha,6767.0,A
+Mexico,1980,area_ha,6599.0,A
+Mexico,1981,area_ha,2676.0,A
+Mexico,1982,area_ha,4164.0,A
+Mexico,1983,area_ha,4058.0,A
+Mexico,1984,area_ha,4012.0,A
+Mexico,1985,area_ha,4505.0,A
+Mexico,1986,area_ha,4445.0,A
+Mexico,1987,area_ha,4581.0,A
+Mexico,1988,area_ha,4669.0,A
+Mexico,1989,area_ha,2475.0,A
+Mexico,1990,area_ha,3780.0,A
+Mexico,1991,area_ha,3809.0,A
+Mexico,1992,area_ha,4722.0,A
+Mexico,1993,area_ha,5120.0,A
+Mexico,1994,area_ha,4917.0,A
+Mexico,1995,area_ha,6060.0,A
+Mexico,1996,area_ha,3542.0,A
+Mexico,1997,area_ha,5760.0,A
+Mexico,1998,area_ha,6072.0,A
+Mexico,1999,area_ha,4469.0,A
+Mexico,2000,area_ha,4327.0,A
+Mexico,2001,area_ha,4625.0,A
+Mexico,2002,area_ha,4860.0,A
+Mexico,2003,area_ha,4067.0,A
+Mexico,2004,area_ha,3860.0,A
+Mexico,2005,area_ha,3627.0,A
+Mexico,2006,area_ha,3218.0,A
+Mexico,2007,area_ha,4112.0,A
+Mexico,2008,area_ha,5111.0,A
+Mexico,2009,area_ha,3292.0,A
+Mexico,2010,area_ha,6818.0,A
+Mexico,2011,area_ha,3538.0,A
+Mexico,2012,area_ha,6581.0,A
+Mexico,2013,area_ha,6916.0,A
+Mexico,2014,area_ha,3624.0,A
+Mexico,2015,area_ha,2896.0,A
+Mexico,2016,area_ha,5094.0,A
+Mexico,2017,area_ha,3029.0,A
+Mexico,2018,area_ha,5200.0,A
+Mexico,2019,area_ha,5460.0,A
+Mexico,2020,area_ha,8253.0,A
+Mexico,2021,area_ha,9452.0,A
+Mexico,2022,area_ha,4282.0,A
+Mexico,2023,area_ha,5249.0,A
+Mexico,2024,area_ha,5842.0,A
+Mexico,1961,production_t,3691.0,A
+Mexico,1962,production_t,4266.0,A
+Mexico,1963,production_t,4367.0,A
+Mexico,1964,production_t,7562.0,A
+Mexico,1965,production_t,8407.0,A
+Mexico,1966,production_t,8464.0,A
+Mexico,1967,production_t,8754.0,A
+Mexico,1968,production_t,9532.0,A
+Mexico,1969,production_t,10161.0,A
+Mexico,1970,production_t,9815.0,A
+Mexico,1971,production_t,9467.0,A
+Mexico,1972,production_t,12527.0,A
+Mexico,1973,production_t,9010.0,A
+Mexico,1974,production_t,7631.0,A
+Mexico,1975,production_t,7631.0,A
+Mexico,1976,production_t,9728.0,A
+Mexico,1977,production_t,13236.0,A
+Mexico,1978,production_t,37108.0,A
+Mexico,1979,production_t,30782.0,A
+Mexico,1980,production_t,28731.0,A
+Mexico,1981,production_t,6942.0,A
+Mexico,1982,production_t,13578.0,A
+Mexico,1983,production_t,10635.0,A
+Mexico,1984,production_t,10635.0,A
+Mexico,1985,production_t,21922.0,A
+Mexico,1986,production_t,12806.0,A
+Mexico,1987,production_t,14379.0,A
+Mexico,1988,production_t,10516.0,A
+Mexico,1989,production_t,7057.0,A
+Mexico,1990,production_t,12953.0,A
+Mexico,1991,production_t,13051.0,A
+Mexico,1992,production_t,20799.0,A
+Mexico,1993,production_t,14927.0,A
+Mexico,1994,production_t,10303.0,A
+Mexico,1995,production_t,19450.0,A
+Mexico,1996,production_t,7205.0,A
+Mexico,1997,production_t,17227.0,A
+Mexico,1998,production_t,24072.0,A
+Mexico,1999,production_t,9765.0,A
+Mexico,2000,production_t,9288.0,A
+Mexico,2001,production_t,16316.0,A
+Mexico,2002,production_t,14147.0,A
+Mexico,2003,production_t,7592.0,A
+Mexico,2004,production_t,10030.0,A
+Mexico,2005,production_t,13014.0,A
+Mexico,2006,production_t,9642.0,A
+Mexico,2007,production_t,15936.0,A
+Mexico,2008,production_t,18109.0,A
+Mexico,2009,production_t,10369.0,A
+Mexico,2010,production_t,27209.0,A
+Mexico,2011,production_t,6969.0,A
+Mexico,2012,production_t,19058.0,A
+Mexico,2013,production_t,26303.0,A
+Mexico,2014,production_t,9994.42,A
+Mexico,2015,production_t,13048.66,A
+Mexico,2016,production_t,21649.75,A
+Mexico,2017,production_t,12879.38,A
+Mexico,2018,production_t,15106.51,A
+Mexico,2019,production_t,25422.21,A
+Mexico,2020,production_t,26762.37,A
+Mexico,2021,production_t,32322.74,A
+Mexico,2022,production_t,21519.73,A
+Mexico,2023,production_t,23653.15,A
+Mexico,2024,production_t,29592.57,A
+Montenegro,2006,area_ha,632.0,E
+Montenegro,2007,area_ha,449.0,E
+Montenegro,2008,area_ha,874.0,E
+Montenegro,2009,area_ha,571.0,E
+Montenegro,2010,area_ha,806.0,E
+Montenegro,2011,area_ha,418.0,E
+Montenegro,2012,area_ha,894.0,E
+Montenegro,2013,area_ha,371.0,E
+Montenegro,2014,area_ha,322.0,E
+Montenegro,2015,area_ha,357.0,E
+Montenegro,2016,area_ha,464.0,E
+Montenegro,2017,area_ha,566.0,E
+Montenegro,2018,area_ha,549.0,E
+Montenegro,2019,area_ha,550.0,E
+Montenegro,2020,area_ha,611.0,E
+Montenegro,2021,area_ha,623.0,E
+Montenegro,2022,area_ha,646.0,E
+Montenegro,2023,area_ha,627.0,E
+Montenegro,2024,area_ha,786.0,E
+Montenegro,2006,production_t,1522.4,A
+Montenegro,2007,production_t,1082.6,A
+Montenegro,2008,production_t,2107.6,A
+Montenegro,2009,production_t,1377.0,A
+Montenegro,2010,production_t,1943.8,A
+Montenegro,2011,production_t,1008.0,A
+Montenegro,2012,production_t,2154.9,A
+Montenegro,2013,production_t,1038.1,A
+Montenegro,2014,production_t,999.7,A
+Montenegro,2015,production_t,962.7,A
+Montenegro,2016,production_t,1623.0,A
+Montenegro,2017,production_t,1642.5,A
+Montenegro,2018,production_t,1098.9,A
+Montenegro,2019,production_t,1211.0,A
+Montenegro,2020,production_t,1161.0,A
+Montenegro,2021,production_t,1621.0,A
+Montenegro,2022,production_t,1937.0,A
+Montenegro,2023,production_t,1629.0,A
+Montenegro,2024,production_t,2148.0,A
+Morocco,1961,area_ha,155000.0,E
+Morocco,1962,area_ha,160000.0,E
+Morocco,1963,area_ha,230000.0,E
+Morocco,1964,area_ha,200000.0,E
+Morocco,1965,area_ha,300000.0,E
+Morocco,1966,area_ha,270000.0,E
+Morocco,1967,area_ha,170000.0,E
+Morocco,1968,area_ha,550000.0,E
+Morocco,1969,area_ha,350000.0,E
+Morocco,1970,area_ha,180000.0,E
+Morocco,1971,area_ha,560000.0,E
+Morocco,1972,area_ha,220000.0,E
+Morocco,1973,area_ha,280000.0,E
+Morocco,1974,area_ha,294700.0,A
+Morocco,1975,area_ha,314400.0,A
+Morocco,1976,area_ha,340000.0,E
+Morocco,1977,area_ha,200000.0,E
+Morocco,1978,area_ha,220000.0,E
+Morocco,1979,area_ha,430000.0,E
+Morocco,1980,area_ha,300000.0,E
+Morocco,1981,area_ha,242100.0,A
+Morocco,1982,area_ha,259700.0,A
+Morocco,1983,area_ha,281900.0,A
+Morocco,1984,area_ha,286600.0,A
+Morocco,1985,area_ha,293200.0,A
+Morocco,1986,area_ha,301500.0,A
+Morocco,1987,area_ha,274200.0,A
+Morocco,1988,area_ha,331900.0,A
+Morocco,1989,area_ha,360300.0,A
+Morocco,1990,area_ha,365000.0,A
+Morocco,1991,area_ha,360000.0,A
+Morocco,1992,area_ha,395000.0,A
+Morocco,1993,area_ha,412000.0,A
+Morocco,1994,area_ha,430000.0,A
+Morocco,1995,area_ha,415200.0,A
+Morocco,1996,area_ha,418800.0,A
+Morocco,1997,area_ha,426600.0,A
+Morocco,1998,area_ha,520000.0,A
+Morocco,1999,area_ha,520000.0,A
+Morocco,2000,area_ha,540000.0,A
+Morocco,2001,area_ha,550000.0,A
+Morocco,2002,area_ha,477300.0,A
+Morocco,2003,area_ha,481000.0,A
+Morocco,2004,area_ha,590000.0,A
+Morocco,2005,area_ha,600000.0,A
+Morocco,2006,area_ha,522800.0,A
+Morocco,2007,area_ha,530900.0,A
+Morocco,2008,area_ha,547600.0,A
+Morocco,2009,area_ha,665400.0,A
+Morocco,2010,area_ha,830481.0,A
+Morocco,2011,area_ha,900743.0,A
+Morocco,2012,area_ha,968123.0,A
+Morocco,2013,area_ha,922235.0,A
+Morocco,2014,area_ha,946818.0,A
+Morocco,2015,area_ha,1006491.0,A
+Morocco,2016,area_ha,1008365.0,A
+Morocco,2017,area_ha,1020569.0,A
+Morocco,2018,area_ha,1045186.0,A
+Morocco,2019,area_ha,1073493.0,A
+Morocco,2020,area_ha,1068895.0,A
+Morocco,2021,area_ha,1104083.0,A
+Morocco,2022,area_ha,1201308.0,A
+Morocco,2023,area_ha,1160032.0,A
+Morocco,2024,area_ha,1238815.0,A
+Morocco,1961,production_t,139600.0,A
+Morocco,1962,production_t,145000.0,A
+Morocco,1963,production_t,200000.0,A
+Morocco,1964,production_t,177000.0,A
+Morocco,1965,production_t,267100.0,A
+Morocco,1966,production_t,240000.0,A
+Morocco,1967,production_t,152000.0,A
+Morocco,1968,production_t,491000.0,A
+Morocco,1969,production_t,320000.0,A
+Morocco,1970,production_t,160000.0,A
+Morocco,1971,production_t,506000.0,A
+Morocco,1972,production_t,195000.0,A
+Morocco,1973,production_t,254700.0,A
+Morocco,1974,production_t,218900.0,A
+Morocco,1975,production_t,312200.0,A
+Morocco,1976,production_t,304000.0,A
+Morocco,1977,production_t,180000.0,X
+Morocco,1978,production_t,200000.0,X
+Morocco,1979,production_t,390000.0,X
+Morocco,1980,production_t,267000.0,E
+Morocco,1981,production_t,200000.0,E
+Morocco,1982,production_t,432950.0,A
+Morocco,1983,production_t,273900.0,A
+Morocco,1984,production_t,326700.0,A
+Morocco,1985,production_t,368000.0,A
+Morocco,1986,production_t,400000.0,A
+Morocco,1987,production_t,453960.0,A
+Morocco,1988,production_t,347000.0,A
+Morocco,1989,production_t,650000.0,A
+Morocco,1990,production_t,396000.0,A
+Morocco,1991,production_t,550000.0,A
+Morocco,1992,production_t,380000.0,A
+Morocco,1993,production_t,418000.0,A
+Morocco,1994,production_t,500000.0,A
+Morocco,1995,production_t,436360.0,A
+Morocco,1996,production_t,908300.0,A
+Morocco,1997,production_t,517600.0,A
+Morocco,1998,production_t,708550.0,A
+Morocco,1999,production_t,475750.0,A
+Morocco,2000,production_t,400000.0,A
+Morocco,2001,production_t,420000.0,A
+Morocco,2002,production_t,455200.0,A
+Morocco,2003,production_t,830100.0,A
+Morocco,2004,production_t,500000.0,A
+Morocco,2005,production_t,750000.0,A
+Morocco,2006,production_t,631210.0,A
+Morocco,2007,production_t,659100.0,A
+Morocco,2008,production_t,765380.0,A
+Morocco,2009,production_t,850000.0,A
+Morocco,2010,production_t,1506473.0,A
+Morocco,2011,production_t,1415902.0,A
+Morocco,2012,production_t,1315794.0,A
+Morocco,2013,production_t,1181675.91,A
+Morocco,2014,production_t,1573206.49,A
+Morocco,2015,production_t,1144237.93,A
+Morocco,2016,production_t,1416106.53,A
+Morocco,2017,production_t,1039116.84,A
+Morocco,2018,production_t,1561465.2,A
+Morocco,2019,production_t,1912237.71,A
+Morocco,2020,production_t,1409266.45,A
+Morocco,2021,production_t,1590504.0,A
+Morocco,2022,production_t,1968110.94,A
+Morocco,2023,production_t,988044.45,A
+Morocco,2024,production_t,1079873.76,A
+North Macedonia,1992,area_ha,,M
+North Macedonia,1993,area_ha,,M
+North Macedonia,1994,area_ha,,M
+North Macedonia,1995,area_ha,,M
+North Macedonia,1996,area_ha,,M
+North Macedonia,1997,area_ha,,M
+North Macedonia,1998,area_ha,,M
+North Macedonia,1999,area_ha,8800.0,E
+North Macedonia,2000,area_ha,6000.0,E
+North Macedonia,2001,area_ha,6200.0,E
+North Macedonia,2002,area_ha,5157.0,I
+North Macedonia,2003,area_ha,6000.0,E
+North Macedonia,2004,area_ha,5466.0,I
+North Macedonia,2005,area_ha,5174.0,I
+North Macedonia,2006,area_ha,4842.0,I
+North Macedonia,2007,area_ha,5669.0,I
+North Macedonia,2008,area_ha,5500.0,E
+North Macedonia,2009,area_ha,5500.0,E
+North Macedonia,2010,area_ha,5000.0,E
+North Macedonia,2011,area_ha,5000.0,E
+North Macedonia,2012,area_ha,6000.0,E
+North Macedonia,2013,area_ha,6000.0,E
+North Macedonia,2014,area_ha,5636.0,I
+North Macedonia,2015,area_ha,5540.0,I
+North Macedonia,2016,area_ha,5451.0,I
+North Macedonia,2017,area_ha,5328.0,I
+North Macedonia,2018,area_ha,5332.0,I
+North Macedonia,2019,area_ha,5349.0,I
+North Macedonia,2020,area_ha,5341.0,I
+North Macedonia,2021,area_ha,5338.0,I
+North Macedonia,2022,area_ha,5394.0,I
+North Macedonia,2023,area_ha,5378.0,I
+North Macedonia,2024,area_ha,5356.0,I
+North Macedonia,1992,production_t,,M
+North Macedonia,1993,production_t,,M
+North Macedonia,1994,production_t,,M
+North Macedonia,1995,production_t,,M
+North Macedonia,1996,production_t,,M
+North Macedonia,1997,production_t,,M
+North Macedonia,1998,production_t,,M
+North Macedonia,1999,production_t,22000.0,E
+North Macedonia,2000,production_t,15200.0,E
+North Macedonia,2001,production_t,15400.0,E
+North Macedonia,2002,production_t,13000.0,E
+North Macedonia,2003,production_t,16000.0,E
+North Macedonia,2004,production_t,14000.0,E
+North Macedonia,2005,production_t,13000.0,E
+North Macedonia,2006,production_t,12000.0,E
+North Macedonia,2007,production_t,13800.0,E
+North Macedonia,2008,production_t,13000.0,E
+North Macedonia,2009,production_t,13000.0,E
+North Macedonia,2010,production_t,12000.0,E
+North Macedonia,2011,production_t,12000.0,E
+North Macedonia,2012,production_t,13000.0,E
+North Macedonia,2013,production_t,13000.0,E
+North Macedonia,2014,production_t,12343.43,I
+North Macedonia,2015,production_t,12168.88,I
+North Macedonia,2016,production_t,12504.11,E
+North Macedonia,2017,production_t,12062.91,I
+North Macedonia,2018,production_t,11801.24,I
+North Macedonia,2019,production_t,11645.56,I
+North Macedonia,2020,production_t,11510.23,I
+North Macedonia,2021,production_t,11592.08,I
+North Macedonia,2022,production_t,11732.98,I
+North Macedonia,2023,production_t,11660.41,I
+North Macedonia,2024,production_t,11574.96,I
+Pakistan,2018,area_ha,,M
+Pakistan,2019,area_ha,0.0,A
+Pakistan,2020,area_ha,0.0,A
+Pakistan,2021,area_ha,0.0,A
+Pakistan,2022,area_ha,0.0,A
+Pakistan,2023,area_ha,2531.0,A
+Pakistan,2024,area_ha,3360.0,A
+Pakistan,2018,production_t,,M
+Pakistan,2019,production_t,0.0,A
+Pakistan,2020,production_t,0.0,A
+Pakistan,2021,production_t,0.0,A
+Pakistan,2022,production_t,0.0,A
+Pakistan,2023,production_t,8894.0,A
+Pakistan,2024,production_t,6569.0,A
+Palestine,1991,area_ha,,M
+Palestine,1992,area_ha,,M
+Palestine,1993,area_ha,,M
+Palestine,1994,area_ha,81872.0,A
+Palestine,1995,area_ha,82313.0,A
+Palestine,1996,area_ha,80675.0,A
+Palestine,1997,area_ha,83757.0,A
+Palestine,1998,area_ha,87706.0,A
+Palestine,1999,area_ha,89369.0,A
+Palestine,2000,area_ha,93643.0,A
+Palestine,2001,area_ha,92147.0,A
+Palestine,2002,area_ha,92631.0,A
+Palestine,2003,area_ha,92716.0,A
+Palestine,2004,area_ha,93435.0,A
+Palestine,2005,area_ha,93394.0,A
+Palestine,2006,area_ha,92555.0,A
+Palestine,2007,area_ha,93386.0,A
+Palestine,2008,area_ha,95067.0,A
+Palestine,2009,area_ha,95061.0,A
+Palestine,2010,area_ha,46282.0,A
+Palestine,2011,area_ha,55801.0,A
+Palestine,2012,area_ha,56270.0,X
+Palestine,2013,area_ha,46280.0,X
+Palestine,2014,area_ha,46000.0,X
+Palestine,2015,area_ha,56000.0,X
+Palestine,2016,area_ha,59000.0,X
+Palestine,2017,area_ha,56101.0,I
+Palestine,2018,area_ha,40385.0,I
+Palestine,2019,area_ha,96882.0,I
+Palestine,2020,area_ha,39657.0,I
+Palestine,2021,area_ha,57517.0,A
+Palestine,2022,area_ha,66416.0,I
+Palestine,1991,production_t,,M
+Palestine,1992,production_t,,M
+Palestine,1993,production_t,,M
+Palestine,1994,production_t,83652.0,A
+Palestine,1995,production_t,44452.0,A
+Palestine,1996,production_t,130514.0,A
+Palestine,1997,production_t,50694.0,A
+Palestine,1998,production_t,98137.0,A
+Palestine,1999,production_t,35347.0,A
+Palestine,2000,production_t,156493.0,A
+Palestine,2001,production_t,38463.0,A
+Palestine,2002,production_t,143630.0,A
+Palestine,2003,production_t,85024.0,A
+Palestine,2004,production_t,141354.0,A
+Palestine,2005,production_t,85765.0,A
+Palestine,2006,production_t,137805.0,A
+Palestine,2007,production_t,50573.0,A
+Palestine,2008,production_t,85651.0,A
+Palestine,2009,production_t,105000.0,E
+Palestine,2010,production_t,112000.0,A
+Palestine,2011,production_t,75530.0,A
+Palestine,2012,production_t,114070.0,X
+Palestine,2013,production_t,60630.0,X
+Palestine,2014,production_t,60900.0,X
+Palestine,2015,production_t,87000.0,X
+Palestine,2016,production_t,88000.0,X
+Palestine,2017,production_t,87799.0,A
+Palestine,2018,production_t,59345.0,A
+Palestine,2019,production_t,177610.78,A
+Palestine,2020,production_t,76630.0,A
+Palestine,2021,production_t,174643.0,A
+Palestine,2022,production_t,143100.0,E
+Peru,1961,area_ha,3000.0,A
+Peru,1962,area_ha,4255.0,A
+Peru,1963,area_ha,4255.0,A
+Peru,1964,area_ha,2730.0,A
+Peru,1965,area_ha,2370.0,A
+Peru,1966,area_ha,2624.0,A
+Peru,1967,area_ha,2664.0,A
+Peru,1968,area_ha,2342.0,A
+Peru,1969,area_ha,2505.0,A
+Peru,1970,area_ha,2566.0,A
+Peru,1971,area_ha,2754.0,A
+Peru,1972,area_ha,2892.0,A
+Peru,1973,area_ha,3171.0,A
+Peru,1974,area_ha,3218.0,A
+Peru,1975,area_ha,3307.0,A
+Peru,1976,area_ha,3458.0,A
+Peru,1977,area_ha,3709.0,A
+Peru,1978,area_ha,4264.0,A
+Peru,1979,area_ha,4513.0,A
+Peru,1980,area_ha,4729.0,A
+Peru,1981,area_ha,4785.0,A
+Peru,1982,area_ha,5064.0,A
+Peru,1983,area_ha,5426.0,A
+Peru,1984,area_ha,5627.0,A
+Peru,1985,area_ha,5334.0,A
+Peru,1986,area_ha,5668.0,A
+Peru,1987,area_ha,5688.0,A
+Peru,1988,area_ha,4793.0,A
+Peru,1989,area_ha,5679.0,A
+Peru,1990,area_ha,3691.0,A
+Peru,1991,area_ha,5769.0,A
+Peru,1992,area_ha,4121.0,A
+Peru,1993,area_ha,5835.0,A
+Peru,1994,area_ha,5839.0,A
+Peru,1995,area_ha,6144.0,A
+Peru,1996,area_ha,5868.0,A
+Peru,1997,area_ha,5848.0,A
+Peru,1998,area_ha,3770.0,A
+Peru,1999,area_ha,3909.0,A
+Peru,2000,area_ha,6418.0,A
+Peru,2001,area_ha,6995.0,A
+Peru,2002,area_ha,7231.0,A
+Peru,2003,area_ha,7750.0,A
+Peru,2004,area_ha,8030.0,A
+Peru,2005,area_ha,8649.0,A
+Peru,2006,area_ha,9652.0,A
+Peru,2007,area_ha,9456.0,A
+Peru,2008,area_ha,10415.0,A
+Peru,2009,area_ha,7609.0,A
+Peru,2010,area_ha,11438.0,A
+Peru,2011,area_ha,12962.0,A
+Peru,2012,area_ha,13228.0,A
+Peru,2013,area_ha,16444.0,A
+Peru,2014,area_ha,17005.0,A
+Peru,2015,area_ha,17226.0,A
+Peru,2016,area_ha,17119.0,A
+Peru,2017,area_ha,21185.0,A
+Peru,2018,area_ha,21887.0,A
+Peru,2019,area_ha,21558.0,A
+Peru,2020,area_ha,21868.0,A
+Peru,2021,area_ha,28296.0,A
+Peru,2022,area_ha,26579.0,A
+Peru,2023,area_ha,28533.0,A
+Peru,2024,area_ha,20521.0,A
+Peru,1961,production_t,12210.0,A
+Peru,1962,production_t,15272.0,A
+Peru,1963,production_t,15272.0,A
+Peru,1964,production_t,10614.0,A
+Peru,1965,production_t,8239.0,A
+Peru,1966,production_t,8186.0,A
+Peru,1967,production_t,9710.0,A
+Peru,1968,production_t,8450.0,A
+Peru,1969,production_t,7310.0,A
+Peru,1970,production_t,8513.0,A
+Peru,1971,production_t,10261.0,A
+Peru,1972,production_t,11081.0,A
+Peru,1973,production_t,10819.0,A
+Peru,1974,production_t,11705.0,A
+Peru,1975,production_t,11237.0,A
+Peru,1976,production_t,11800.0,A
+Peru,1977,production_t,10274.0,A
+Peru,1978,production_t,11148.0,A
+Peru,1979,production_t,12748.0,A
+Peru,1980,production_t,10032.0,A
+Peru,1981,production_t,10863.0,A
+Peru,1982,production_t,15975.0,A
+Peru,1983,production_t,8670.0,A
+Peru,1984,production_t,4231.0,A
+Peru,1985,production_t,19120.0,A
+Peru,1986,production_t,12108.0,A
+Peru,1987,production_t,16331.0,A
+Peru,1988,production_t,8565.0,A
+Peru,1989,production_t,22448.0,A
+Peru,1990,production_t,4995.0,A
+Peru,1991,production_t,28415.0,A
+Peru,1992,production_t,6049.0,A
+Peru,1993,production_t,16435.0,A
+Peru,1994,production_t,20589.0,A
+Peru,1995,production_t,28842.0,A
+Peru,1996,production_t,27050.0,A
+Peru,1997,production_t,31138.0,A
+Peru,1998,production_t,12690.0,A
+Peru,1999,production_t,11382.0,A
+Peru,2000,production_t,30023.0,A
+Peru,2001,production_t,32442.0,A
+Peru,2002,production_t,32488.0,A
+Peru,2003,production_t,38089.0,A
+Peru,2004,production_t,42471.0,A
+Peru,2005,production_t,54622.0,A
+Peru,2006,production_t,52298.0,A
+Peru,2007,production_t,52444.0,A
+Peru,2008,production_t,57700.0,A
+Peru,2009,production_t,37170.0,A
+Peru,2010,production_t,75035.0,A
+Peru,2011,production_t,73092.0,A
+Peru,2012,production_t,92527.0,A
+Peru,2013,production_t,57766.0,A
+Peru,2014,production_t,151927.0,A
+Peru,2015,production_t,38427.0,A
+Peru,2016,production_t,56156.66,A
+Peru,2017,production_t,80349.0,A
+Peru,2018,production_t,188982.41,A
+Peru,2019,production_t,190985.74,A
+Peru,2020,production_t,174315.85,A
+Peru,2021,production_t,147010.92,A
+Peru,2022,production_t,226942.32,A
+Peru,2023,production_t,177880.9,A
+Peru,2024,production_t,23760.3,A
+Portugal,1961,area_ha,,M
+Portugal,1962,area_ha,,M
+Portugal,1963,area_ha,,M
+Portugal,1964,area_ha,,M
+Portugal,1965,area_ha,,M
+Portugal,1966,area_ha,,M
+Portugal,1967,area_ha,,M
+Portugal,1968,area_ha,,M
+Portugal,1969,area_ha,,M
+Portugal,1970,area_ha,,M
+Portugal,1971,area_ha,,M
+Portugal,1972,area_ha,,M
+Portugal,1973,area_ha,,M
+Portugal,1974,area_ha,,M
+Portugal,1975,area_ha,,M
+Portugal,1976,area_ha,,M
+Portugal,1977,area_ha,,M
+Portugal,1978,area_ha,,M
+Portugal,1979,area_ha,,M
+Portugal,1980,area_ha,,M
+Portugal,1981,area_ha,,M
+Portugal,1982,area_ha,,M
+Portugal,1983,area_ha,,M
+Portugal,1984,area_ha,,M
+Portugal,1985,area_ha,350000.0,E
+Portugal,1986,area_ha,339511.0,A
+Portugal,1987,area_ha,339835.0,A
+Portugal,1988,area_ha,340261.0,A
+Portugal,1989,area_ha,340515.0,A
+Portugal,1990,area_ha,337189.0,A
+Portugal,1991,area_ha,333757.0,A
+Portugal,1992,area_ha,338948.0,A
+Portugal,1993,area_ha,340579.0,A
+Portugal,1994,area_ha,340672.0,A
+Portugal,1995,area_ha,333144.0,A
+Portugal,1996,area_ha,336621.0,A
+Portugal,1997,area_ha,338414.0,A
+Portugal,1998,area_ha,347271.0,A
+Portugal,1999,area_ha,369032.0,A
+Portugal,2000,area_ha,367351.0,A
+Portugal,2001,area_ha,361606.0,A
+Portugal,2002,area_ha,354040.0,A
+Portugal,2003,area_ha,350064.0,A
+Portugal,2004,area_ha,347276.0,A
+Portugal,2005,area_ha,348426.0,A
+Portugal,2006,area_ha,347901.0,A
+Portugal,2007,area_ha,347369.0,A
+Portugal,2008,area_ha,347140.0,A
+Portugal,2009,area_ha,344199.0,A
+Portugal,2010,area_ha,343219.0,A
+Portugal,2011,area_ha,345683.0,A
+Portugal,2012,area_ha,347292.0,A
+Portugal,2013,area_ha,351770.0,A
+Portugal,2014,area_ha,352350.0,A
+Portugal,2015,area_ha,351340.0,A
+Portugal,2016,area_ha,356183.0,A
+Portugal,2017,area_ha,358276.0,A
+Portugal,2018,area_ha,361180.0,A
+Portugal,2019,area_ha,378390.0,A
+Portugal,2020,area_ha,380850.0,A
+Portugal,2021,area_ha,380410.0,A
+Portugal,2022,area_ha,379570.0,A
+Portugal,2023,area_ha,380880.0,A
+Portugal,2024,area_ha,380780.0,A
+Portugal,1961,production_t,867000.0,A
+Portugal,1962,production_t,370000.0,A
+Portugal,1963,production_t,790000.0,A
+Portugal,1964,production_t,309000.0,A
+Portugal,1965,production_t,570000.0,A
+Portugal,1966,production_t,270607.0,A
+Portugal,1967,production_t,570000.0,A
+Portugal,1968,production_t,377000.0,A
+Portugal,1969,production_t,516000.0,A
+Portugal,1970,production_t,454002.0,A
+Portugal,1971,production_t,296266.0,A
+Portugal,1972,production_t,406029.0,A
+Portugal,1973,production_t,285660.0,A
+Portugal,1974,production_t,339412.0,A
+Portugal,1975,production_t,335161.0,A
+Portugal,1976,production_t,277891.0,A
+Portugal,1977,production_t,233132.0,A
+Portugal,1978,production_t,324050.0,A
+Portugal,1979,production_t,409780.0,A
+Portugal,1980,production_t,235923.0,A
+Portugal,1981,production_t,165881.0,A
+Portugal,1982,production_t,528554.0,A
+Portugal,1983,production_t,90692.0,A
+Portugal,1984,production_t,363342.0,A
+Portugal,1985,production_t,240095.0,A
+Portugal,1986,production_t,355878.0,A
+Portugal,1987,production_t,290675.0,A
+Portugal,1988,production_t,129700.0,A
+Portugal,1989,production_t,330795.0,A
+Portugal,1990,production_t,197686.0,A
+Portugal,1991,production_t,443633.0,A
+Portugal,1992,production_t,157125.0,A
+Portugal,1993,production_t,248485.0,A
+Portugal,1994,production_t,232210.0,A
+Portugal,1995,production_t,319752.0,A
+Portugal,1996,production_t,284118.0,A
+Portugal,1997,production_t,319365.0,A
+Portugal,1998,production_t,234194.0,A
+Portugal,1999,production_t,332563.0,A
+Portugal,2000,production_t,174418.0,A
+Portugal,2001,production_t,232250.0,A
+Portugal,2002,production_t,223298.0,A
+Portugal,2003,production_t,243865.0,A
+Portugal,2004,production_t,311330.0,A
+Portugal,2005,production_t,211070.0,A
+Portugal,2006,production_t,372012.0,A
+Portugal,2007,production_t,211230.0,A
+Portugal,2008,production_t,343971.0,A
+Portugal,2009,production_t,422978.0,A
+Portugal,2010,production_t,445301.0,A
+Portugal,2011,production_t,519780.0,A
+Portugal,2012,production_t,429922.0,A
+Portugal,2013,production_t,651741.0,A
+Portugal,2014,production_t,455374.0,A
+Portugal,2015,production_t,722893.0,A
+Portugal,2016,production_t,476003.0,A
+Portugal,2017,production_t,876215.0,A
+Portugal,2018,production_t,738550.0,A
+Portugal,2019,production_t,939070.0,A
+Portugal,2020,production_t,735350.0,A
+Portugal,2021,production_t,1375750.0,A
+Portugal,2022,production_t,791660.0,A
+Portugal,2023,production_t,1194990.0,A
+Portugal,2024,production_t,1340820.0,A
+Saudi Arabia,2017,area_ha,30000.0,E
+Saudi Arabia,2018,area_ha,30000.0,E
+Saudi Arabia,2019,area_ha,23494.0,A
+Saudi Arabia,2020,area_ha,30960.0,A
+Saudi Arabia,2021,area_ha,31864.0,A
+Saudi Arabia,2022,area_ha,32222.0,A
+Saudi Arabia,2023,area_ha,22310.0,A
+Saudi Arabia,2024,area_ha,24004.0,I
+Saudi Arabia,2017,production_t,290857.0,A
+Saudi Arabia,2018,production_t,357819.0,A
+Saudi Arabia,2019,production_t,357819.0,A
+Saudi Arabia,2020,production_t,364546.1,A
+Saudi Arabia,2021,production_t,382105.0,A
+Saudi Arabia,2022,production_t,388200.0,A
+Saudi Arabia,2023,production_t,339014.71,A
+Saudi Arabia,2024,production_t,351277.72,I
+Serbia and Montenegro,1992,area_ha,2700.0,E
+Serbia and Montenegro,1993,area_ha,783.0,I
+Serbia and Montenegro,1994,area_ha,200.0,I
+Serbia and Montenegro,1995,area_ha,7342.0,I
+Serbia and Montenegro,1996,area_ha,160.0,I
+Serbia and Montenegro,1997,area_ha,272.0,I
+Serbia and Montenegro,1998,area_ha,3919.0,I
+Serbia and Montenegro,1999,area_ha,2422.0,I
+Serbia and Montenegro,2000,area_ha,2500.0,E
+Serbia and Montenegro,2001,area_ha,1846.0,I
+Serbia and Montenegro,2002,area_ha,1000.0,E
+Serbia and Montenegro,2003,area_ha,1500.0,E
+Serbia and Montenegro,2004,area_ha,3800.0,E
+Serbia and Montenegro,2005,area_ha,2600.0,E
+Serbia and Montenegro,1992,production_t,1035.0,A
+Serbia and Montenegro,1993,production_t,947.0,A
+Serbia and Montenegro,1994,production_t,216.0,A
+Serbia and Montenegro,1995,production_t,7634.0,A
+Serbia and Montenegro,1996,production_t,172.0,A
+Serbia and Montenegro,1997,production_t,280.0,A
+Serbia and Montenegro,1998,production_t,4004.0,A
+Serbia and Montenegro,1999,production_t,2408.0,A
+Serbia and Montenegro,2000,production_t,1765.0,A
+Serbia and Montenegro,2001,production_t,1800.0,E
+Serbia and Montenegro,2002,production_t,600.0,A
+Serbia and Montenegro,2003,production_t,889.0,A
+Serbia and Montenegro,2004,production_t,2533.0,A
+Serbia and Montenegro,2005,production_t,1767.0,A
+Slovenia,1992,area_ha,92.0,A
+Slovenia,1993,area_ha,107.0,A
+Slovenia,1994,area_ha,254.0,A
+Slovenia,1995,area_ha,445.0,A
+Slovenia,1996,area_ha,496.0,A
+Slovenia,1997,area_ha,540.0,A
+Slovenia,1998,area_ha,540.0,A
+Slovenia,1999,area_ha,540.0,A
+Slovenia,2000,area_ha,586.0,A
+Slovenia,2001,area_ha,586.0,A
+Slovenia,2002,area_ha,781.0,A
+Slovenia,2003,area_ha,781.0,A
+Slovenia,2004,area_ha,781.0,A
+Slovenia,2005,area_ha,781.0,A
+Slovenia,2006,area_ha,781.0,A
+Slovenia,2007,area_ha,837.0,A
+Slovenia,2008,area_ha,837.0,A
+Slovenia,2009,area_ha,837.0,A
+Slovenia,2010,area_ha,892.0,A
+Slovenia,2011,area_ha,892.0,A
+Slovenia,2012,area_ha,892.0,A
+Slovenia,2013,area_ha,925.0,A
+Slovenia,2014,area_ha,996.0,A
+Slovenia,2015,area_ha,1076.0,A
+Slovenia,2016,area_ha,1173.0,A
+Slovenia,2017,area_ha,1243.0,A
+Slovenia,2018,area_ha,1300.0,A
+Slovenia,2019,area_ha,1370.0,A
+Slovenia,2020,area_ha,1420.0,A
+Slovenia,2021,area_ha,1490.0,A
+Slovenia,2022,area_ha,1570.0,A
+Slovenia,2023,area_ha,1620.0,A
+Slovenia,2024,area_ha,1670.0,A
+Slovenia,1992,production_t,165.0,A
+Slovenia,1993,production_t,243.0,A
+Slovenia,1994,production_t,429.0,A
+Slovenia,1995,production_t,913.0,A
+Slovenia,1996,production_t,785.0,A
+Slovenia,1997,production_t,962.73,I
+Slovenia,1998,production_t,964.0,A
+Slovenia,1999,production_t,1350.0,A
+Slovenia,2000,production_t,1150.0,A
+Slovenia,2001,production_t,806.0,A
+Slovenia,2002,production_t,2421.0,A
+Slovenia,2003,production_t,820.0,A
+Slovenia,2004,production_t,2031.0,A
+Slovenia,2005,production_t,2687.0,A
+Slovenia,2006,production_t,1765.0,A
+Slovenia,2007,production_t,1489.0,A
+Slovenia,2008,production_t,2284.0,A
+Slovenia,2009,production_t,1682.0,A
+Slovenia,2010,production_t,1895.0,A
+Slovenia,2011,production_t,1704.0,A
+Slovenia,2012,production_t,740.0,A
+Slovenia,2013,production_t,1479.0,A
+Slovenia,2014,production_t,814.0,A
+Slovenia,2015,production_t,1578.0,A
+Slovenia,2016,production_t,1662.0,A
+Slovenia,2017,production_t,1685.0,A
+Slovenia,2018,production_t,3960.0,A
+Slovenia,2019,production_t,1976.0,A
+Slovenia,2020,production_t,3100.0,A
+Slovenia,2021,production_t,920.0,A
+Slovenia,2022,production_t,2440.0,A
+Slovenia,2023,production_t,1310.0,A
+Slovenia,2024,production_t,3830.0,A
+Spain,1961,area_ha,,M
+Spain,1962,area_ha,,M
+Spain,1963,area_ha,,M
+Spain,1964,area_ha,,M
+Spain,1965,area_ha,,M
+Spain,1966,area_ha,,M
+Spain,1967,area_ha,,M
+Spain,1968,area_ha,,M
+Spain,1969,area_ha,,M
+Spain,1970,area_ha,,M
+Spain,1971,area_ha,,M
+Spain,1972,area_ha,,M
+Spain,1973,area_ha,,M
+Spain,1974,area_ha,,M
+Spain,1975,area_ha,,M
+Spain,1976,area_ha,,M
+Spain,1977,area_ha,,M
+Spain,1978,area_ha,,M
+Spain,1979,area_ha,,M
+Spain,1980,area_ha,1156500.0,A
+Spain,1981,area_ha,2045000.0,A
+Spain,1982,area_ha,2045800.0,A
+Spain,1983,area_ha,2050400.0,A
+Spain,1984,area_ha,2039100.0,A
+Spain,1985,area_ha,2051000.0,A
+Spain,1986,area_ha,2063000.0,A
+Spain,1987,area_ha,2057000.0,A
+Spain,1988,area_ha,2035000.0,A
+Spain,1989,area_ha,2054000.0,A
+Spain,1990,area_ha,2064000.0,A
+Spain,1991,area_ha,2074000.0,A
+Spain,1992,area_ha,2051000.0,A
+Spain,1993,area_ha,2092000.0,A
+Spain,1994,area_ha,2094000.0,A
+Spain,1995,area_ha,2119395.0,A
+Spain,1996,area_ha,2125630.0,A
+Spain,1997,area_ha,2207556.0,A
+Spain,1998,area_ha,2194000.0,A
+Spain,1999,area_ha,2200000.0,A
+Spain,2000,area_ha,2300000.0,E
+Spain,2001,area_ha,2400000.0,E
+Spain,2002,area_ha,2430582.0,A
+Spain,2003,area_ha,2439582.0,A
+Spain,2004,area_ha,2464774.0,A
+Spain,2005,area_ha,2465258.0,A
+Spain,2006,area_ha,2483697.0,A
+Spain,2007,area_ha,2470162.0,A
+Spain,2008,area_ha,2450471.0,A
+Spain,2009,area_ha,2449828.0,A
+Spain,2010,area_ha,2475466.0,A
+Spain,2011,area_ha,2503675.0,A
+Spain,2012,area_ha,2504261.0,A
+Spain,2013,area_ha,2507000.0,A
+Spain,2014,area_ha,2515800.0,A
+Spain,2015,area_ha,2351370.0,A
+Spain,2016,area_ha,2521694.0,A
+Spain,2017,area_ha,2554829.0,A
+Spain,2018,area_ha,2579000.0,A
+Spain,2019,area_ha,2601900.0,A
+Spain,2020,area_ha,2623720.0,A
+Spain,2021,area_ha,2623290.0,A
+Spain,2022,area_ha,2635280.0,A
+Spain,2023,area_ha,2651110.0,A
+Spain,2024,area_ha,2645680.0,A
+Spain,1961,production_t,1863400.0,A
+Spain,1962,production_t,1641000.0,A
+Spain,1963,production_t,3124300.0,A
+Spain,1964,production_t,572700.0,A
+Spain,1965,production_t,1656100.0,A
+Spain,1966,production_t,2101500.0,A
+Spain,1967,production_t,1372000.0,A
+Spain,1968,production_t,2274300.0,A
+Spain,1969,production_t,1738300.0,A
+Spain,1970,production_t,2100000.0,A
+Spain,1971,production_t,1744000.0,A
+Spain,1972,production_t,2309500.0,A
+Spain,1973,production_t,2249400.0,A
+Spain,1974,production_t,1640200.0,A
+Spain,1975,production_t,2357700.0,A
+Spain,1976,production_t,2138800.0,A
+Spain,1977,production_t,1934200.0,A
+Spain,1978,production_t,2780700.0,A
+Spain,1979,production_t,2300100.0,A
+Spain,1980,production_t,2255000.0,A
+Spain,1981,production_t,1520800.0,A
+Spain,1982,production_t,3337900.0,A
+Spain,1983,production_t,1328400.0,A
+Spain,1984,production_t,3525400.0,A
+Spain,1985,production_t,1989500.0,A
+Spain,1986,production_t,2556800.0,A
+Spain,1987,production_t,3879000.0,A
+Spain,1988,production_t,2223700.0,A
+Spain,1989,production_t,2945700.0,A
+Spain,1990,production_t,3369300.0,A
+Spain,1991,production_t,2983000.0,A
+Spain,1992,production_t,3177900.0,A
+Spain,1993,production_t,2809907.0,A
+Spain,1994,production_t,2799000.0,A
+Spain,1995,production_t,1694200.0,A
+Spain,1996,production_t,4517200.0,A
+Spain,1997,production_t,5879640.0,A
+Spain,1998,production_t,4279180.0,A
+Spain,1999,production_t,3460100.0,A
+Spain,2000,production_t,4943800.0,A
+Spain,2001,production_t,6762600.0,A
+Spain,2002,production_t,4414911.0,A
+Spain,2003,production_t,7553566.0,A
+Spain,2004,production_t,5200029.0,A
+Spain,2005,production_t,4021720.0,A
+Spain,2006,production_t,5679021.0,A
+Spain,2007,production_t,6140251.0,A
+Spain,2008,production_t,5570727.0,A
+Spain,2009,production_t,6972094.0,A
+Spain,2010,production_t,7197600.0,A
+Spain,2011,production_t,7820060.0,A
+Spain,2012,production_t,3849300.0,A
+Spain,2013,production_t,9276100.0,A
+Spain,2014,production_t,4560400.0,A
+Spain,2015,production_t,5947700.0,A
+Spain,2016,production_t,7082550.0,A
+Spain,2017,production_t,6549499.0,A
+Spain,2018,production_t,9819570.0,A
+Spain,2019,production_t,5965080.0,A
+Spain,2020,production_t,8137810.0,A
+Spain,2021,production_t,8256550.0,A
+Spain,2022,production_t,3940070.0,A
+Spain,2023,production_t,5101010.0,A
+Spain,2024,production_t,8310250.0,A
+Syrian Arab Republic,1961,area_ha,80000.0,E
+Syrian Arab Republic,1962,area_ha,80000.0,E
+Syrian Arab Republic,1963,area_ha,80000.0,E
+Syrian Arab Republic,1964,area_ha,110000.0,E
+Syrian Arab Republic,1965,area_ha,110000.0,E
+Syrian Arab Republic,1966,area_ha,117724.0,A
+Syrian Arab Republic,1967,area_ha,141718.0,A
+Syrian Arab Republic,1968,area_ha,142214.0,A
+Syrian Arab Republic,1969,area_ha,143285.0,A
+Syrian Arab Republic,1970,area_ha,124452.0,A
+Syrian Arab Republic,1971,area_ha,125014.0,A
+Syrian Arab Republic,1972,area_ha,149436.0,A
+Syrian Arab Republic,1973,area_ha,175275.0,A
+Syrian Arab Republic,1974,area_ha,179834.0,A
+Syrian Arab Republic,1975,area_ha,183126.0,A
+Syrian Arab Republic,1976,area_ha,219422.0,A
+Syrian Arab Republic,1977,area_ha,228263.0,A
+Syrian Arab Republic,1978,area_ha,234427.0,A
+Syrian Arab Republic,1979,area_ha,241254.0,A
+Syrian Arab Republic,1980,area_ha,249328.0,A
+Syrian Arab Republic,1981,area_ha,257825.0,A
+Syrian Arab Republic,1982,area_ha,266104.0,A
+Syrian Arab Republic,1983,area_ha,270600.0,A
+Syrian Arab Republic,1984,area_ha,280700.0,A
+Syrian Arab Republic,1985,area_ha,295693.0,A
+Syrian Arab Republic,1986,area_ha,307900.0,A
+Syrian Arab Republic,1987,area_ha,323233.0,A
+Syrian Arab Republic,1988,area_ha,342221.0,A
+Syrian Arab Republic,1989,area_ha,359000.0,A
+Syrian Arab Republic,1990,area_ha,391200.0,A
+Syrian Arab Republic,1991,area_ha,406000.0,A
+Syrian Arab Republic,1992,area_ha,415000.0,A
+Syrian Arab Republic,1993,area_ha,388800.0,A
+Syrian Arab Republic,1994,area_ha,402362.0,A
+Syrian Arab Republic,1995,area_ha,421600.0,A
+Syrian Arab Republic,1996,area_ha,438064.0,A
+Syrian Arab Republic,1997,area_ha,445180.0,A
+Syrian Arab Republic,1998,area_ha,459700.0,A
+Syrian Arab Republic,1999,area_ha,469857.0,A
+Syrian Arab Republic,2000,area_ha,477993.0,A
+Syrian Arab Republic,2001,area_ha,488957.0,A
+Syrian Arab Republic,2002,area_ha,501500.0,A
+Syrian Arab Republic,2003,area_ha,517000.0,A
+Syrian Arab Republic,2004,area_ha,531400.0,A
+Syrian Arab Republic,2005,area_ha,544700.0,A
+Syrian Arab Republic,2006,area_ha,565000.0,A
+Syrian Arab Republic,2007,area_ha,600498.0,A
+Syrian Arab Republic,2008,area_ha,617060.0,A
+Syrian Arab Republic,2009,area_ha,635691.0,A
+Syrian Arab Republic,2010,area_ha,647458.0,A
+Syrian Arab Republic,2011,area_ha,684490.0,A
+Syrian Arab Republic,2012,area_ha,695711.0,A
+Syrian Arab Republic,2013,area_ha,697442.0,A
+Syrian Arab Republic,2014,area_ha,697028.0,A
+Syrian Arab Republic,2015,area_ha,694931.0,A
+Syrian Arab Republic,2016,area_ha,691769.0,A
+Syrian Arab Republic,2017,area_ha,692417.0,A
+Syrian Arab Republic,2018,area_ha,693064.0,A
+Syrian Arab Republic,2019,area_ha,693227.0,A
+Syrian Arab Republic,2020,area_ha,696363.0,A
+Syrian Arab Republic,2021,area_ha,693106.0,A
+Syrian Arab Republic,2022,area_ha,676338.0,A
+Syrian Arab Republic,2023,area_ha,674767.0,A
+Syrian Arab Republic,2024,area_ha,681220.0,A
+Syrian Arab Republic,1961,production_t,83000.0,A
+Syrian Arab Republic,1962,production_t,87285.0,A
+Syrian Arab Republic,1963,production_t,68000.0,A
+Syrian Arab Republic,1964,production_t,122592.0,A
+Syrian Arab Republic,1965,production_t,65630.0,A
+Syrian Arab Republic,1966,production_t,116272.0,A
+Syrian Arab Republic,1967,production_t,113083.0,A
+Syrian Arab Republic,1968,production_t,111808.0,A
+Syrian Arab Republic,1969,production_t,128896.0,A
+Syrian Arab Republic,1970,production_t,85402.0,A
+Syrian Arab Republic,1971,production_t,117120.0,A
+Syrian Arab Republic,1972,production_t,161326.0,A
+Syrian Arab Republic,1973,production_t,73183.0,A
+Syrian Arab Republic,1974,production_t,215010.0,A
+Syrian Arab Republic,1975,production_t,156865.0,A
+Syrian Arab Republic,1976,production_t,233403.0,A
+Syrian Arab Republic,1977,production_t,175537.0,A
+Syrian Arab Republic,1978,production_t,304677.0,A
+Syrian Arab Republic,1979,production_t,195950.0,A
+Syrian Arab Republic,1980,production_t,392015.0,A
+Syrian Arab Republic,1981,production_t,207892.0,A
+Syrian Arab Republic,1982,production_t,471000.0,A
+Syrian Arab Republic,1983,production_t,152000.0,A
+Syrian Arab Republic,1984,production_t,310000.0,A
+Syrian Arab Republic,1985,production_t,184999.0,A
+Syrian Arab Republic,1986,production_t,414534.0,A
+Syrian Arab Republic,1987,production_t,220831.0,A
+Syrian Arab Republic,1988,production_t,487179.0,A
+Syrian Arab Republic,1989,production_t,119796.0,A
+Syrian Arab Republic,1990,production_t,460500.0,A
+Syrian Arab Republic,1991,production_t,226000.0,A
+Syrian Arab Republic,1992,production_t,519315.0,A
+Syrian Arab Republic,1993,production_t,325164.0,A
+Syrian Arab Republic,1994,production_t,517892.0,A
+Syrian Arab Republic,1995,production_t,423358.0,A
+Syrian Arab Republic,1996,production_t,647645.0,A
+Syrian Arab Republic,1997,production_t,402956.0,A
+Syrian Arab Republic,1998,production_t,785000.0,A
+Syrian Arab Republic,1999,production_t,400509.0,A
+Syrian Arab Republic,2000,production_t,866052.0,A
+Syrian Arab Republic,2001,production_t,496952.0,A
+Syrian Arab Republic,2002,production_t,940941.0,A
+Syrian Arab Republic,2003,production_t,552277.0,A
+Syrian Arab Republic,2004,production_t,1027200.0,A
+Syrian Arab Republic,2005,production_t,612223.0,A
+Syrian Arab Republic,2006,production_t,1190780.0,A
+Syrian Arab Republic,2007,production_t,495310.0,A
+Syrian Arab Republic,2008,production_t,827033.0,A
+Syrian Arab Republic,2009,production_t,885942.0,A
+Syrian Arab Republic,2010,production_t,960403.0,A
+Syrian Arab Republic,2011,production_t,1095043.0,A
+Syrian Arab Republic,2012,production_t,1049761.0,A
+Syrian Arab Republic,2013,production_t,842098.0,A
+Syrian Arab Republic,2014,production_t,392214.36,A
+Syrian Arab Republic,2015,production_t,913299.0,A
+Syrian Arab Republic,2016,production_t,668441.0,A
+Syrian Arab Republic,2017,production_t,849919.0,A
+Syrian Arab Republic,2018,production_t,664643.0,A
+Syrian Arab Republic,2019,production_t,844316.05,A
+Syrian Arab Republic,2020,production_t,781204.0,A
+Syrian Arab Republic,2021,production_t,566042.94,A
+Syrian Arab Republic,2022,production_t,990948.0,A
+Syrian Arab Republic,2023,production_t,697325.0,A
+Syrian Arab Republic,2024,production_t,785468.0,A
+Tunisia,1961,area_ha,540000.0,E
+Tunisia,1962,area_ha,650000.0,E
+Tunisia,1963,area_ha,1300000.0,E
+Tunisia,1964,area_ha,1300000.0,E
+Tunisia,1965,area_ha,650000.0,E
+Tunisia,1966,area_ha,270000.0,E
+Tunisia,1967,area_ha,680000.0,E
+Tunisia,1968,area_ha,700000.0,E
+Tunisia,1969,area_ha,320000.0,E
+Tunisia,1970,area_ha,1059200.0,A
+Tunisia,1971,area_ha,1119500.0,A
+Tunisia,1972,area_ha,1247400.0,A
+Tunisia,1973,area_ha,1282150.0,A
+Tunisia,1974,area_ha,1285760.0,A
+Tunisia,1975,area_ha,1294130.0,A
+Tunisia,1976,area_ha,1318600.0,A
+Tunisia,1977,area_ha,1324300.0,A
+Tunisia,1978,area_ha,1327640.0,A
+Tunisia,1979,area_ha,1330500.0,A
+Tunisia,1980,area_ha,1323800.0,A
+Tunisia,1981,area_ha,1350000.0,A
+Tunisia,1982,area_ha,1286100.0,A
+Tunisia,1983,area_ha,1300000.0,E
+Tunisia,1984,area_ha,1310000.0,A
+Tunisia,1985,area_ha,1315000.0,A
+Tunisia,1986,area_ha,1325000.0,A
+Tunisia,1987,area_ha,1325000.0,A
+Tunisia,1988,area_ha,1355300.0,A
+Tunisia,1989,area_ha,1350400.0,A
+Tunisia,1990,area_ha,1392000.0,A
+Tunisia,1991,area_ha,1395000.0,A
+Tunisia,1992,area_ha,1400000.0,A
+Tunisia,1993,area_ha,1454850.0,A
+Tunisia,1994,area_ha,1363000.0,X
+Tunisia,1995,area_ha,1460000.0,A
+Tunisia,1996,area_ha,1624000.0,A
+Tunisia,1997,area_ha,1200000.0,X
+Tunisia,1998,area_ha,1332000.0,A
+Tunisia,1999,area_ha,1500000.0,A
+Tunisia,2000,area_ha,1387240.0,A
+Tunisia,2001,area_ha,1377700.0,A
+Tunisia,2002,area_ha,1377700.0,X
+Tunisia,2003,area_ha,1652400.0,X
+Tunisia,2004,area_ha,1664300.0,X
+Tunisia,2005,area_ha,1672900.0,A
+Tunisia,2006,area_ha,1683600.0,A
+Tunisia,2007,area_ha,1706700.0,A
+Tunisia,2008,area_ha,1719800.0,A
+Tunisia,2009,area_ha,1738450.0,A
+Tunisia,2010,area_ha,1763450.0,A
+Tunisia,2011,area_ha,1763450.0,A
+Tunisia,2012,area_ha,1810550.0,A
+Tunisia,2013,area_ha,1822820.0,A
+Tunisia,2014,area_ha,1588620.0,A
+Tunisia,2015,area_ha,1624980.0,A
+Tunisia,2016,area_ha,1646060.0,A
+Tunisia,2017,area_ha,944451.0,I
+Tunisia,2018,area_ha,2424490.0,E
+Tunisia,2019,area_ha,1241931.0,I
+Tunisia,2020,area_ha,3605286.0,E
+Tunisia,2021,area_ha,1252393.0,I
+Tunisia,2022,area_ha,2126748.0,I
+Tunisia,2023,area_ha,1934669.0,I
+Tunisia,2024,area_ha,1865651.0,I
+Tunisia,1961,production_t,189000.0,A
+Tunisia,1962,production_t,225000.0,A
+Tunisia,1963,production_t,448000.0,A
+Tunisia,1964,production_t,450000.0,X
+Tunisia,1965,production_t,277400.0,A
+Tunisia,1966,production_t,97400.0,A
+Tunisia,1967,production_t,275100.0,A
+Tunisia,1968,production_t,279900.0,A
+Tunisia,1969,production_t,129950.0,A
+Tunisia,1970,production_t,454600.0,A
+Tunisia,1971,production_t,842000.0,A
+Tunisia,1972,production_t,358000.0,A
+Tunisia,1973,production_t,657200.0,A
+Tunisia,1974,production_t,594200.0,A
+Tunisia,1975,production_t,875200.0,A
+Tunisia,1976,production_t,435200.0,A
+Tunisia,1977,production_t,633000.0,A
+Tunisia,1978,production_t,410000.0,A
+Tunisia,1979,production_t,437000.0,A
+Tunisia,1980,production_t,725000.0,A
+Tunisia,1981,production_t,400000.0,A
+Tunisia,1982,production_t,275000.0,A
+Tunisia,1983,production_t,750000.0,A
+Tunisia,1984,production_t,475000.0,A
+Tunisia,1985,production_t,525000.0,A
+Tunisia,1986,production_t,570000.0,A
+Tunisia,1987,production_t,500000.0,A
+Tunisia,1988,production_t,270000.0,A
+Tunisia,1989,production_t,650000.0,A
+Tunisia,1990,production_t,825000.0,A
+Tunisia,1991,production_t,1325000.0,A
+Tunisia,1992,production_t,675000.0,A
+Tunisia,1993,production_t,1050000.0,A
+Tunisia,1994,production_t,350000.0,A
+Tunisia,1995,production_t,300000.0,A
+Tunisia,1996,production_t,1550000.0,A
+Tunisia,1997,production_t,500000.0,A
+Tunisia,1998,production_t,950000.0,A
+Tunisia,1999,production_t,1125000.0,A
+Tunisia,2000,production_t,550000.0,A
+Tunisia,2001,production_t,150000.0,A
+Tunisia,2002,production_t,350000.0,A
+Tunisia,2003,production_t,1400000.0,A
+Tunisia,2004,production_t,650000.0,A
+Tunisia,2005,production_t,1050000.0,A
+Tunisia,2006,production_t,1218000.0,A
+Tunisia,2007,production_t,998000.0,A
+Tunisia,2008,production_t,1183000.0,A
+Tunisia,2009,production_t,800000.0,A
+Tunisia,2010,production_t,873000.0,A
+Tunisia,2011,production_t,562000.0,A
+Tunisia,2012,production_t,963000.0,A
+Tunisia,2013,production_t,1100000.0,A
+Tunisia,2014,production_t,376000.0,A
+Tunisia,2015,production_t,1700000.0,A
+Tunisia,2016,production_t,700000.0,A
+Tunisia,2017,production_t,500000.0,A
+Tunisia,2018,production_t,1617000.0,A
+Tunisia,2019,production_t,700000.0,A
+Tunisia,2020,production_t,2000000.0,A
+Tunisia,2021,production_t,700000.0,A
+Tunisia,2022,production_t,1200000.0,A
+Tunisia,2023,production_t,1093461.52,I
+Tunisia,2024,production_t,1056228.17,I
+Türkiye,1961,area_ha,391800.0,A
+Türkiye,1962,area_ha,399393.0,A
+Türkiye,1963,area_ha,404760.0,A
+Türkiye,1964,area_ha,424347.0,A
+Türkiye,1965,area_ha,428347.0,A
+Türkiye,1966,area_ha,444000.0,A
+Türkiye,1967,area_ha,449667.0,A
+Türkiye,1968,area_ha,444707.0,A
+Türkiye,1969,area_ha,447447.0,A
+Türkiye,1970,area_ha,453673.0,A
+Türkiye,1971,area_ha,457900.0,A
+Türkiye,1972,area_ha,460000.0,A
+Türkiye,1973,area_ha,468200.0,A
+Türkiye,1974,area_ha,474367.0,A
+Türkiye,1975,area_ha,484800.0,A
+Türkiye,1976,area_ha,489780.0,A
+Türkiye,1977,area_ha,493333.0,A
+Türkiye,1978,area_ha,490000.0,A
+Türkiye,1979,area_ha,490000.0,A
+Türkiye,1980,area_ha,491667.0,A
+Türkiye,1981,area_ha,506667.0,A
+Türkiye,1982,area_ha,497333.0,A
+Türkiye,1983,area_ha,499900.0,A
+Türkiye,1984,area_ha,500000.0,A
+Türkiye,1985,area_ha,505667.0,A
+Türkiye,1986,area_ha,513333.0,A
+Türkiye,1987,area_ha,526667.0,A
+Türkiye,1988,area_ha,528793.0,A
+Türkiye,1989,area_ha,529733.0,A
+Türkiye,1990,area_ha,537333.0,A
+Türkiye,1991,area_ha,543467.0,A
+Türkiye,1992,area_ha,541733.0,A
+Türkiye,1993,area_ha,565039.0,A
+Türkiye,1994,area_ha,572410.0,A
+Türkiye,1995,area_ha,556209.0,A
+Türkiye,1996,area_ha,568405.0,A
+Türkiye,1997,area_ha,657647.0,A
+Türkiye,1998,area_ha,600000.0,A
+Türkiye,1999,area_ha,595000.0,A
+Türkiye,2000,area_ha,600000.0,A
+Türkiye,2001,area_ha,600000.0,A
+Türkiye,2002,area_ha,620000.0,A
+Türkiye,2003,area_ha,625000.0,A
+Türkiye,2004,area_ha,644000.0,A
+Türkiye,2005,area_ha,662000.0,A
+Türkiye,2006,area_ha,711843.0,A
+Türkiye,2007,area_ha,753001.0,A
+Türkiye,2008,area_ha,774371.0,A
+Türkiye,2009,area_ha,778412.0,A
+Türkiye,2010,area_ha,784031.0,A
+Türkiye,2011,area_ha,798493.0,A
+Türkiye,2012,area_ha,813765.0,A
+Türkiye,2013,area_ha,825826.0,A
+Türkiye,2014,area_ha,826092.0,A
+Türkiye,2015,area_ha,836935.0,A
+Türkiye,2016,area_ha,845542.0,A
+Türkiye,2017,area_ha,846062.0,A
+Türkiye,2018,area_ha,864428.0,A
+Türkiye,2019,area_ha,879177.0,A
+Türkiye,2020,area_ha,887077.0,A
+Türkiye,2021,area_ha,889168.0,A
+Türkiye,2022,area_ha,901126.0,A
+Türkiye,2023,area_ha,903061.0,A
+Türkiye,2024,area_ha,913319.0,A
+Türkiye,1961,production_t,689324.0,A
+Türkiye,1962,production_t,290190.0,A
+Türkiye,1963,production_t,618857.0,A
+Türkiye,1964,production_t,694486.0,A
+Türkiye,1965,production_t,394146.0,A
+Türkiye,1966,production_t,840600.0,A
+Türkiye,1967,production_t,495000.0,A
+Türkiye,1968,production_t,822000.0,A
+Türkiye,1969,production_t,307800.0,A
+Türkiye,1970,production_t,681000.0,A
+Türkiye,1971,production_t,326000.0,A
+Türkiye,1972,production_t,1019000.0,A
+Türkiye,1973,production_t,332500.0,A
+Türkiye,1974,production_t,840000.0,A
+Türkiye,1975,production_t,561000.0,A
+Türkiye,1976,production_t,1097000.0,A
+Türkiye,1977,production_t,400000.0,A
+Türkiye,1978,production_t,1100000.0,A
+Türkiye,1979,production_t,430000.0,A
+Türkiye,1980,production_t,1350000.0,A
+Türkiye,1981,production_t,400000.0,A
+Türkiye,1982,production_t,1320000.0,A
+Türkiye,1983,production_t,400000.0,A
+Türkiye,1984,production_t,800000.0,A
+Türkiye,1985,production_t,600000.0,A
+Türkiye,1986,production_t,1010000.0,A
+Türkiye,1987,production_t,600000.0,A
+Türkiye,1988,production_t,1100000.0,A
+Türkiye,1989,production_t,500000.0,A
+Türkiye,1990,production_t,1100000.0,A
+Türkiye,1991,production_t,640000.0,A
+Türkiye,1992,production_t,750000.0,A
+Türkiye,1993,production_t,550000.0,A
+Türkiye,1994,production_t,1400000.0,A
+Türkiye,1995,production_t,515000.0,A
+Türkiye,1996,production_t,1800000.0,A
+Türkiye,1997,production_t,510000.0,A
+Türkiye,1998,production_t,1650000.0,A
+Türkiye,1999,production_t,600000.0,A
+Türkiye,2000,production_t,1800000.0,A
+Türkiye,2001,production_t,600000.0,A
+Türkiye,2002,production_t,1800000.0,A
+Türkiye,2003,production_t,850000.0,A
+Türkiye,2004,production_t,1600000.0,A
+Türkiye,2005,production_t,1200000.0,A
+Türkiye,2006,production_t,1766749.0,A
+Türkiye,2007,production_t,1075854.0,A
+Türkiye,2008,production_t,1464248.0,A
+Türkiye,2009,production_t,1290654.0,A
+Türkiye,2010,production_t,1415000.0,A
+Türkiye,2011,production_t,1750000.0,A
+Türkiye,2012,production_t,1820000.0,A
+Türkiye,2013,production_t,1676000.0,A
+Türkiye,2014,production_t,1768000.0,A
+Türkiye,2015,production_t,1700000.0,A
+Türkiye,2016,production_t,1730000.0,A
+Türkiye,2017,production_t,2100000.0,A
+Türkiye,2018,production_t,1500467.0,A
+Türkiye,2019,production_t,1525000.0,A
+Türkiye,2020,production_t,1316626.0,A
+Türkiye,2021,production_t,1738680.0,A
+Türkiye,2022,production_t,2976000.0,A
+Türkiye,2023,production_t,1520000.0,A
+Türkiye,2024,production_t,3750000.0,A
+United States of America,1961,area_ha,11410.0,A
+United States of America,1962,area_ha,11450.0,A
+United States of America,1963,area_ha,11490.0,A
+United States of America,1964,area_ha,11570.0,A
+United States of America,1965,area_ha,11210.0,A
+United States of America,1966,area_ha,10764.0,A
+United States of America,1967,area_ha,10926.0,A
+United States of America,1968,area_ha,10926.0,A
+United States of America,1969,area_ha,11048.0,A
+United States of America,1970,area_ha,11170.0,A
+United States of America,1971,area_ha,11210.0,A
+United States of America,1972,area_ha,11450.0,A
+United States of America,1973,area_ha,11570.0,A
+United States of America,1974,area_ha,11530.0,A
+United States of America,1975,area_ha,11780.0,A
+United States of America,1976,area_ha,12460.0,A
+United States of America,1977,area_ha,13390.0,A
+United States of America,1978,area_ha,15050.0,A
+United States of America,1979,area_ha,14930.0,A
+United States of America,1980,area_ha,14690.0,A
+United States of America,1981,area_ha,13880.0,A
+United States of America,1982,area_ha,14160.0,A
+United States of America,1983,area_ha,14200.0,A
+United States of America,1984,area_ha,13680.0,A
+United States of America,1985,area_ha,13310.0,A
+United States of America,1986,area_ha,13070.0,A
+United States of America,1987,area_ha,12780.0,A
+United States of America,1988,area_ha,12750.0,A
+United States of America,1989,area_ha,12060.0,A
+United States of America,1990,area_ha,12300.0,A
+United States of America,1991,area_ha,12020.0,A
+United States of America,1992,area_ha,12180.0,A
+United States of America,1993,area_ha,12180.0,A
+United States of America,1994,area_ha,12950.0,A
+United States of America,1995,area_ha,13640.0,A
+United States of America,1996,area_ha,13640.0,A
+United States of America,1997,area_ha,14285.0,A
+United States of America,1998,area_ha,14285.0,A
+United States of America,1999,area_ha,14285.0,A
+United States of America,2000,area_ha,14570.0,A
+United States of America,2001,area_ha,14570.0,A
+United States of America,2002,area_ha,14569.0,A
+United States of America,2003,area_ha,14570.0,A
+United States of America,2004,area_ha,12960.0,A
+United States of America,2005,area_ha,12950.0,A
+United States of America,2006,area_ha,12545.0,A
+United States of America,2007,area_ha,12141.0,A
+United States of America,2008,area_ha,12141.0,A
+United States of America,2009,area_ha,12545.0,A
+United States of America,2010,area_ha,14569.0,A
+United States of America,2011,area_ha,16794.0,A
+United States of America,2012,area_ha,17806.0,A
+United States of America,2013,area_ha,16187.0,A
+United States of America,2014,area_ha,14973.0,A
+United States of America,2015,area_ha,14570.0,A
+United States of America,2016,area_ha,14970.0,A
+United States of America,2017,area_ha,16190.0,A
+United States of America,2018,area_ha,15180.0,A
+United States of America,2019,area_ha,15180.0,A
+United States of America,2020,area_ha,14569.0,A
+United States of America,2021,area_ha,16592.0,A
+United States of America,2022,area_ha,16997.0,A
+United States of America,2023,area_ha,16188.0,A
+United States of America,2024,area_ha,17402.0,A
+United States of America,1961,production_t,39915.0,A
+United States of America,1962,production_t,47173.0,A
+United States of America,1963,production_t,51709.0,A
+United States of America,1964,production_t,48988.0,A
+United States of America,1965,production_t,45359.0,A
+United States of America,1966,production_t,57152.0,A
+United States of America,1967,production_t,12700.0,A
+United States of America,1968,production_t,78017.0,A
+United States of America,1969,production_t,63500.0,A
+United States of America,1970,production_t,47173.0,A
+United States of America,1971,production_t,49895.0,A
+United States of America,1972,production_t,21954.0,A
+United States of America,1973,production_t,63503.0,A
+United States of America,1974,production_t,53070.0,A
+United States of America,1975,production_t,60781.0,A
+United States of America,1976,production_t,72574.0,A
+United States of America,1977,production_t,39009.0,A
+United States of America,1978,production_t,114305.0,A
+United States of America,1979,production_t,56250.0,A
+United States of America,1980,production_t,98880.0,A
+United States of America,1981,production_t,40730.0,A
+United States of America,1982,production_t,132900.0,A
+United States of America,1983,production_t,55340.0,A
+United States of America,1984,production_t,82200.0,A
+United States of America,1985,production_t,87090.0,A
+United States of America,1986,production_t,101151.0,A
+United States of America,1987,production_t,61235.0,A
+United States of America,1988,production_t,79380.0,A
+United States of America,1989,production_t,111583.0,A
+United States of America,1990,production_t,119300.0,A
+United States of America,1991,production_t,58970.0,A
+United States of America,1992,production_t,149700.0,A
+United States of America,1993,production_t,110680.0,A
+United States of America,1994,production_t,76200.0,A
+United States of America,1995,production_t,70310.0,A
+United States of America,1996,production_t,150600.0,A
+United States of America,1997,production_t,94035.0,A
+United States of America,1998,production_t,81650.0,A
+United States of America,1999,production_t,113400.0,A
+United States of America,2000,production_t,72570.0,A
+United States of America,2001,production_t,121560.0,A
+United States of America,2002,production_t,93440.0,A
+United States of America,2003,production_t,107050.0,A
+United States of America,2004,production_t,97522.0,A
+United States of America,2005,production_t,128820.0,A
+United States of America,2006,production_t,45360.0,A
+United States of America,2007,production_t,120200.0,A
+United States of America,2008,production_t,60600.0,A
+United States of America,2009,production_t,42003.0,A
+United States of America,2010,production_t,186880.0,A
+United States of America,2011,production_t,64592.0,A
+United States of America,2012,production_t,145150.0,A
+United States of America,2013,production_t,150593.0,A
+United States of America,2014,production_t,86183.0,A
+United States of America,2015,production_t,162390.0,A
+United States of America,2016,production_t,149590.0,A
+United States of America,2017,production_t,174450.0,A
+United States of America,2018,production_t,48630.0,A
+United States of America,2019,production_t,151950.0,A
+United States of America,2020,production_t,61420.0,A
+United States of America,2021,production_t,104330.0,A
+United States of America,2022,production_t,78110.0,A
+United States of America,2023,production_t,110220.0,A
+United States of America,2024,production_t,147420.0,A
+Uruguay,1961,area_ha,,M
+Uruguay,1962,area_ha,,M
+Uruguay,1963,area_ha,,M
+Uruguay,1964,area_ha,,M
+Uruguay,1965,area_ha,,M
+Uruguay,1966,area_ha,,M
+Uruguay,1967,area_ha,,M
+Uruguay,1968,area_ha,,M
+Uruguay,1969,area_ha,,M
+Uruguay,1970,area_ha,,M
+Uruguay,1971,area_ha,,M
+Uruguay,1972,area_ha,,M
+Uruguay,1973,area_ha,,M
+Uruguay,1974,area_ha,,M
+Uruguay,1975,area_ha,,M
+Uruguay,1976,area_ha,,M
+Uruguay,1977,area_ha,,M
+Uruguay,1978,area_ha,,M
+Uruguay,1979,area_ha,,M
+Uruguay,1980,area_ha,,M
+Uruguay,1981,area_ha,,M
+Uruguay,1982,area_ha,,M
+Uruguay,1983,area_ha,,M
+Uruguay,1984,area_ha,,M
+Uruguay,1985,area_ha,1300.0,E
+Uruguay,1986,area_ha,1300.0,E
+Uruguay,1987,area_ha,1300.0,E
+Uruguay,1988,area_ha,1300.0,E
+Uruguay,1989,area_ha,1300.0,E
+Uruguay,1990,area_ha,900.0,E
+Uruguay,1991,area_ha,700.0,E
+Uruguay,1992,area_ha,800.0,E
+Uruguay,1993,area_ha,750.0,E
+Uruguay,1994,area_ha,760.0,E
+Uruguay,1995,area_ha,800.0,E
+Uruguay,1996,area_ha,800.0,E
+Uruguay,1997,area_ha,950.0,E
+Uruguay,1998,area_ha,1100.0,E
+Uruguay,1999,area_ha,1350.0,E
+Uruguay,2000,area_ha,1600.0,E
+Uruguay,2001,area_ha,1400.0,E
+Uruguay,2002,area_ha,1450.0,E
+Uruguay,2003,area_ha,1500.0,E
+Uruguay,2004,area_ha,1450.0,E
+Uruguay,2005,area_ha,1500.0,E
+Uruguay,2006,area_ha,1550.0,E
+Uruguay,2007,area_ha,1500.0,E
+Uruguay,2008,area_ha,1800.0,E
+Uruguay,2009,area_ha,2000.0,E
+Uruguay,2010,area_ha,2241.0,I
+Uruguay,2011,area_ha,2524.0,I
+Uruguay,2012,area_ha,3000.0,E
+Uruguay,2013,area_ha,2900.0,E
+Uruguay,2014,area_ha,2800.0,E
+Uruguay,2015,area_ha,4120.0,A
+Uruguay,2016,area_ha,5300.0,A
+Uruguay,2017,area_ha,5400.0,A
+Uruguay,2018,area_ha,7000.0,A
+Uruguay,2019,area_ha,7300.0,A
+Uruguay,2020,area_ha,2541.0,A
+Uruguay,2021,area_ha,5024.0,A
+Uruguay,2022,area_ha,5150.0,A
+Uruguay,2023,area_ha,5070.0,A
+Uruguay,2024,area_ha,5347.0,I
+Uruguay,1961,production_t,1692.0,A
+Uruguay,1962,production_t,1000.0,X
+Uruguay,1963,production_t,1000.0,X
+Uruguay,1964,production_t,1000.0,X
+Uruguay,1965,production_t,1000.0,E
+Uruguay,1966,production_t,1265.0,A
+Uruguay,1967,production_t,1500.0,E
+Uruguay,1968,production_t,1650.0,E
+Uruguay,1969,production_t,1800.0,E
+Uruguay,1970,production_t,2000.0,A
+Uruguay,1971,production_t,2100.0,E
+Uruguay,1972,production_t,2150.0,E
+Uruguay,1973,production_t,2200.0,E
+Uruguay,1974,production_t,2250.0,E
+Uruguay,1975,production_t,2300.0,E
+Uruguay,1976,production_t,2500.0,E
+Uruguay,1977,production_t,2500.0,E
+Uruguay,1978,production_t,2600.0,E
+Uruguay,1979,production_t,2700.0,E
+Uruguay,1980,production_t,2800.0,E
+Uruguay,1981,production_t,2900.0,E
+Uruguay,1982,production_t,3000.0,E
+Uruguay,1983,production_t,3000.0,E
+Uruguay,1984,production_t,3000.0,E
+Uruguay,1985,production_t,3000.0,E
+Uruguay,1986,production_t,3000.0,E
+Uruguay,1987,production_t,3000.0,E
+Uruguay,1988,production_t,3000.0,E
+Uruguay,1989,production_t,3000.0,E
+Uruguay,1990,production_t,2200.0,E
+Uruguay,1991,production_t,2600.0,E
+Uruguay,1992,production_t,2700.0,E
+Uruguay,1993,production_t,2400.0,E
+Uruguay,1994,production_t,2600.0,E
+Uruguay,1995,production_t,3000.0,E
+Uruguay,1996,production_t,2800.0,E
+Uruguay,1997,production_t,3200.0,E
+Uruguay,1998,production_t,4000.0,E
+Uruguay,1999,production_t,3150.0,E
+Uruguay,2000,production_t,3200.0,E
+Uruguay,2001,production_t,3200.0,E
+Uruguay,2002,production_t,3250.0,E
+Uruguay,2003,production_t,3300.0,E
+Uruguay,2004,production_t,3250.0,E
+Uruguay,2005,production_t,3800.0,E
+Uruguay,2006,production_t,4200.0,E
+Uruguay,2007,production_t,3400.0,E
+Uruguay,2008,production_t,3800.0,E
+Uruguay,2009,production_t,4300.0,E
+Uruguay,2010,production_t,4862.81,I
+Uruguay,2011,production_t,5410.73,I
+Uruguay,2012,production_t,6300.0,E
+Uruguay,2013,production_t,6200.0,E
+Uruguay,2014,production_t,4400.0,E
+Uruguay,2015,production_t,14000.0,E
+Uruguay,2016,production_t,5100.0,E
+Uruguay,2017,production_t,6900.0,E
+Uruguay,2018,production_t,2500.0,E
+Uruguay,2019,production_t,20000.0,A
+Uruguay,2020,production_t,1931.0,A
+Uruguay,2021,production_t,16714.0,A
+Uruguay,2022,production_t,14000.0,A
+Uruguay,2023,production_t,14000.0,A
+Uruguay,2024,production_t,11684.65,I
+Uzbekistan,1992,area_ha,100.0,E
+Uzbekistan,1993,area_ha,89.0,I
+Uzbekistan,1994,area_ha,78.0,I
+Uzbekistan,1995,area_ha,91.0,I
+Uzbekistan,1996,area_ha,89.0,I
+Uzbekistan,1997,area_ha,100.0,I
+Uzbekistan,1998,area_ha,111.0,I
+Uzbekistan,1999,area_ha,150.0,E
+Uzbekistan,2000,area_ha,120.0,E
+Uzbekistan,2001,area_ha,100.0,E
+Uzbekistan,2002,area_ha,106.0,I
+Uzbekistan,2003,area_ha,107.0,I
+Uzbekistan,2004,area_ha,110.0,I
+Uzbekistan,2005,area_ha,111.0,I
+Uzbekistan,2006,area_ha,110.0,I
+Uzbekistan,2007,area_ha,108.0,I
+Uzbekistan,2008,area_ha,108.0,I
+Uzbekistan,2009,area_ha,108.0,I
+Uzbekistan,2010,area_ha,100.0,E
+Uzbekistan,2011,area_ha,108.0,I
+Uzbekistan,2012,area_ha,100.0,E
+Uzbekistan,2013,area_ha,100.0,E
+Uzbekistan,2014,area_ha,150.0,E
+Uzbekistan,2015,area_ha,140.0,I
+Uzbekistan,2016,area_ha,127.0,I
+Uzbekistan,2017,area_ha,139.0,E
+Uzbekistan,2018,area_ha,134.0,I
+Uzbekistan,2019,area_ha,139.0,I
+Uzbekistan,2020,area_ha,142.0,I
+Uzbekistan,2021,area_ha,138.0,E
+Uzbekistan,2022,area_ha,140.0,E
+Uzbekistan,2023,area_ha,140.0,E
+Uzbekistan,2024,area_ha,139.0,E
+Uzbekistan,1992,production_t,90.0,E
+Uzbekistan,1993,production_t,80.0,E
+Uzbekistan,1994,production_t,70.0,E
+Uzbekistan,1995,production_t,82.11,I
+Uzbekistan,1996,production_t,80.0,E
+Uzbekistan,1997,production_t,90.0,E
+Uzbekistan,1998,production_t,100.0,E
+Uzbekistan,1999,production_t,135.13,I
+Uzbekistan,2000,production_t,108.23,I
+Uzbekistan,2001,production_t,80.0,E
+Uzbekistan,2002,production_t,97.25,I
+Uzbekistan,2003,production_t,100.0,E
+Uzbekistan,2004,production_t,104.03,I
+Uzbekistan,2005,production_t,106.51,I
+Uzbekistan,2006,production_t,107.78,I
+Uzbekistan,2007,production_t,109.02,I
+Uzbekistan,2008,production_t,110.41,I
+Uzbekistan,2009,production_t,111.15,I
+Uzbekistan,2010,production_t,120.0,A
+Uzbekistan,2011,production_t,111.36,I
+Uzbekistan,2012,production_t,110.0,E
+Uzbekistan,2013,production_t,100.0,E
+Uzbekistan,2014,production_t,120.0,E
+Uzbekistan,2015,production_t,122.84,I
+Uzbekistan,2016,production_t,114.28,E
+Uzbekistan,2017,production_t,113.34,I
+Uzbekistan,2018,production_t,115.68,I
+Uzbekistan,2019,production_t,119.22,I
+Uzbekistan,2020,production_t,121.66,I
+Uzbekistan,2021,production_t,122.09,I
+Uzbekistan,2022,production_t,121.72,I
+Uzbekistan,2023,production_t,122.54,I
+Uzbekistan,2024,production_t,122.12,E
+Yugoslav SFR,1961,area_ha,,M
+Yugoslav SFR,1962,area_ha,,M
+Yugoslav SFR,1963,area_ha,,M
+Yugoslav SFR,1964,area_ha,,M
+Yugoslav SFR,1965,area_ha,,M
+Yugoslav SFR,1966,area_ha,,M
+Yugoslav SFR,1967,area_ha,,M
+Yugoslav SFR,1968,area_ha,,M
+Yugoslav SFR,1969,area_ha,,M
+Yugoslav SFR,1970,area_ha,,M
+Yugoslav SFR,1971,area_ha,,M
+Yugoslav SFR,1972,area_ha,,M
+Yugoslav SFR,1973,area_ha,,M
+Yugoslav SFR,1974,area_ha,,M
+Yugoslav SFR,1975,area_ha,,M
+Yugoslav SFR,1976,area_ha,,M
+Yugoslav SFR,1977,area_ha,,M
+Yugoslav SFR,1978,area_ha,,M
+Yugoslav SFR,1979,area_ha,,M
+Yugoslav SFR,1980,area_ha,,M
+Yugoslav SFR,1981,area_ha,,M
+Yugoslav SFR,1982,area_ha,,M
+Yugoslav SFR,1983,area_ha,,M
+Yugoslav SFR,1984,area_ha,,M
+Yugoslav SFR,1985,area_ha,25000.0,E
+Yugoslav SFR,1986,area_ha,25000.0,E
+Yugoslav SFR,1987,area_ha,25000.0,E
+Yugoslav SFR,1988,area_ha,25000.0,E
+Yugoslav SFR,1989,area_ha,25000.0,E
+Yugoslav SFR,1990,area_ha,26256.0,E
+Yugoslav SFR,1991,area_ha,23686.0,I
+Yugoslav SFR,1961,production_t,28300.0,A
+Yugoslav SFR,1962,production_t,17700.0,A
+Yugoslav SFR,1963,production_t,63100.0,A
+Yugoslav SFR,1964,production_t,17300.0,A
+Yugoslav SFR,1965,production_t,20400.0,A
+Yugoslav SFR,1966,production_t,30000.0,A
+Yugoslav SFR,1967,production_t,39900.0,A
+Yugoslav SFR,1968,production_t,11400.0,A
+Yugoslav SFR,1969,production_t,7118.0,A
+Yugoslav SFR,1970,production_t,7762.0,A
+Yugoslav SFR,1971,production_t,15625.0,A
+Yugoslav SFR,1972,production_t,11771.0,A
+Yugoslav SFR,1973,production_t,14511.0,A
+Yugoslav SFR,1974,production_t,11440.0,A
+Yugoslav SFR,1975,production_t,25817.0,A
+Yugoslav SFR,1976,production_t,11943.0,A
+Yugoslav SFR,1977,production_t,12713.0,A
+Yugoslav SFR,1978,production_t,12453.0,A
+Yugoslav SFR,1979,production_t,13400.0,A
+Yugoslav SFR,1980,production_t,8163.0,A
+Yugoslav SFR,1981,production_t,33500.0,A
+Yugoslav SFR,1982,production_t,4300.0,A
+Yugoslav SFR,1983,production_t,12139.0,A
+Yugoslav SFR,1984,production_t,17274.0,A
+Yugoslav SFR,1985,production_t,8827.0,A
+Yugoslav SFR,1986,production_t,7863.0,A
+Yugoslav SFR,1987,production_t,30132.0,A
+Yugoslav SFR,1988,production_t,16953.0,A
+Yugoslav SFR,1989,production_t,15261.0,A
+Yugoslav SFR,1990,production_t,4377.0,A
+Yugoslav SFR,1991,production_t,35655.0,A

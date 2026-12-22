@@ -96,7 +96,10 @@ describe('MlLabTabComponent', () => {
   it('shows the synthetic disaggregation methodological disclaimer banner', () => {
     expect(component.isSyntheticDisaggregation()).toBe(true);
     const banner = fixture.nativeElement.querySelector('.banner-warn');
-    expect(banner?.textContent).toContain('Note méthodologique');
+    const label = fixture.nativeElement.querySelector('.method-note-label');
+    expect(label?.textContent).toContain('Note méthodologique (intégrité des données)');
+    expect(banner?.textContent).toContain('Track A');
+    expect(banner?.textContent).toContain('Track B');
   });
 
   it('computes inter-region coverage percentage, ablation best stage, and bias groups', () => {
