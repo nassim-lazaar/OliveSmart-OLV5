@@ -12,5 +12,5 @@ spring:
 
 olivesmart:
   forecast:
-    default-model-version: xgboost-v1
+    default-model-version: xgboost-v2
     disclaimer: "Prévision statistique avec intervalle d'incertitude — sans garantie de rendement."

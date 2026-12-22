@@ -16,4 +16,4 @@ olivesmart:
     nasa-power-url: ${POWER_URL:https://power.larc.nasa.gov/api/temporal/monthly/point}
     wapor-url: ${WAPOR_URL:https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
     sentinel2-mode: ${SENTINEL2_MODE:fallback}
-    timeout-seconds: 10
+    timeout-seconds: 3
