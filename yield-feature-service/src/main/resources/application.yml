@@ -1,0 +1,54 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: yield-feature-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  datasource:
+    url: jdbc:postgresql://${SERVICES_DB_HOST:localhost}:${SERVICES_DB_PORT:5433}/feature_db
+    username: ${FEATURE_DB_USER:feature_user}
+    password: ${FEATURE_DB_PASS:feature_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:olivesmart}
+    password: ${RABBITMQ_PASS:olivesmart_mq}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/OliveSmart/protocol/openid-connect/certs}
+
+olivesmart:
+  external:
+    faostat-qcl-url: ${QCL_URL:https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
+    nasa-power-url: ${POWER_URL:https://power.larc.nasa.gov/api/temporal/monthly/point}
+    wapor-url: ${WAPOR_URL:https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
+    sentinel2-mode: ${SENTINEL2_MODE:fallback}
+    timeout-seconds: 8
+    dataset-version: olv5-morocco-v1.0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${MANAGEMENT_ZIPKIN_TRACING_ENDPOINT:http://localhost:9411/api/v2/spans}

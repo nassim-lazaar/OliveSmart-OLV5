@@ -1,0 +1,2 @@
+ma.emsi.olivesmart.common.security.OliveSmartResourceServerAutoConfiguration
+ma.emsi.olivesmart.common.exception.GlobalExceptionHandler

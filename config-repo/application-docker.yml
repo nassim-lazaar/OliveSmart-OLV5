@@ -1,0 +1,32 @@
+# Docker profile overrides served by Config Server
+server:
+  tomcat:
+    threads:
+      max: 20
+      min-spare: 2
+
+management:
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 1
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+  rabbitmq:
+    host: rabbitmq
+    port: 5672
+    username: ${RABBITMQ_USER:olivesmart}
+    password: ${RABBITMQ_PASS:olivesmart_mq}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/

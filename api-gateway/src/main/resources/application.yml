@@ -1,0 +1,80 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/OliveSmart/protocol/openid-connect/certs}
+  cloud:
+    gateway:
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 30
+            redis-rate-limiter.burstCapacity: 60
+            key-resolver: "#{@userOrIpKeyResolver}"
+      routes:
+        # Specific route MUST come before /api/parcels/** (Sprint 2.2: GET /api/parcels/{id}/harvests)
+        - id: harvest-record-by-parcel
+          uri: lb://harvest-record-service
+          predicates:
+            - Path=/api/parcels/*/harvests
+        - id: farm-service
+          uri: lb://farm-service
+          predicates:
+            - Path=/api/farms/**,/api/parcels/**
+        - id: harvest-record-service
+          uri: lb://harvest-record-service
+          predicates:
+            - Path=/api/harvests/**
+        - id: yield-feature-service
+          uri: lb://yield-feature-service
+          predicates:
+            - Path=/api/feature-sets/**
+        - id: yield-forecast-service
+          uri: lb://yield-forecast-service
+          predicates:
+            - Path=/api/yield-forecasts/**
+        - id: harvest-planning-service
+          uri: lb://harvest-planning-service
+          predicates:
+            - Path=/api/scenarios/**,/api/plans/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+        - id: yield-ml-worker
+          uri: ${ML_WORKER_URL:http://yield-ml-worker:8090}
+          predicates:
+            - Path=/api/ml/**
+          filters:
+            - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,gateway
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: ${MANAGEMENT_ZIPKIN_TRACING_ENDPOINT:http://localhost:9411/api/v2/spans}

@@ -1,0 +1,18 @@
+server:
+  port: 8085
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${SERVICES_DB_HOST:localhost}:${SERVICES_DB_PORT:5433}/planning_db
+    username: ${PLANNING_DB_USER:planning_user}
+    password: ${PLANNING_DB_PASS:planning_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+olivesmart:
+  planning:
+    gap-alert-threshold-pct: 15.0
+    kg-per-worker-per-day: 120.0
+    harvest-days-per-campaign: 15
+    truck-capacity-kg: 5000.0

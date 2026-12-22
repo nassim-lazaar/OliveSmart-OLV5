@@ -1,0 +1,117 @@
+name: OliveSmart OLV-5 CI / DevSecOps
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  java-microservices:
+    name: Build, Test & SBOM (Spring Boot Microservices)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build and run unit tests
+        run: mvn -B clean test
+
+      - name: Generate CycloneDX SBOM (Java)
+        run: mvn -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom
+
+      - name: Upload Java SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-java-cyclonedx
+          path: target/bom.json
+
+  python-ml-worker:
+    name: Lint & Test (yield-ml-worker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install core dependencies
+        run: |
+          pip install --upgrade pip
+          pip install numpy pandas scikit-learn joblib requests pytest
+
+      - name: Syntax check & unit tests
+        working-directory: yield-ml-worker
+        run: |
+          python -m py_compile config.py data_pipeline.py train_pipeline.py inference.py worker.py main.py
+          pytest -v
+
+  frontend-angular:
+    name: Build Frontend (Angular 19 + Nginx)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install & Build
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+  devsecops-sast-sca:
+    name: DevSecOps SAST (Semgrep) & SCA/SBOM (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Trivy SCA vulnerability scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          severity: 'CRITICAL,HIGH'
+          format: 'table'
+          exit-code: '0'
+
+      - name: Generate full repository CycloneDX SBOM via Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'cyclonedx'
+          output: 'sbom-olivesmart-olv5.cdx.json'
+
+      - name: Upload Repository SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-full-cyclonedx
+          path: sbom-olivesmart-olv5.cdx.json
+
+      - name: Run Semgrep SAST
+        uses: semgrep/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: >-
+            p/java
+            p/python
+            p/typescript
+            p/owasp-top-ten

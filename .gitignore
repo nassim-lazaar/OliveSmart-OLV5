@@ -1,0 +1,45 @@
+# Environment secrets
+.env
+*.key
+*.pem
+*service-account*.json
+
+# Maven / Java
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Python / ML
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+mlruns/
+data/processed/*.parquet
+data/raw/*.zip
+data/raw/*.csv
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Frontend (Angular 19)
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+frontend/.next/
+frontend/out/
+
+# OS
+.DS_Store
+Thumbs.db

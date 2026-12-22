@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: 'OliveSmart Dashboards'
+    orgId: 1
+    folder: 'OliveSmart OLV-5'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

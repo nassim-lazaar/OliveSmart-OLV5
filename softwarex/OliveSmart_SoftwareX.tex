@@ -1,0 +1,411 @@
+\documentclass[preprint,12pt, a4paper]{elsarticle}
+
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tabularx}
+\usepackage{array}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{codebg}{rgb}{0.96,0.97,0.98}
+\definecolor{codekw}{rgb}{0.08,0.28,0.62}
+\definecolor{codecmt}{rgb}{0.36,0.44,0.48}
+\definecolor{codestr}{rgb}{0.10,0.47,0.24}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecmt}\itshape,
+  stringstyle=\color{codestr},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!15},
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\journal{SoftwareX}
+
+\begin{document}
+\renewcommand{\labelenumii}{\arabic{enumi}.\arabic{enumii}}
+
+\begin{frontmatter}
+
+\title{OliveSmart: An Event-Driven Microservices Platform for Conformal Olive Yield Forecasting and Harvest Planning}
+
+\author[emsi]{Nassim Lazaar\corref{cor1}}
+\ead{nassim-lazaar@users.noreply.github.com}
+\author[emsi]{Rania Et-Thami}
+\author[emsi]{Jad Charif Chakiri}
+
+\cortext[cor1]{Corresponding author.}
+\address[emsi]{Ecole Marocaine des Sciences de l'Ing\'enieur (EMSI), Marrakech, Morocco}
+
+\begin{abstract}
+OliveSmart (OLV-5) is an open-source, containerized polyglot microservices platform for pre-harvest olive yield forecasting, uncertainty quantification, and operational harvest planning. It decouples six Java~21 / Spring Boot~3.4 domain services (PostgreSQL/PostGIS, Keycloak OAuth2/OIDC parcel-scoped RBAC, and RabbitMQ event choreography) from an isolated Python~3.11 / FastAPI machine learning worker integrating gradient boosting, residual deep learning (\texttt{ResMLP}), Conformalized Quantile Regression (CQR), and SHAP explanations, paired with an Angular~19 + Leaflet dashboard. Evaluation separates real public FAOSTAT and six-basin Morocco NASA POWER data (Track~A) from clearly labeled semi-synthetic parcel disaggregation (Track~B). All services deploy reproducibly via Docker Compose within 2.51\,GiB RAM.
+\end{abstract}
+
+\begin{keyword}
+microservices \sep olive yield forecasting \sep conformal prediction \sep Spring Boot \sep Angular \sep precision agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Required Metadata}
+
+\section*{Current code version}
+
+Ancillary data table required for subversion of the codebase.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{|l|p{5.2cm}|p{7.8cm}|}
+\hline
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Please fill in this column} \\
+\hline
+C1 & Current code version & v2.0.0 \\
+\hline
+C2 & Permanent GitHub link to code/repository used for this code version & \url{https://github.com/nassim-lazaar/OliveSmart-OLV5} \\
+\hline
+C3 & Legal Code License & MIT License \\
+\hline
+C4 & Code versioning system used & git \\
+\hline
+C5 & Software code languages, tools, and services used & Java~21, Spring Boot~3.4, Spring Cloud Gateway, Angular~19, TypeScript, Python~3.11, FastAPI, PyTorch, XGBoost, CatBoost, scikit-learn, SHAP, PostgreSQL/PostGIS, RabbitMQ~3.13, Redis, Keycloak~26.0, MinIO, MLflow~2.19, Prometheus, Grafana, Zipkin, Docker Compose \\
+\hline
+C6 & Compilation requirements, operating environments \& dependencies & Docker Engine $\ge$ 24 with Docker Compose v2 (Linux, macOS, or Windows WSL2); 16\,GB RAM recommended for full 23-container observability stack (memory-tuned core 18-container profile verified at 2.51\,GiB RAM on an 8\,GB host). Standalone DL experiments run in Google Colab Pro (CUDA GPU/TPU) or Python $\ge$ 3.11. \\
+\hline
+C7 & If available Link to developer documentation/manual & \url{https://github.com/nassim-lazaar/OliveSmart-OLV5/blob/main/README.md} \\
+\hline
+C8 & Support email for questions & \url{nassim-lazaar@users.noreply.github.com} \\
+\hline
+\end{tabular}
+\caption{Code metadata (mandatory)}
+\label{tab:code_metadata}
+\end{table}
+
+\textbf{Main text}
+
+\begin{enumerate}
+
+\item \textbf{Motivation and significance}
+
+Pre-harvest olive yield estimation in Mediterranean countries is severely challenged by alternate bearing, pronounced spatial heterogeneity between rainfed and drip-irrigated orchards, and intensifying multi-year droughts. In Morocco, national olive yields reported by FAOSTAT dropped from 1,638.3\,kg/ha in 2022 to 851.7\,kg/ha in 2023 and 871.7\,kg/ha in 2024 amid persistent precipitation deficits. Yet existing agricultural forecasting solutions remain fragmented between two extremes: macro-scale monitoring portals such as FAOSTAT~\cite{faostat}, FAO WaPOR~\cite{wapor}, and CropWatch provide retrospective or coarse-resolution indicators without parcel-level operational planning, whereas machine learning studies typically deliver standalone Jupyter notebooks lacking authentication, asynchronous orchestration, data-leakage guards, calibrated uncertainty intervals, or lifecycle observability.
+
+OliveSmart (OLV-5) bridges this gap as an end-to-end, reproducible software platform that treats predictive modeling as an isolated, auditable subsystem within a production-oriented microservices architecture. The software addresses four concrete scientific and engineering problems:
+
+\begin{itemize}
+    \item \textbf{Strict temporal and provenance hygiene:} Yield forecasts must assemble only pre-harvest features available strictly prior to \texttt{forecast\_date} to prevent data leakage, and must surface whether predictions rely on real macro-climatic records or synthetic parcel disaggregation.
+    \item \textbf{Calibrated uncertainty under drought regime shift:} Point estimates alone mislead harvest planners during extreme dry years. OliveSmart integrates Conformalized Quantile Regression (CQR)~\cite{romano2019cqr} and evaluates Adaptive Conformal Inference (ACI)~\cite{gibbs2021aci} alongside drought-asymmetric and pinball losses to communicate actionable prediction intervals.
+    \item \textbf{Explainable operational decision support:} Rather than stopping at error metrics, each forecast triggers downstream scenario generation (\textsc{Prudent}, \textsc{Median}, \textsc{Optimistic}), labor and logistics estimation, and automated gap alerts when validated actual harvests deviate by more than 15\% from the forecast.
+    \item \textbf{Polyglot isolation and multi-tenant security:} Heavy Python scientific dependencies and model training never run inside the Java Virtual Machine (JVM). Domain services enforce Keycloak OAuth2/OIDC authentication, role-based access control (RBAC), and parcel-level authorization via JWT \texttt{parcel\_ids} claims.
+\end{itemize}
+
+A critical scientific constraint shapes our evaluation design: \textit{no public, dated Moroccan orchard-level olive yield dataset is currently available}. Instead of hiding synthetic augmentation behind field-level claims, OliveSmart enforces a strict two-track protocol. \textbf{Track~A} executes eight systematic deep learning and statistical manipulations (M1--M8) exclusively on real public data: the FAOSTAT QCL 45-country olive panel combined with real monthly NASA POWER~\cite{nasapower} climate series aggregated across Morocco's six main olive-producing basins (1981--2025, 3,240 monthly records with verified inter-annual variance). \textbf{Track~B} drives the live containerized platform using a clearly flagged semi-synthetic parcel dataset (\texttt{olv5-morocco-realclimate-sim-v2.0}, \texttt{synthetic\_parcel\_disaggregation=true}) anchored to real FAOSTAT scale and real six-basin climate solely to verify API orchestration, database schemas, asynchronous queues, and UI workflows.
+
+Related work includes gradient boosting libraries such as XGBoost~\cite{chen2016xgboost} and CatBoost~\cite{prokhorenkova2018catboost}, post-hoc feature attribution via SHAP~\cite{lundberg2017shap}, standardized meteorological drought indices such as SPI~\cite{mckee1993spi}, and distribution-free conformal prediction~\cite{romano2019cqr,gibbs2021aci}. OliveSmart synthesizes these methods inside a containerized Spring Boot~\cite{springboot}, RabbitMQ, Angular~\cite{angular}, and FastAPI architecture adhering to Database-per-Service and Event-Driven Choreography patterns.
+
+\item \textbf{Software description}
+
+\begin{enumerate}
+\item \textbf{Software architecture}
+
+OliveSmart follows a containerized, polyglot microservices architecture organized into five logical planes: presentation, edge security and platform governance, synchronous/asynchronous domain services, isolated ML inference, and persistence/observability (Figure~\ref{fig:architecture}).
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig1_architecture.png}
+    \caption{OliveSmart (OLV-5) reference microservices architecture separating the Angular~19 SPA, reactive Spring Cloud Gateway with Keycloak OIDC and Redis rate limiting, six Spring Boot~3.4 domain services with Database-per-Service isolation, RabbitMQ event choreography, and the isolated Python~3.11 FastAPI ML worker.}
+    \label{fig:architecture}
+\end{figure}
+
+Centralized configuration is served by \texttt{config-server} and dynamic service discovery by \texttt{eureka-server}. External HTTP traffic enters exclusively through \texttt{api-gateway} (Spring Cloud Gateway on WebFlux), which performs reactive JWT signature verification against Keycloak~26.0, centralized CORS handling, Redis-backed rate limiting, and role enforcement (e.g., restricting \texttt{POST /api/ml/train} to \texttt{DATA\_SCIENTIST} and \texttt{ADMIN}). Each of the six Spring Boot~3.4 business services owns a dedicated PostgreSQL~16 database (PostGIS~3.4 with \texttt{EPSG:4326} geometries for \texttt{farm-service}) and shares a lightweight \texttt{common-lib} containing \texttt{ParcelGuard} and canonical RabbitMQ event contracts. Table~\ref{tab:components} summarizes the core runtime components.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{L{3.5cm}L{3.0cm}L{1.6cm}L{2.2cm}L{4.0cm}}
+\toprule
+\textbf{Service} & \textbf{Stack} & \textbf{Port} & \textbf{Store} & \textbf{Primary Responsibility} \\
+\midrule
+\texttt{frontend} & Angular~19 + Nginx & 3000 & -- & GIS map, harvests, forecasts, SHAP, ML Lab \\
+\texttt{api-gateway} & Spring Cloud Gateway & 8080 & Redis & Reactive JWT/RBAC, rate limit, routing \\
+\texttt{keycloak} & Keycloak~26.0 & 8180 & \texttt{keycloak\_db} & OIDC realm \texttt{OliveSmart}, \texttt{parcel\_ids} claims \\
+\texttt{config-/eureka-server} & Spring Cloud & 8888/8761 & \texttt{config-repo/} & Centralized YAML and discovery \\
+\texttt{farm-service} & Spring Boot + PostGIS & 8081 & \texttt{farm\_db} & Farms, GeoJSON parcels, ownership \\
+\texttt{harvest-record-service} & Spring Boot~3.4 & 8082 & \texttt{harvest\_db} & Harvest entries, plausibility checks \\
+\texttt{yield-feature-service} & Spring Boot~3.4 & 8083 & \texttt{feature\_db} & Anti-leakage ($<$ \texttt{forecast\_date}) vectors \\
+\texttt{yield-forecast-service} & Spring Boot~3.4 & 8084 & \texttt{forecast\_db} & Async \texttt{202} jobs, CQR \& SHAP persistence \\
+\texttt{harvest-planning-service} & Spring Boot~3.4 & 8085 & \texttt{planning\_db} & 3 scenarios, labor, $>$15\% gap alerts \\
+\texttt{notification-service} & Spring Boot + SMTP & 8086 & \texttt{notif\_db} & Idempotent alerts \& MailHog dispatch \\
+\texttt{yield-ml-worker} & Python~3.11 + FastAPI & 127.0.0.1:8090 & MinIO/MLflow & Inference, CQR, SHAP, training API \\
+\texttt{rabbitmq} & RabbitMQ~3.13 & 5672/15672 & Volume & Exchange \texttt{olive.events} + DLQ \\
+\bottomrule
+\end{tabular}
+\caption{Core OliveSmart (OLV-5) microservices, ports, data stores, and responsibilities. Optional monitoring services (\texttt{prometheus}, \texttt{grafana}, \texttt{zipkin}, \texttt{mlflow}) are bundled in \texttt{docker-compose.yml}.}
+\label{tab:components}
+\end{table}
+
+Asynchronous execution relies on RabbitMQ topic exchange \texttt{olive.events} with a dead-letter exchange and queue (\texttt{olive.dlq}) to decouple fast API acknowledgments from CPU-intensive inference and downstream planning. To support 8\,GB developer laptops, \texttt{Dockerfile.spring} configures container-aware JVM flags (\texttt{-XX:+UseContainerSupport -Xms48m -Xmx180m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k}), and the Angular~19 production bundle is served statically by Nginx in under 9\,MiB of RAM.
+
+\item \textbf{Software functionalities}
+
+OliveSmart implements three coupled operational processes represented in the four-lane BPMN~2.0 workflow in Figure~\ref{fig:workflow}: (P1) parcel registration and harvest validation, (P2) asynchronous conformal yield forecasting with SHAP attribution, and (P3) scenario planning with automated forecast-versus-actual gap detection.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig2_workflow.png}
+    \caption{BPMN~2.0 end-to-end orchestration across the Web Client, Spring Boot Domain Services, RabbitMQ Event Bus, and Python ML Worker covering async forecast requests (\texttt{202 Accepted}), CQR+SHAP inference, scenario generation, and $>$15\% gap alerting.}
+    \label{fig:workflow}
+\end{figure}
+
+Table~\ref{tab:apis} lists the principal REST endpoints exposed through \texttt{api-gateway} and the domain events routed through \texttt{olive.events}.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{L{1.4cm}L{4.8cm}L{2.8cm}L{5.2cm}}
+\toprule
+\textbf{Type} & \textbf{Endpoint / Routing Key} & \textbf{Access / Broker} & \textbf{Behavior} \\
+\midrule
+REST & \texttt{POST /api/parcels} & \texttt{FARMER}/\texttt{AGRONOMIST} & Creates PostGIS polygon \& density metadata \\
+REST & \texttt{GET /api/parcels/\{id\}} & \texttt{ParcelGuard} & Returns parcel if role privileged or in \texttt{parcel\_ids} \\
+REST & \texttt{POST /api/harvests/\{id\}/validate} & \texttt{AGRONOMIST}/\texttt{ADMIN} & Marks actual harvest validated; emits event \\
+REST & \texttt{POST /api/yield-forecasts} & Authenticated & Assembles anti-leakage features; returns \texttt{202} \\
+REST & \texttt{GET /api/ml/experiments/summary} & Authenticated & Serves live JSON benchmark, ablation \& SHAP \\
+REST & \texttt{POST /api/ml/train} & \texttt{DATA\_SCIENTIST}/\texttt{ADMIN} & Triggers background retraining pipeline (\texttt{202}) \\
+AMQP & \texttt{yield.forecast.requested} & \texttt{olive.events} & Consumed by \texttt{yield-ml-worker} for inference \\
+AMQP & \texttt{yield.forecast.completed} & \texttt{olive.events} & Persists forecast, creates 3 plans \& alert \\
+AMQP & \texttt{harvest.recorded.validated} & \texttt{olive.events} & Reconciles plan; emits \texttt{PLAN\_GAP} if $>$15\% \\
+\bottomrule
+\end{tabular}
+\caption{Selected gateway REST endpoints and RabbitMQ event contracts on \texttt{olive.events}.}
+\label{tab:apis}
+\end{table}
+
+Beyond runtime serving, the repository includes a 20-cell Google Colab Pro notebook (\texttt{notebooks/OliveSmart\_OLV5\_ColabPro\_Manipulations.ipynb}) automating Track~A experimentation across eight systematic dimensions: (M1) one-point versus olive-area-weighted six-basin Morocco NASA POWER aggregation and FAO flag/micro-area outlier checks; (M2) agronomic stress engineering (SPI-3/6/12, GDD, heat stress, VPD, chilling proxy, alternate bearing $\times$ SPI-6); (M3) five target transforms (raw $y$, $y/\mu_5$, $\log(1+y)$, residual $\Delta y = y - y_{t-2}$, country z-score); (M4) four neural architectures (Baseline MLP, \texttt{ResMLP}, Attention-BiGRU on real 12-month climate sequences, 1D-TCN); (M5) five loss functions (MSE, MAE, Huber, multi-head pinball, drought-asymmetric L1); (M6) optimizers, schedulers, and Optuna TPE tuning; (M7) conformal calibration (Split Abs, Split Rel, True CQR, Vol-Norm, ACI); and (M8) SHAP, grouped permutation importance, subgroup drought bias, and 2,000-draw country-cluster bootstrap tests.
+
+\item \textbf{Sample code snippets analysis}
+
+Two excerpts illustrate core architectural invariants. Listing~\ref{lst:gateway} shows reactive JWT verification and RBAC enforcement in \texttt{GatewaySecurityConfig.java}. Crucially, the Keycloak role extractor maps nested \texttt{realm\_access.roles} into Spring \texttt{ROLE\_*} authorities and is attached directly to the resource server filter chain rather than exposed as a generic Spring \texttt{Converter} bean (which causes WebFlux conversion-service startup ambiguity). Combined with \texttt{ParcelGuard} in \texttt{common-lib}, \texttt{FARMER} tokens receive strict parcel-level isolation while \texttt{POST /api/ml/train} is denied with HTTP~403.
+
+\begin{lstlisting}[language=Java, caption={Reactive Keycloak RBAC and centralized CORS in \texttt{api-gateway/.../GatewaySecurityConfig.java}.}, label={lst:gateway}]
+@Bean
+public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
+    return http
+        .csrf(ServerHttpSecurity.CsrfSpec::disable)
+        .cors(Customizer.withDefaults())
+        .authorizeExchange(ex -> ex
+            .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+            .pathMatchers("/actuator/**", "/fallback/**").permitAll()
+            .pathMatchers(HttpMethod.POST, "/api/ml/train")
+                .hasAnyRole("DATA_SCIENTIST", "ADMIN")
+            .pathMatchers("/api/**").authenticated()
+            .anyExchange().permitAll())
+        .oauth2ResourceServer(o -> o.jwt(j ->
+            j.jwtAuthenticationConverter(reactiveKeycloakJwtConverter())))
+        .build();
+}
+\end{lstlisting}
+
+Listing~\ref{lst:cqr} shows the production conformal inference and attribution routine in \texttt{yield-ml-worker/inference.py}. Point predictions are clipped to agronomically plausible bounds, lower/upper quantiles are expanded by the validation-calibrated CQR margin \texttt{cqr\_margin}, and per-parcel explanations are computed via \texttt{shap.TreeExplainer} with a deterministic single-feature perturbation fallback for non-tree models.
+
+\begin{lstlisting}[language=Python, caption={Calibrated CQR interval computation and SHAP attribution in \texttt{yield-ml-worker/inference.py}.}, label={lst:cqr}]
+est = float(np.clip(model.predict(X)[0], 200.0, 15000.0))
+low = float(np.clip(min(est - 60.0,
+    float(q_low.predict(X)[0]) - cqr_margin), 100.0, est))
+high = float(max(est + 60.0,
+    float(q_high.predict(X)[0]) + cqr_margin))
+explanations = self._compute_shap(X, cols, means, est)
+return {
+    "estimateKgHa": round(est, 2),
+    "lowerKgHa": round(low, 2), "upperKgHa": round(high, 2),
+    "confidence": float(self.bundle.get("confidence", 0.90)),
+    "explanations": explanations,
+    "modelVersion": self.bundle.get("model_version"),
+    "datasetVersion": self.bundle.get("dataset_version"),
+}
+\end{lstlisting}
+
+\end{enumerate}
+
+\item \textbf{Illustrative examples}
+
+\textbf{Reproducible deployment and end-to-end verification.} After cloning the repository and copying \texttt{.env.example} to \texttt{.env}, the stack builds and starts via \texttt{docker compose up --build -d}. On 8\,GB hosts, staged startup with \texttt{COMPOSE\_PARALLEL\_LIMIT=2} launches infrastructure, governance, and domain services smoothly. Running the automated PowerShell verifier \texttt{.\textbackslash scripts\textbackslash e2e\_demo.ps1} acquires a Keycloak JWT token, registers a PostGIS parcel (\textit{Parcelle Ourika Nord}, 12.5\,ha, 3,125 trees), submits an asynchronous forecast (\texttt{HTTP~202}), polls until \texttt{COMPLETED} (\texttt{4108.89\,kg/ha [2801.77--4788.89]}, \texttt{Model=catboost-v2}, 602\,ms worker duration), confirms three generated harvest scenarios (\textsc{Prudent}, \textsc{Median}, \textsc{Optimistic}), validates an actual harvest of \texttt{2480.0\,kg/ha}, and verifies persistence of both \texttt{FORECAST\_READY} and \texttt{PLAN\_GAP} alerts. A separate RBAC smoke test confirmed \texttt{farmer1} receives \texttt{HTTP~403} on \texttt{POST /api/ml/train}, while \texttt{agronomist1} accesses all three seeded parcels.
+
+\textbf{Track~A — Real FAOSTAT and six-basin Morocco climate manipulations (M1--M8).} Table~\ref{tab:tracka} reports verified local seed-42 results on the strict chronological split (\texttt{Train} $\le$ 2016, $n=1{,}205$; \texttt{Val} 2017--2018, $n=81$; \texttt{Cal} 2019--2020, $n=80$; \texttt{Test} 2021--2024, $n=161$). While \texttt{Ridge} with six-basin weighting achieves the lowest global Test MAE (547.4\,kg/ha), it severely over-predicts Morocco's 2023--2024 drought (MAE 773.4\,kg/ha). Introducing M2 agronomic stress indicators lowers Ridge drought error to 588.5\,kg/ha, and pairing residual target modeling ($\Delta y = y - y_{t-2}$) with \texttt{Drought-Asymmetric L1} loss reduces Morocco 2023--2024 MAE to 465.0\,kg/ha (\texttt{ResMLP}) and 408.3\,kg/ha (\texttt{Attn-BiGRU}, $-47\%$ vs.\ M1 Ridge). Crucially, multi-head \texttt{True\_CQR} calibrated on \texttt{ResMLP Pinball} (90\% target) achieves 89.4\% global PICP (MPIW 2,417.4\,kg/ha) and \textbf{100\% coverage} during Morocco's 2023--2024 drought (intervals [632.5, 1944.7] and [762.7, 2179.0]\,kg/ha covering observed 851.7 and 871.7\,kg/ha), as visualized in Figure~\ref{fig:tracka}. Two-thousand-draw country-cluster bootstrap tests (42 countries, single seed) show consistent directional gains over the baseline MLP ($\Delta\text{MAE}=-37.04$\,kg/ha, $p=0.266$ for \texttt{ResMLP}; $-38.38$\,kg/ha, $p=0.316$ for \texttt{Attn-BiGRU}), highlighting why the Colab Pro notebook scales evaluation to 30 Optuna trials across 5 seeds.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{L{5.6cm}rrrr}
+\toprule
+\textbf{Model / Manipulation (Track~A, Real Data)} & \textbf{Val MAE} & \textbf{Test MAE} & \textbf{Test $R^2$} & \textbf{MA 23--24 MAE} \\
+\midrule
+Persistence (\texttt{lag2}) & -- & 635.9 & 0.805 & 677.8 \\
+M1 Ridge (6-basin NASA POWER) & 863.7 & \textbf{547.4} & 0.881 & 773.4 \\
+M2 Ridge (Hist + M2 agro stress) & 864.0 & 547.9 & \textbf{0.886} & 588.5 \\
+M3 Ridge ($\Delta$\texttt{lag2}) & 773.3 & 578.7 & 0.857 & 634.5 \\
+M4 Baseline MLP (raw, MSE) & 870.1 & 601.7 & 0.863 & 580.8 \\
+M4/M5 \texttt{ResMLP} (M2, $\Delta$\texttt{lag2}, Pinball) & 750.1 & 564.6 & 0.865 & 588.0 \\
+M4/M5 \texttt{ResMLP} (M2, $\Delta$\texttt{lag2}, Drought-Asym L1) & 788.9 & 615.2 & 0.859 & 465.0 \\
+M4/M5 \texttt{Attn-BiGRU} (12m real, Pinball) & \textbf{739.0} & 563.3 & 0.869 & 636.8 \\
+M4/M5 \texttt{Attn-BiGRU} (12m real, Drought-Asym L1) & 776.0 & 621.8 & 0.856 & \textbf{408.3} \\
+\bottomrule
+\end{tabular}
+\caption{Track~A real-data evaluation (FAOSTAT + 6-basin NASA POWER, kg/ha, seed 42, $n_{\text{test}}=161$).}
+\label{tab:tracka}
+\end{table}
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/fig3_ml_drought_conformal.png}
+    \caption{Track~A real-data evaluation illustrating model behavior across Morocco's 2021--2024 campaigns, including the 2023--2024 drought drop and calibrated 90\% \texttt{True\_CQR} prediction intervals.}
+    \label{fig:tracka}
+\end{figure}
+
+\textbf{Live Angular~19 dashboard.} Figure~\ref{fig:ui} shows captures of the running Angular~19 application served at \texttt{http://localhost:3000} with zero console, CORS, or network errors across three core views: \textit{Carte \& Parcelles} (Leaflet PostGIS map with seeded parcels totaling 35.5\,ha and 8,465 trees), \textit{Pr\'evisions IA} (displaying asynchronous job output, CQR bounds, and SHAP factors), and \textit{Labo ML} (live benchmark table and provenance banner consuming \texttt{GET /api/ml/experiments/summary}).
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig4_angular_dashboard.png}
+    \caption{Composite screenshot of the live Angular~19 dashboard: (a) \textit{Carte \& Parcelles} GIS view, (b) \textit{Pr\'evisions IA} conformal forecast card with SHAP drivers, and (c) \textit{Labo ML} six-model comparison.}
+    \label{fig:ui}
+\end{figure}
+
+\textbf{Track~B — Live worker benchmark (semi-synthetic parcel disaggregation).} Inside the Python~3.11 Docker worker, six genuine models trained with \texttt{skipped\_models=\{\}} and validation-only selection (\texttt{calibration\_val\_2022\_2023}, $n=2{,}430$ parcel-campaign rows anchored to real FAOSTAT and six-basin NASA POWER). Table~\ref{tab:trackb} summarizes the metrics exposed by the API; \texttt{catboost-v2} was selected as champion on calibration MAE (227.13\,kg/ha, inference 0.0027\,ms, CQR margin $\pm$202.85\,kg/ha, 82.44\% empirical interval coverage), while \texttt{xgboost} achieved the lowest held-out test MAE (336.65\,kg/ha). On the held-out spatial region (\textit{Oriental}), error rose to 453.88\,kg/ha ($R^2=0.5034$, coverage 75.06\%), confirming the importance of spatial generalization audits. These parcel-level figures strictly validate the service pipeline and are not claimed as real orchard accuracy.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{L{3.2cm}rrrrrr}
+\toprule
+\textbf{Model (Track~B, Worker)} & \textbf{Cal MAE} & \textbf{Test MAE} & \textbf{RMSE} & \textbf{Test $R^2$} & \textbf{Train (s)} & \textbf{Infer (ms)} \\
+\midrule
+\texttt{baseline\_mean} & 993.74 & 968.36 & 1136.68 & $-0.0359$ & 0.000 & 0.0002 \\
+\texttt{ridge} & 361.61 & 529.33 & 646.42 & 0.6650 & 0.112 & 0.0050 \\
+\texttt{random\_forest} & 265.41 & 366.44 & 486.87 & 0.8100 & 1.900 & 0.2176 \\
+\texttt{xgboost} & 235.26 & \textbf{336.65} & \textbf{447.41} & \textbf{0.8395} & 3.652 & 0.0109 \\
+\texttt{catboost} (\texttt{catboost-v2}*) & \textbf{227.13} & 352.00 & 462.70 & 0.8284 & 6.042 & \textbf{0.0027} \\
+\texttt{resmlp\_pytorch} & 286.06 & 350.05 & 480.67 & 0.8148 & 17.817 & 0.0116 \\
+\bottomrule
+\end{tabular}
+\caption{Track~B pipeline benchmark inside the Python~3.11 Docker worker (\texttt{olv5-morocco-realclimate-sim-v2.0}, semi-synthetic parcel disaggregation). *Selected on \texttt{calibration\_val\_2022\_2023}.}
+\label{tab:trackb}
+\end{table}
+
+\textbf{Measured infrastructure performance.} On an Intel Core~i5-7300U (2C/4T, 7.85\,GB host RAM, Docker Desktop WSL2 VM capped at 3.75\,GiB), all 18 core containers ran simultaneously at \textbf{2,570.85\,MiB} total RAM (Figure~\ref{fig:infra}). Endpoint latency measured through \texttt{api-gateway} stayed well below the 300\,ms SLA: \texttt{GET /api/parcels/\{id\}} ($n=25$) P50 33.37\,ms / P95 73.49\,ms; \texttt{GET /api/harvests} ($n=25$) P50 33.50\,ms / P95 84.20\,ms; \texttt{GET /api/yield-forecasts} ($n=15$) P50 39.72\,ms / P95 90.72\,ms; and \texttt{GET /api/ml/experiments/summary} ($n=25$) P50 32.49\,ms / P95 45.58\,ms. Stress-testing repeated \texttt{POST /api/yield-forecasts} calls revealed a \texttt{java.lang.OutOfMemoryError: Metaspace} in \texttt{yield-feature-service} under the initial 112\,MiB cap; we subsequently raised \texttt{-XX:MaxMetaspaceSize} to \texttt{160m} in \texttt{Dockerfile.spring} and document this tuning guidance for constrained hosts.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig5_infra_performance.png}
+    \caption{Measured runtime footprint across all 18 active Docker containers (total 2,570.85\,MiB) and P50/P95 gateway API latency on a dual-core 8\,GB laptop.}
+    \label{fig:infra}
+\end{figure}
+
+\item \textbf{Impact}
+
+OliveSmart transforms agricultural yield forecasting from an isolated modeling script into an auditable, extensible software platform. Table~\ref{tab:comparison} positions OliveSmart against widely used public tools and standalone ML research workflows.
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{L{3.2cm}cccccc}
+\toprule
+\textbf{Capability} & \textbf{FAOSTAT} & \textbf{FAO WaPOR} & \textbf{CropWatch} & \textbf{Notebook ML} & \textbf{OliveSmart} \\
+\midrule
+Parcel PostGIS registry & No & Partial & No & No & \textbf{Yes} \\
+Pre-harvest forecast API & No & No & Regional & No & \textbf{Yes} (async \texttt{202}) \\
+Conformal intervals (CQR) & No & No & No & Rare & \textbf{Yes} \\
+SHAP per-parcel drivers & No & No & No & Offline & \textbf{Yes} (live UI) \\
+Scenario \& $>$15\% gap alerts & No & No & No & No & \textbf{Yes} \\
+OIDC + parcel RBAC & No & Portal & Portal & No & \textbf{Yes} \\
+Reproducible Docker stack & N/A & Cloud & Cloud & Fragile & \textbf{Yes} (2.51\,GiB) \\
+\bottomrule
+\end{tabular}
+\caption{Qualitative comparison between OliveSmart (OLV-5), public agro-monitoring portals, and standalone ML notebooks.}
+\label{tab:comparison}
+\end{table}
+
+\textbf{New research questions enabled.} Because \texttt{yield-ml-worker} decouples data contracts from Spring orchestration, researchers can plug in satellite foundation-model embeddings, drone canopy counts, or adaptive conformal calibrators (e.g., ACI under multi-year drought drift) without altering authentication, database schemas, or planning logic. Its dual-track provenance metadata encourages reproducible reporting whenever real orchard ground truth is scarce.
+
+\textbf{Daily practice and reuse.} Agronomists replace ad-hoc spreadsheet estimates with a single map-centric interface displaying calibrated harvest intervals, SHAP risk drivers, and automated discrepancy alerts after validated weighing. Data scientists gain a versioned REST/MLflow benchmark lab and one-click Colab Pro notebook reproducing M1--M8 on real public climate and FAOSTAT series. Although currently deployed as an academic reference system at EMSI Marrakech, its MIT-licensed modular architecture directly supports future integration of partner cooperatives' real orchard records to close the gap between macro-climatic validation and commercial field deployment.
+
+\item \textbf{Conclusions}
+
+We presented OliveSmart (OLV-5), an open-source, event-driven microservices platform uniting Spring Boot~3.4, Angular~19, PostGIS, RabbitMQ, Keycloak OIDC, and an isolated Python~3.11 ML/DL worker for conformal olive yield forecasting and harvest planning. Real-data Track~A experiments demonstrated that six-basin Morocco climate aggregation, residual target modeling, and drought-asymmetric loss reduced Morocco 2023--2024 drought MAE by 47\% relative to a standard Ridge baseline while achieving 100\% local drought coverage via 90\% \texttt{True\_CQR}. Live containerized verification confirmed automated end-to-end orchestration, parcel-scoped RBAC, sub-91\,ms P95 read latencies, and a compact 2.51\,GiB memory footprint across 18 active services. Future work will incorporate multi-seed Optuna runs executed on cloud GPUs, integrate real partner-orchard harvest logs with Sentinel-2/drone imagery, and evaluate online Adaptive Conformal Inference across operational seasons.
+
+\end{enumerate}
+
+\section*{Acknowledgements}
+
+The authors gratefully thank Pr.\ Mohamed Lachgar for supervising the microservices architecture, observability, and software-article methodology, and Pr.\ Oumayma Ouedrhiri for supervising the deep learning experimental design and scientific validation protocol at EMSI Marrakech. We also acknowledge the open data provided by FAO (FAOSTAT) and NASA Langley Research Center (POWER Project).
+
+\begin{thebibliography}{00}
+
+\bibitem{faostat} Food and Agriculture Organization of the United Nations (FAO), FAOSTAT Crops and Livestock Products (QCL), \url{https://www.fao.org/faostat/en/#data/QCL}, accessed 2026.
+
+\bibitem{wapor} Food and Agriculture Organization of the United Nations (FAO), WaPOR: Water Productivity through Open Access of Remotely Sensed Derived Data, \url{https://www.fao.org/in-action/remote-sensing-for-water-productivity/en/}, accessed 2026.
+
+\bibitem{nasapower} NASA Langley Research Center, Prediction Of Worldwide Energy Resources (POWER) Project, \url{https://power.larc.nasa.gov/}, accessed 2026.
+
+\bibitem{romano2019cqr} Y. Romano, E. Patterson, E. Cand\`es, Conformalized quantile regression, in: Advances in Neural Information Processing Systems (NeurIPS), vol.~32, 2019, pp.~3543--3553.
+
+\bibitem{gibbs2021aci} I. Gibbs, E. Cand\`es, Adaptive conformal inference under distribution shift, in: Advances in Neural Information Processing Systems (NeurIPS), vol.~34, 2021, pp.~1660--1672.
+
+\bibitem{lundberg2017shap} S. M. Lundberg, S.-I. Lee, A unified approach to interpreting model predictions, in: Advances in Neural Information Processing Systems (NeurIPS), vol.~30, 2017, pp.~4765--4774.
+
+\bibitem{chen2016xgboost} T. Chen, C. Guestrin, XGBoost: A scalable tree boosting system, in: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016, pp.~785--794.
+
+\bibitem{prokhorenkova2018catboost} L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush, A. Gulin, CatBoost: Unbiased boosting with categorical features, in: Advances in Neural Information Processing Systems (NeurIPS), vol.~31, 2018, pp.~6638--6648.
+
+\bibitem{mckee1993spi} T. B. McKee, N. J. Doesken, J. Kleist, The relationship of drought frequency and duration to time scales, in: Proceedings of the 8th Conference on Applied Climatology, 1993, pp.~179--184.
+
+\bibitem{springboot} VMware / Broadcom, Spring Boot 3.4 Reference Documentation, \url{https://spring.io/projects/spring-boot}, accessed 2026.
+
+\bibitem{angular} Google, Angular 19 Documentation, \url{https://angular.dev/}, accessed 2026.
+
+\end{thebibliography}
+
+\section*{Current executable software version}
+
+\begin{table}[!h]
+\centering
+\scriptsize
+\begin{tabular}{|l|p{5.2cm}|p{7.8cm}|}
+\hline
+\textbf{Nr.} & \textbf{(Executable) software metadata description} & \textbf{Please fill in this column} \\
+\hline
+S1 & Current software version & v2.0.0 \\
+\hline
+S2 & Permanent link to executables of this version & \url{https://github.com/nassim-lazaar/OliveSmart-OLV5} (Docker Compose stack) \\
+\hline
+S3 & Legal Software License & MIT License \\
+\hline
+S4 & Computing platforms/Operating Systems & Linux, macOS, Windows (WSL2) via Docker Engine $\ge$ 24 \\
+\hline
+S5 & Installation requirements \& dependencies & Docker Engine $\ge$ 24, Docker Compose v2; optional Google Colab Pro for GPU/TPU DL manipulations \\
+\hline
+S6 & If available, link to user manual - if formally published include a reference to the publication in the reference list & \url{https://github.com/nassim-lazaar/OliveSmart-OLV5/blob/main/README.md} \\
+\hline
+S7 & Support email for questions & \url{nassim-lazaar@users.noreply.github.com} \\
+\hline
+\end{tabular}
+\caption{Software executable metadata (optional)}
+\label{tab:exec_metadata}
+\end{table}
+
+\end{document}
+\endinput

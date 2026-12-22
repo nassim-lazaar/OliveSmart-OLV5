@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'spring-microservices'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'api-gateway:8080'
+          - 'eureka-server:8761'
+          - 'config-server:8888'
+          - 'farm-service:8081'
+          - 'harvest-record-service:8082'
+          - 'yield-feature-service:8083'
+          - 'yield-forecast-service:8084'
+          - 'harvest-planning-service:8085'
+          - 'notification-service:8086'
+
+  - job_name: 'yield-ml-worker'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['yield-ml-worker:8090']

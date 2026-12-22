@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/dist
+**/.angular
+**/target
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.git
+.env
+*.log
+notebooks
+softwarex
+docs

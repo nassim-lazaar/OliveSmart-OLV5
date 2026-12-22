@@ -1,0 +1,185 @@
+{
+  "rabbit_version": "3.13.0",
+  "users": [
+    {
+      "name": "olivesmart",
+      "password": "olivesmart_mq",
+      "tags": "administrator"
+    }
+  ],
+  "vhosts": [
+    { "name": "/" }
+  ],
+  "permissions": [
+    {
+      "user": "olivesmart",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "olive.events",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "olive.dlx",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "olive.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "q.ml.forecast.requested",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "q.forecast.completed",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "q.planning.harvest.validated",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "q.planning.forecast.completed",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "q.notification.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    },
+    {
+      "name": "q.features.ready",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "olive.dlx",
+        "x-dead-letter-routing-key": "dead-letter"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "olive.dlx",
+      "vhost": "/",
+      "destination": "olive.dlq",
+      "destination_type": "queue",
+      "routing_key": "dead-letter",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.ml.forecast.requested",
+      "destination_type": "queue",
+      "routing_key": "forecast.requested",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.forecast.completed",
+      "destination_type": "queue",
+      "routing_key": "forecast.completed",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.planning.harvest.validated",
+      "destination_type": "queue",
+      "routing_key": "harvest.validated",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.planning.forecast.completed",
+      "destination_type": "queue",
+      "routing_key": "forecast.completed",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.notification.events",
+      "destination_type": "queue",
+      "routing_key": "forecast.completed",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.notification.events",
+      "destination_type": "queue",
+      "routing_key": "plan.gap.detected",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.notification.events",
+      "destination_type": "queue",
+      "routing_key": "features.missing",
+      "arguments": {}
+    },
+    {
+      "source": "olive.events",
+      "vhost": "/",
+      "destination": "q.features.ready",
+      "destination_type": "queue",
+      "routing_key": "features.ready",
+      "arguments": {}
+    }
+  ]
+}

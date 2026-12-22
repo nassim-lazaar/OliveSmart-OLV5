@@ -1,0 +1,16 @@
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${SERVICES_DB_HOST:localhost}:${SERVICES_DB_PORT:5433}/forecast_db
+    username: ${FORECAST_DB_USER:forecast_user}
+    password: ${FORECAST_DB_PASS:forecast_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+olivesmart:
+  forecast:
+    default-model-version: xgboost-v1
+    disclaimer: "Prévision statistique avec intervalle d'incertitude — sans garantie de rendement."

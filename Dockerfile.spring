@@ -1,0 +1,36 @@
+# syntax=docker/dockerfile:1.7
+ARG MODULE
+
+FROM maven:3.9.9-eclipse-temurin-21-alpine AS builder
+ARG MODULE
+WORKDIR /workspace
+
+COPY pom.xml .
+COPY common-lib/pom.xml common-lib/
+COPY config-server/pom.xml config-server/
+COPY eureka-server/pom.xml eureka-server/
+COPY api-gateway/pom.xml api-gateway/
+COPY farm-service/pom.xml farm-service/
+COPY harvest-record-service/pom.xml harvest-record-service/
+COPY yield-feature-service/pom.xml yield-feature-service/
+COPY yield-forecast-service/pom.xml yield-forecast-service/
+COPY harvest-planning-service/pom.xml harvest-planning-service/
+COPY notification-service/pom.xml notification-service/
+
+COPY common-lib/src common-lib/src
+COPY ${MODULE}/src ${MODULE}/src
+
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B -pl ${MODULE} -am -DskipTests package
+
+FROM eclipse-temurin:21-jre-alpine
+ARG MODULE
+WORKDIR /app
+
+RUN apk add --no-cache wget && \
+    addgroup -S appgroup && adduser -S appuser -G appgroup
+
+COPY --from=builder --chown=appuser:appgroup /workspace/${MODULE}/target/*.jar /app/app.jar
+
+USER appuser
+ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTS:--XX:+UseContainerSupport -Xms48m -Xmx180m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k} -jar /app/app.jar"]

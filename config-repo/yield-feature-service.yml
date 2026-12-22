@@ -1,0 +1,19 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${SERVICES_DB_HOST:localhost}:${SERVICES_DB_PORT:5433}/feature_db
+    username: ${FEATURE_DB_USER:feature_user}
+    password: ${FEATURE_DB_PASS:feature_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+olivesmart:
+  external:
+    faostat-qcl-url: ${QCL_URL:https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
+    nasa-power-url: ${POWER_URL:https://power.larc.nasa.gov/api/temporal/monthly/point}
+    wapor-url: ${WAPOR_URL:https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
+    sentinel2-mode: ${SENTINEL2_MODE:fallback}
+    timeout-seconds: 10

@@ -1,0 +1,173 @@
+{
+  "realm": "OliveSmart",
+  "enabled": true,
+  "displayName": "OliveSmart OLV-5 Platform",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 3600,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "FARMER",
+        "description": "Agriculteur / Exploitant — déclare récoltes et consulte ses parcelles"
+      },
+      {
+        "name": "AGRONOMIST",
+        "description": "Ingénieur agronome — valide récoltes, lance prévisions et gère scénarios"
+      },
+      {
+        "name": "DATA_SCIENTIST",
+        "description": "Data scientist — entraîne modèles, publie versions et exporte datasets"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Administrateur — gère utilisateurs, rôles et supervision"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "olivesmart-web",
+      "name": "OliveSmart Web & API Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect",
+      "rootUrl": "http://localhost:3000",
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:8080",
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "parcel-ids-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "parcel_ids",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "parcel_ids",
+            "jsonType.label": "String",
+            "multivalued": "true"
+          }
+        },
+        {
+          "name": "realm-roles-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "olivesmart-gateway",
+      "name": "OliveSmart API Gateway",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "olivesmart-gateway-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "username": "farmer1",
+      "email": "farmer1@olivesmart.ma",
+      "firstName": "Hassan",
+      "lastName": "El Amrani",
+      "enabled": true,
+      "emailVerified": true,
+      "attributes": {
+        "parcel_ids": [
+          "11111111-1111-1111-1111-111111111101",
+          "11111111-1111-1111-1111-111111111102"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "farmer123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["FARMER"]
+    },
+    {
+      "username": "agronomist1",
+      "email": "agronomist1@olivesmart.ma",
+      "firstName": "Salma",
+      "lastName": "Bennani",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "agro123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["AGRONOMIST"]
+    },
+    {
+      "username": "datascientist1",
+      "email": "ds1@olivesmart.ma",
+      "firstName": "Youssef",
+      "lastName": "Tazi",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ds123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["DATA_SCIENTIST"]
+    },
+    {
+      "username": "admin1",
+      "email": "admin@olivesmart.ma",
+      "firstName": "Admin",
+      "lastName": "OliveSmart",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN", "AGRONOMIST", "DATA_SCIENTIST"]
+    }
+  ]
+}

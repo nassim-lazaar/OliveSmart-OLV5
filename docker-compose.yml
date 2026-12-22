@@ -1,0 +1,678 @@
+name: olivesmart-olv5
+
+networks:
+  olivesmart-net:
+    driver: bridge
+
+volumes:
+  pg_farm_data:
+  pg_shared_data:
+  rabbitmq_data:
+  minio_data:
+  grafana_data:
+
+services:
+  # ===========================================================================
+  # DATABASES (Database-per-Service — BNF7)
+  # ===========================================================================
+  postgres-farm:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: olivesmart-postgres-farm
+    restart: unless-stopped
+    mem_limit: 256m
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=50"]
+    environment:
+      POSTGRES_DB: farm_db
+      POSTGRES_USER: ${FARM_DB_USER:-farm_user}
+      POSTGRES_PASSWORD: ${FARM_DB_PASS:-farm_pass}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_farm_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${FARM_DB_USER:-farm_user} -d farm_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - olivesmart-net
+
+  postgres-services:
+    image: postgres:16-alpine
+    container_name: olivesmart-postgres-services
+    restart: unless-stopped
+    mem_limit: 320m
+    command: ["postgres", "-c", "shared_buffers=48MB", "-c", "max_connections=80"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-olivesmart_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERPASS:-olivesmart_admin_pass}
+      HARVEST_DB_USER: ${HARVEST_DB_USER:-harvest_user}
+      HARVEST_DB_PASS: ${HARVEST_DB_PASS:-harvest_pass}
+      FEATURE_DB_USER: ${FEATURE_DB_USER:-feature_user}
+      FEATURE_DB_PASS: ${FEATURE_DB_PASS:-feature_pass}
+      FORECAST_DB_USER: ${FORECAST_DB_USER:-forecast_user}
+      FORECAST_DB_PASS: ${FORECAST_DB_PASS:-forecast_pass}
+      PLANNING_DB_USER: ${PLANNING_DB_USER:-planning_user}
+      PLANNING_DB_PASS: ${PLANNING_DB_PASS:-planning_pass}
+      NOTIF_DB_USER: ${NOTIF_DB_USER:-notif_user}
+      NOTIF_DB_PASS: ${NOTIF_DB_PASS:-notif_pass}
+      KEYCLOAK_DB_USER: ${KEYCLOAK_DB_USER:-keycloak_user}
+      KEYCLOAK_DB_PASS: ${KEYCLOAK_DB_PASS:-keycloak_pass}
+      MLFLOW_DB_USER: ${MLFLOW_DB_USER:-mlflow_user}
+      MLFLOW_DB_PASS: ${MLFLOW_DB_PASS:-mlflow_pass}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_shared_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-databases.sh:/docker-entrypoint-initdb.d/01-init-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPERUSER:-olivesmart_admin}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # IDENTITY SERVICE (Keycloak OAuth2 / OIDC — keycloak_db)
+  # ===========================================================================
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: olivesmart-keycloak
+    restart: unless-stopped
+    mem_limit: 512m
+    command: ["start-dev", "--import-realm"]
+    environment:
+      JAVA_OPTS_APPEND: "-Xms128m -Xmx384m -XX:TieredStopAtLevel=1"
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-services:5432/keycloak_db
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER:-keycloak_user}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASS:-keycloak_pass}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_olivesmart}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./infra/keycloak/realm-olivesmart.json:/opt/keycloak/data/import/realm-olivesmart.json:ro
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000; echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3; cat <&3 | grep -q 'UP'"]
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # MESSAGING, CACHE, ARTIFACTS & MLOPS
+  # ===========================================================================
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: olivesmart-rabbitmq
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - ./infra/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./infra/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - olivesmart-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: olivesmart-redis
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - olivesmart-net
+
+  minio:
+    image: pgsty/minio:latest
+    container_name: olivesmart-minio
+    restart: unless-stopped
+    mem_limit: 192m
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-olivesmart_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-olivesmart_minio_secret}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - olivesmart-net
+
+  minio-init:
+    image: pgsty/mc:latest
+    container_name: olivesmart-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-olivesmart_minio} ${MINIO_ROOT_PASSWORD:-olivesmart_minio_secret};
+      mc mb --ignore-existing local/mlflow-artifacts;
+      mc mb --ignore-existing local/olivesmart-datasets;
+      mc mb --ignore-existing local/olivesmart-forecasts;
+      echo 'MinIO buckets ready.';
+      "
+    networks:
+      - olivesmart-net
+
+  mlflow:
+    build:
+      context: ./infra/mlflow
+    container_name: olivesmart-mlflow
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-olivesmart_minio}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-olivesmart_minio_secret}
+    command:
+      - --host=0.0.0.0
+      - --port=5000
+      - --backend-store-uri=postgresql://${MLFLOW_DB_USER:-mlflow_user}:${MLFLOW_DB_PASS:-mlflow_pass}@postgres-services:5432/mlflow_db
+      - --default-artifact-root=s3://mlflow-artifacts
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # OBSERVABILITY & MAIL (Prometheus, Grafana, Zipkin, MailHog)
+  # ===========================================================================
+  zipkin:
+    image: openzipkin/zipkin:3.4
+    container_name: olivesmart-zipkin
+    restart: unless-stopped
+    mem_limit: 256m
+    environment:
+      JAVA_OPTS: "-Xms48m -Xmx160m"
+    ports:
+      - "9411:9411"
+    networks:
+      - olivesmart-net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: olivesmart-prometheus
+    restart: unless-stopped
+    mem_limit: 192m
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - olivesmart-net
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: olivesmart-grafana
+    restart: unless-stopped
+    mem_limit: 192m
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin_olivesmart}
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - olivesmart-net
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: olivesmart-mailhog
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # SPRING CLOUD INFRASTRUCTURE (Config Server, Eureka, API Gateway)
+  # ===========================================================================
+  config-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: config-server
+    container_name: olivesmart-config-server
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: native
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./config-repo:/config-repo:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8888/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  eureka-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: eureka-server
+    container_name: olivesmart-eureka-server
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    ports:
+      - "8761:8761"
+    depends_on:
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: api-gateway
+    container_name: olivesmart-api-gateway
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/OliveSmart
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      SPRING_DATA_REDIS_HOST: redis
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8080:8080"
+    depends_on:
+      eureka-server:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # BUSINESS MICROSERVICES (Phase 2: farm, harvest-record, notification)
+  # ===========================================================================
+  farm-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: farm-service
+    container_name: olivesmart-farm-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      FARM_DB_HOST: postgres-farm
+      FARM_DB_PORT: 5432
+      FARM_DB_USER: ${FARM_DB_USER:-farm_user}
+      FARM_DB_PASS: ${FARM_DB_PASS:-farm_pass}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres-farm:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  harvest-record-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: harvest-record-service
+    container_name: olivesmart-harvest-record-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SERVICES_DB_HOST: postgres-services
+      SERVICES_DB_PORT: 5432
+      HARVEST_DB_USER: ${HARVEST_DB_USER:-harvest_user}
+      HARVEST_DB_PASS: ${HARVEST_DB_PASS:-harvest_pass}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: notification-service
+    container_name: olivesmart-notification-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SERVICES_DB_HOST: postgres-services
+      SERVICES_DB_PORT: 5432
+      NOTIF_DB_USER: ${NOTIF_DB_USER:-notif_user}
+      NOTIF_DB_PASS: ${NOTIF_DB_PASS:-notif_pass}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8086:8086"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # BUSINESS MICROSERVICES (Phase 3: yield-feature, yield-forecast, harvest-planning)
+  # ===========================================================================
+  yield-feature-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: yield-feature-service
+    container_name: olivesmart-yield-feature-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SERVICES_DB_HOST: postgres-services
+      SERVICES_DB_PORT: 5432
+      FEATURE_DB_USER: ${FEATURE_DB_USER:-feature_user}
+      FEATURE_DB_PASS: ${FEATURE_DB_PASS:-feature_pass}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      QCL_URL: ${QCL_URL:-https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
+      POWER_URL: ${POWER_URL:-https://power.larc.nasa.gov/api/temporal/monthly/point}
+      WAPOR_URL: ${WAPOR_URL:-https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
+      SENTINEL2_MODE: ${SENTINEL2_MODE:-fallback}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8083:8083"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  yield-forecast-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: yield-forecast-service
+    container_name: olivesmart-yield-forecast-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SERVICES_DB_HOST: postgres-services
+      SERVICES_DB_PORT: 5432
+      FORECAST_DB_USER: ${FORECAST_DB_USER:-forecast_user}
+      FORECAST_DB_PASS: ${FORECAST_DB_PASS:-forecast_pass}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8084:8084"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  harvest-planning-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.spring
+      args:
+        MODULE: harvest-planning-service
+    container_name: olivesmart-harvest-planning-service
+    restart: unless-stopped
+    mem_limit: 288m
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      SERVICES_DB_HOST: postgres-services
+      SERVICES_DB_PORT: 5432
+      PLANNING_DB_USER: ${PLANNING_DB_USER:-planning_user}
+      PLANNING_DB_PASS: ${PLANNING_DB_PASS:-planning_pass}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+    ports:
+      - "8085:8085"
+    depends_on:
+      postgres-services:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8085/actuator/health | grep -q UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # PYTHON AI WORKER (FastAPI + RabbitMQ + MLflow + MinIO + SHAP)
+  # ===========================================================================
+  yield-ml-worker:
+    build:
+      context: .
+      dockerfile: yield-ml-worker/Dockerfile
+    container_name: olivesmart-yield-ml-worker
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-olivesmart_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-olivesmart_minio_secret}
+      QCL_URL: ${QCL_URL:-https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
+      POWER_URL: ${POWER_URL:-https://power.larc.nasa.gov/api/temporal/monthly/point}
+      DATA_RAW_DIR: /app/data/raw
+      DATA_PROCESSED_DIR: /app/data/processed
+      ARTIFACTS_DIR: /app/artifacts
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./yield-ml-worker/data:/app/data
+      - ./yield-ml-worker/artifacts:/app/artifacts
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      - olivesmart-net
+
+  # ===========================================================================
+  # FRONTEND WEB APP (Angular 19 + Nginx + Leaflet Map + Agronomic Dashboard)
+  # ===========================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: olivesmart-frontend
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    networks:
+      - olivesmart-net

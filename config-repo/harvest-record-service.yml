@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${SERVICES_DB_HOST:localhost}:${SERVICES_DB_PORT:5433}/harvest_db
+    username: ${HARVEST_DB_USER:harvest_user}
+    password: ${HARVEST_DB_PASS:harvest_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+olivesmart:
+  harvest:
+    min-plausible-yield-kg-ha: 100.0
+    max-plausible-yield-kg-ha: 25000.0

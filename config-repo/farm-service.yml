@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${FARM_DB_HOST:localhost}:${FARM_DB_PORT:5432}/farm_db
+    username: ${FARM_DB_USER:farm_user}
+    password: ${FARM_DB_PASS:farm_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
