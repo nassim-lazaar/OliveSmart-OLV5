@@ -108,16 +108,17 @@ import { OliveApiService } from '../core/api.service';
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 16px;
+      padding: 15px 18px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface);
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .alert-unread {
-      background: #FFFBF4;
+      background: var(--terracotta-bg);
       border-color: var(--terracotta-border);
-      box-shadow: inset 3px 0 0 var(--terracotta);
+      box-shadow: inset 3.5px 0 0 var(--terracotta);
     }
 
     .alert-body {

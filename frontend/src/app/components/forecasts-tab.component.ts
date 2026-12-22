@@ -20,10 +20,10 @@ import { AuthService } from '../core/auth.service';
                 Filtrage temporel strict <code class="mono">&lt; forecastDate</code> anti-fuite, réponse <code class="mono">202 Accepted</code> et suivi en direct.
               </p>
             </div>
-            <div class="horizon-pills">
-              <button type="button" class="btn btn-secondary btn-sm" (click)="applyHorizon(6)">6 mois</button>
-              <button type="button" class="btn btn-secondary btn-sm" (click)="applyHorizon(3)">3 mois</button>
-              <button type="button" class="btn btn-secondary btn-sm" (click)="applyHorizon(1)">1 mois</button>
+            <div class="horizon-pills" role="group" aria-label="Sélection rapide d'horizon">
+              <button type="button" class="horizon-pill" (click)="applyHorizon(6)">6 mois</button>
+              <button type="button" class="horizon-pill" (click)="applyHorizon(3)">3 mois</button>
+              <button type="button" class="horizon-pill" (click)="applyHorizon(1)">1 mois</button>
             </div>
           </div>
 
@@ -256,8 +256,30 @@ import { AuthService } from '../core/auth.service';
   `,
   styles: [`
     .horizon-pills {
-      display: flex;
-      gap: 6px;
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .horizon-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .horizon-pill:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--olive-800);
     }
 
     .fc-form {
@@ -362,16 +384,17 @@ import { AuthService } from '../core/auth.service';
     .interval-card {
       background: var(--bg);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--olive-800);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 20px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
     }
 
     .interval-numbers {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .iv-stat {
@@ -382,12 +405,14 @@ import { AuthService } from '../core/auth.service';
 
     .iv-stat span {
       font-size: 11.5px;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     .iv-stat strong {
-      font-size: 18px;
+      font-size: 19px;
       color: var(--ink);
+      font-variant-numeric: tabular-nums;
     }
 
     .iv-stat small {
@@ -401,8 +426,10 @@ import { AuthService } from '../core/auth.service';
     }
 
     .iv-center strong {
-      font-size: 24px;
-      color: var(--olive-800);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--olive-900);
     }
 
     .iv-right {
@@ -411,9 +438,9 @@ import { AuthService } from '../core/auth.service';
 
     .iv-track {
       position: relative;
-      height: 20px;
+      height: 22px;
       border-radius: 999px;
-      background: #E2E7DF;
+      background: var(--surface-sunk);
       border: 1px solid var(--border);
       overflow: visible;
     }
@@ -423,19 +450,19 @@ import { AuthService } from '../core/auth.service';
       top: 2px;
       bottom: 2px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(45, 106, 79, 0.35), rgba(45, 106, 79, 0.65), rgba(45, 106, 79, 0.35));
+      background: linear-gradient(90deg, rgba(62, 99, 73, 0.28), rgba(62, 99, 73, 0.58), rgba(62, 99, 73, 0.28));
       border: 1.5px solid var(--olive-700);
     }
 
     .iv-marker {
       position: absolute;
-      top: -5px;
-      bottom: -5px;
+      top: -6px;
+      bottom: -6px;
       width: 4px;
       margin-left: -2px;
       border-radius: 2px;
       background: var(--olive-900);
-      box-shadow: 0 0 0 2px #FFFFFF;
+      box-shadow: 0 0 0 2px #FFFFFF, 0 1px 4px rgba(30, 51, 36, 0.3);
     }
 
     .iv-scale {
@@ -510,8 +537,8 @@ import { AuthService } from '../core/auth.service';
 
     .shap-track {
       position: relative;
-      height: 16px;
-      background: #ECEFE9;
+      height: 18px;
+      background: var(--surface-alt);
       border-radius: 4px;
     }
 
@@ -520,15 +547,15 @@ import { AuthService } from '../core/auth.service';
       left: 50%;
       top: 0;
       bottom: 0;
-      width: 1px;
+      width: 1.5px;
       background: var(--border-strong);
       z-index: 1;
     }
 
     .shap-bar {
       position: absolute;
-      top: 2px;
-      bottom: 2px;
+      top: 3px;
+      bottom: 3px;
       border-radius: 3px;
     }
 
@@ -537,7 +564,7 @@ import { AuthService } from '../core/auth.service';
     }
 
     .shap-neg {
-      background: var(--terracotta-deep);
+      background: var(--terracotta);
     }
 
     .shap-val {

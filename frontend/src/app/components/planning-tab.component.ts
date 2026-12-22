@@ -61,7 +61,12 @@ import { AuthService } from '../core/auth.service';
         <!-- Scenario Cards -->
         <div class="scenario-grid">
           @for (sc of plan.scenarios; track sc.id) {
-            <article class="scenario-card" [class.scenario-median]="sc.type === 'MEDIAN'">
+            <article
+              class="scenario-card"
+              [class.scenario-median]="sc.type === 'MEDIAN'"
+              [class.scenario-prudent]="sc.type === 'PRUDENT'"
+              [class.scenario-optimistic]="sc.type === 'OPTIMISTIC'"
+            >
               <div class="sc-top">
                 <span class="sc-type mono">{{ sc.type }}</span>
                 <span class="sc-count">{{ sc.plans.length }} parcelles</span>
@@ -187,18 +192,29 @@ import { AuthService } from '../core/auth.service';
     .scenario-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       box-shadow: var(--shadow-sm);
+    }
+
+    .scenario-prudent {
+      border-top-color: var(--amber);
+    }
+
+    .scenario-optimistic {
+      border-top-color: var(--olive-600);
     }
 
     .scenario-median {
       background: var(--olive-800);
       border-color: var(--olive-900);
-      color: #F4F7F4;
+      border-top: 3px solid var(--amber);
+      color: #F6F5F0;
+      box-shadow: var(--shadow-md);
     }
 
     .sc-top {

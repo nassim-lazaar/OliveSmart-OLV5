@@ -49,11 +49,11 @@ interface TabDef {
                 <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
                   <path
                     d="M48 15C34 14 20 24 17 39c-.6 3-.6 5.9 0 8.9 3 .6 5.9.6 8.9 0C41 45 50 31 49 17a2 2 0 0 0-1-2Z"
-                    fill="#D8E4DC"
+                    fill="#E1EAE3"
                   />
                   <path
                     d="M17.5 47.5C26 37 36 27 46.5 18.5"
-                    stroke="#1B4332"
+                    stroke="#2D4A36"
                     stroke-width="3"
                     stroke-linecap="round"
                   />
@@ -61,14 +61,14 @@ interface TabDef {
               </div>
               <div>
                 <div class="brand-title">OliveSmart <span class="brand-tag mono">OLV-5</span></div>
-                <div class="brand-sub">Prévision de rendement oléicole · PostGIS · RabbitMQ · SHAP</div>
+                <div class="brand-sub">Atlas Agronomic Workbench · PostGIS · RabbitMQ · SHAP</div>
               </div>
             </div>
 
             <div class="topbar-right">
               @if (selectedParcel(); as sp) {
                 <div class="active-parcel-pill" title="Parcelle synchronisée entre les onglets">
-                  <span class="dot-olive"></span>
+                  <span class="dot-olive" aria-hidden="true"></span>
                   <span>{{ sp.name }}</span>
                 </div>
               }
@@ -81,14 +81,14 @@ interface TabDef {
                 title="Synchroniser les données"
               >
                 @if (loading()) {
-                  <span class="spinner"></span>
+                  <span class="spinner" aria-hidden="true"></span>
                 }
                 Actualiser
               </button>
 
               <div class="user-box">
                 <strong>{{ auth.username() }}</strong>
-                <span class="mono">{{ rolesLabel() }}</span>
+                <span class="role-badge mono">{{ rolesLabel() }}</span>
               </div>
 
               <button type="button" class="hdr-btn hdr-logout" (click)="logout()">
@@ -100,17 +100,19 @@ interface TabDef {
 
         <!-- Primary Navigation Tabs -->
         <nav class="tabbar" aria-label="Modules OliveSmart">
-          <div class="tabbar-inner">
+          <div class="tabbar-inner" role="tablist">
             @for (t of tabs; track t.key) {
               <button
                 type="button"
+                role="tab"
                 class="tab-btn"
+                [attr.aria-selected]="activeTab() === t.key"
                 [class.tab-active]="activeTab() === t.key"
                 (click)="activeTab.set(t.key)"
               >
                 <span>{{ t.label }}</span>
                 @if (t.key === 'notifications' && unreadCount() > 0) {
-                  <span class="notif-badge mono">{{ unreadCount() }}</span>
+                  <span class="notif-badge mono" aria-label="Alertes non lues">{{ unreadCount() }}</span>
                 }
               </button>
             }
@@ -120,7 +122,7 @@ interface TabDef {
         <!-- Active Workspace View -->
         <main class="workspace">
           @if (loadWarning()) {
-            <div class="banner banner-warn" style="margin-bottom: 16px;">
+            <div class="banner banner-warn mt-0 mb-12" role="status">
               <strong>Chargement partiel :</strong>
               <span>{{ loadWarning() }}</span>
             </div>
@@ -190,14 +192,14 @@ interface TabDef {
 
     .topbar {
       background: var(--olive-800);
-      color: #F4F7F4;
+      color: #F6F5F0;
       border-bottom: 1px solid var(--olive-900);
     }
 
     .topbar-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 11px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -208,15 +210,15 @@ interface TabDef {
     .topbar-brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .logo-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(216, 228, 220, 0.14);
-      border: 1px solid rgba(216, 228, 220, 0.28);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(246, 245, 240, 0.12);
+      border: 1px solid rgba(246, 245, 240, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,24 +227,24 @@ interface TabDef {
     .brand-title {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
     .brand-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      background: rgba(216, 228, 220, 0.18);
-      color: #E2EDE5;
+      background: rgba(246, 245, 240, 0.16);
+      color: #EEF4EF;
       padding: 1px 6px;
       border-radius: 4px;
     }
 
     .brand-sub {
       font-size: 11.5px;
-      color: #B7CEBE;
+      color: #C2D4C6;
     }
 
     .topbar-right {
@@ -255,20 +257,21 @@ interface TabDef {
     .active-parcel-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(216, 228, 220, 0.25);
+      background: rgba(246, 245, 240, 0.1);
+      border: 1px solid rgba(246, 245, 240, 0.22);
       font-size: 12px;
-      color: #EDF3EE;
+      font-weight: 500;
+      color: #F6F5F0;
     }
 
     .dot-olive {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #95D5B2;
+      background: #9CCBA8;
     }
 
     .hdr-btn {
@@ -277,16 +280,18 @@ interface TabDef {
       gap: 6px;
       padding: 6px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(216, 228, 220, 0.28);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 245, 240, 0.26);
+      background: rgba(246, 245, 240, 0.08);
       color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .hdr-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(246, 245, 240, 0.16);
+      border-color: rgba(246, 245, 240, 0.38);
     }
 
     .hdr-btn:disabled {
@@ -294,38 +299,62 @@ interface TabDef {
       cursor: not-allowed;
     }
 
+    .hdr-logout {
+      border-color: rgba(240, 204, 176, 0.45);
+      color: #FBE9DA;
+    }
+
+    .hdr-logout:hover:not(:disabled) {
+      background: rgba(200, 109, 59, 0.28);
+      border-color: rgba(240, 204, 176, 0.7);
+    }
+
     .user-box {
       display: flex;
       flex-direction: column;
-      text-align: right;
+      align-items: flex-end;
       line-height: 1.25;
-      padding-left: 6px;
+      padding-left: 8px;
+      border-left: 1px solid rgba(246, 245, 240, 0.2);
+      gap: 2px;
     }
 
     .user-box strong {
       font-size: 12.5px;
+      font-weight: 600;
     }
 
-    .user-box span {
-      font-size: 10.5px;
-      color: #B7CEBE;
+    .role-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: #EBF2EC;
+      background: rgba(246, 245, 240, 0.14);
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
     }
 
     .tabbar {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 600;
+      backdrop-filter: blur(8px);
     }
 
     .tabbar-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 0 24px;
       display: flex;
-      gap: 4px;
+      gap: 2px;
       overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabbar-inner::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
@@ -333,7 +362,7 @@ interface TabDef {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 13px 16px;
+      padding: 12px 15px;
       border: none;
       border-bottom: 2.5px solid transparent;
       background: transparent;
@@ -342,16 +371,18 @@ interface TabDef {
       color: var(--ink-muted);
       cursor: pointer;
       white-space: nowrap;
-      transition: color 0.14s ease, border-color 0.14s ease;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
 
     .tab-btn:hover {
       color: var(--olive-800);
+      background: var(--bg);
     }
 
     .tab-active {
       color: var(--olive-800);
       border-bottom-color: var(--olive-800);
+      background: transparent;
     }
 
     .notif-badge {
@@ -362,18 +393,22 @@ interface TabDef {
       height: 19px;
       padding: 0 5px;
       border-radius: 999px;
-      background: var(--terracotta-deep);
+      background: var(--terracotta);
       color: #FFFFFF;
       font-size: 10.5px;
       font-weight: 700;
     }
 
     .workspace {
-      max-width: 1320px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      padding: 22px 24px 48px;
+      padding: 24px 24px 52px;
       flex: 1;
+    }
+
+    .mt-0 {
+      margin-top: 0;
     }
 
     @media (max-width: 720px) {
@@ -384,9 +419,19 @@ interface TabDef {
         padding-right: 14px;
       }
 
+      .user-box {
+        border-left: none;
+        padding-left: 0;
+      }
+
       .active-parcel-pill,
       .brand-sub {
         display: none;
+      }
+
+      .tab-btn {
+        padding: 11px 12px;
+        font-size: 13px;
       }
     }
   `],

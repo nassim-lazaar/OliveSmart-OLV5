@@ -262,7 +262,7 @@ const PREFERRED_MODEL_ORDER = [
 
     .row-missing {
       color: var(--ink-muted);
-      background: #FAFBFA;
+      background: #FAF9F5;
     }
 
     .missing-note {
@@ -380,7 +380,7 @@ const PREFERRED_MODEL_ORDER = [
     .ab-fill {
       height: 100%;
       border-radius: 999px;
-      background: #7A9E8A;
+      background: #8DA594;
     }
 
     .ab-fill-best {

@@ -1,47 +1,58 @@
-/* OliveSmart OLV-5 — Mediterranean Olive Agronomic Design System */
+/* OliveSmart OLV-5 — Atlas Agronomic Workbench Design System */
 
 :root {
-  --bg: #F5F6F2;
+  /* Warm alabaster / stone canvas & elevated surfaces */
+  --bg: #F6F5F0;
   --surface: #FFFFFF;
-  --surface-alt: #EDF1EC;
-  --surface-sunk: #EAEFE8;
+  --surface-alt: #F0EFE8;
+  --surface-sunk: #EAE8DF;
 
-  --olive-900: #132F23;
-  --olive-800: #1B4332;
-  --olive-700: #2D6A4F;
-  --olive-600: #40916C;
-  --sage: #D8E4DC;
-  --sage-soft: #E9F0EB;
+  /* Deep olive-forest primary palette */
+  --olive-900: #1E3324;
+  --olive-800: #2D4A36;
+  --olive-700: #3E6349;
+  --olive-600: #547D60;
+  --sage: #D7E2DA;
+  --sage-soft: #EEF4EF;
 
-  --terracotta: #B45309;
-  --terracotta-deep: #C2410C;
-  --terracotta-bg: #FEF3E7;
-  --terracotta-border: #F3C69F;
+  /* Warm terracotta & amber accents */
+  --terracotta: #C86D3B;
+  --terracotta-deep: #A85527;
+  --amber: #D98A2B;
+  --terracotta-bg: #FDF4EC;
+  --terracotta-border: #F0CCB0;
 
+  /* Semantic status tones */
   --danger: #B42318;
   --danger-bg: #FEF3F2;
   --danger-border: #F5C2BE;
 
-  --ok: #1F5C40;
-  --ok-bg: #E6F4EC;
-  --ok-border: #B7DFC8;
+  --ok: #285E3D;
+  --ok-bg: #ECF5EF;
+  --ok-border: #B9DCC6;
 
-  --ink: #1F2A24;
-  --ink-secondary: #435048;
-  --ink-muted: #5F6D64;
+  /* Neutral ink hierarchy */
+  --ink: #1C231E;
+  --ink-secondary: #444F47;
+  --ink-muted: #647067;
 
-  --border: #D9DFD6;
-  --border-strong: #BFC9BC;
+  /* Hairline borders */
+  --border: #E4E2D9;
+  --border-strong: #D1CEC2;
 
+  /* Geometry */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
 
+  /* Typography */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --shadow-sm: 0 1px 2px rgba(27, 67, 50, 0.05);
-  --shadow-modal: 0 24px 64px rgba(19, 47, 35, 0.22);
+  /* Subtle elevation */
+  --shadow-sm: 0 1px 2px rgba(30, 51, 36, 0.04), 0 1px 3px rgba(30, 51, 36, 0.03);
+  --shadow-md: 0 4px 14px rgba(30, 51, 36, 0.06);
+  --shadow-modal: 0 24px 60px rgba(30, 51, 36, 0.22);
 }
 
 *,
@@ -60,6 +71,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 button,
@@ -84,12 +96,16 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Shared layout primitives */
 .panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -107,7 +123,7 @@ textarea:focus-visible {
   font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--olive-800);
+  color: var(--olive-900);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -123,6 +139,7 @@ textarea:focus-visible {
   margin: 0 0 12px;
   font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--olive-800);
   display: flex;
   align-items: center;
@@ -147,6 +164,27 @@ textarea:focus-visible {
   gap: 8px;
 }
 
+/* Utility spacing helpers */
+.mt-12 {
+  margin-top: 12px;
+}
+
+.mt-14 {
+  margin-top: 14px;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-12 {
+  margin-bottom: 12px;
+}
+
+.m-0 {
+  margin: 0;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -160,7 +198,7 @@ textarea:focus-visible {
   font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
   white-space: nowrap;
 }
 
@@ -190,7 +228,7 @@ textarea:focus-visible {
 
 .btn-ghost {
   background: transparent;
-  border-color: var(--border);
+  border-color: var(--border-strong);
   color: var(--ink-secondary);
 }
 
@@ -206,7 +244,7 @@ textarea:focus-visible {
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #FDE5CE;
+  background: #FBE4D2;
 }
 
 .btn-approve {
@@ -216,11 +254,11 @@ textarea:focus-visible {
 }
 
 .btn-approve:hover:not(:disabled) {
-  background: #D4EDDF;
+  background: #D8ECDF;
 }
 
 .btn-sm {
-  padding: 5px 10px;
+  padding: 5px 11px;
   font-size: 12px;
 }
 
@@ -231,7 +269,8 @@ textarea:focus-visible {
   gap: 5px;
 }
 
-.field label {
+.field label,
+.field-label {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
@@ -246,7 +285,7 @@ textarea:focus-visible {
 .textarea {
   width: 100%;
   padding: 8px 11px;
-  background: #FFFFFF;
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   font-size: 13.5px;
@@ -258,7 +297,7 @@ textarea:focus-visible {
 .select:focus,
 .textarea:focus {
   border-color: var(--olive-700);
-  box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+  box-shadow: 0 0 0 3px rgba(62, 99, 73, 0.14);
   outline: none;
 }
 
@@ -283,7 +322,7 @@ textarea:focus-visible {
 .banner-warn {
   background: var(--terracotta-bg);
   border-color: var(--terracotta-border);
-  color: #8A3706;
+  color: #7D3B14;
 }
 
 .banner-error {
@@ -310,6 +349,7 @@ textarea:focus-visible {
   letter-spacing: 0.015em;
   border: 1px solid transparent;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .pill-olive {
@@ -327,7 +367,7 @@ textarea:focus-visible {
 .pill-warn {
   background: var(--terracotta-bg);
   border-color: var(--terracotta-border);
-  color: var(--terracotta);
+  color: var(--terracotta-deep);
 }
 
 .pill-danger {
@@ -347,6 +387,7 @@ textarea:focus-visible {
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  background: var(--surface);
 }
 
 .data-table {
@@ -354,6 +395,7 @@ textarea:focus-visible {
   border-collapse: collapse;
   font-size: 12.5px;
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table thead th {
@@ -368,7 +410,7 @@ textarea:focus-visible {
 
 .data-table tbody td {
   padding: 10px 12px;
-  border-bottom: 1px solid #EAEFE9;
+  border-bottom: 1px solid #ECEBE4;
   vertical-align: middle;
 }
 
@@ -377,11 +419,12 @@ textarea:focus-visible {
 }
 
 .data-table tbody tr:hover {
-  background: #F8FAF7;
+  background: #F9F8F4;
 }
 
 .data-table tbody tr.row-highlight {
-  background: #E9F2EC;
+  background: var(--sage-soft);
+  box-shadow: inset 3px 0 0 var(--olive-800);
 }
 
 .empty-state {
@@ -391,19 +434,19 @@ textarea:focus-visible {
   font-size: 13px;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-md);
-  background: #FAFBFA;
+  background: #FAF9F5;
 }
 
-/* Leaflet overrides matching OliveSmart aesthetic */
+/* Leaflet overrides matching Atlas Agronomic Workbench */
 .leaflet-container {
   font-family: var(--font-sans);
-  background: #E8EDE7;
+  background: #E8E7DF;
 }
 
 .leaflet-popup-content-wrapper {
   border-radius: 10px;
   border: 1px solid var(--border);
-  box-shadow: 0 10px 28px rgba(19, 47, 35, 0.16);
+  box-shadow: 0 10px 28px rgba(30, 51, 36, 0.16);
 }
 
 .leaflet-popup-content {

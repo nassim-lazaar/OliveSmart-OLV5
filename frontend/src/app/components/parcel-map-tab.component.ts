@@ -230,7 +230,7 @@ import { AuthService } from '../core/auth.service';
                 </div>
 
                 <div class="field">
-                  <label>Densité estimée</label>
+                  <span class="field-label">Densité estimée</span>
                   <div class="computed-readonly mono">
                     {{ previewDensity() | number: '1.0-0' }} arbres/ha
                   </div>
@@ -278,8 +278,9 @@ import { AuthService } from '../core/auth.service';
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--olive-800);
       border-radius: var(--radius-md);
-      padding: 15px 17px;
+      padding: 15px 18px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -293,11 +294,12 @@ import { AuthService } from '../core/auth.service';
     }
 
     .kpi-value {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--olive-900);
       letter-spacing: -0.02em;
       line-height: 1.2;
+      font-variant-numeric: tabular-nums;
     }
 
     .kpi-value small {
@@ -367,13 +369,13 @@ import { AuthService } from '../core/auth.service';
     }
 
     .swatch-default {
-      background: #2D6A4F;
-      border: 1.5px solid #1B4332;
+      background: var(--olive-700);
+      border: 1.5px solid var(--olive-800);
     }
 
     .swatch-selected {
-      background: #D97706;
-      border: 1.5px solid #B45309;
+      background: var(--amber);
+      border: 1.5px solid var(--terracotta-deep);
     }
 
     .section-title-row {
@@ -481,8 +483,8 @@ import { AuthService } from '../core/auth.service';
       position: fixed;
       inset: 0;
       z-index: 1200;
-      background: rgba(19, 47, 35, 0.45);
-      backdrop-filter: blur(2px);
+      background: rgba(30, 51, 36, 0.44);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -776,13 +778,13 @@ export class ParcelMapTabComponent implements AfterViewInit, OnDestroy {
 
     for (const parcel of parcels) {
       const isSelected = parcel.id === selectedId;
-      const stroke = isSelected ? '#B45309' : '#1B4332';
-      const fill = isSelected ? '#D97706' : '#2D6A4F';
+      const stroke = isSelected ? '#A85527' : '#2D4A36';
+      const fill = isSelected ? '#D98A2B' : '#3E6349';
 
       const popupHtml = `
         <div style="min-width:190px;">
-          <div style="font-weight:700;color:#1B4332;font-size:13px;">${this.escapeHtml(parcel.name)}</div>
-          <div style="color:#5F6D64;font-size:11.5px;margin-bottom:6px;">${this.escapeHtml(parcel.farmName)} · ${this.escapeHtml(parcel.region)}</div>
+          <div style="font-weight:700;color:#2D4A36;font-size:13px;">${this.escapeHtml(parcel.name)}</div>
+          <div style="color:#647067;font-size:11.5px;margin-bottom:6px;">${this.escapeHtml(parcel.farmName)} · ${this.escapeHtml(parcel.region)}</div>
           <div style="font-size:12px;">
             <div>Variété : <strong>${this.escapeHtml(parcel.variety)}</strong></div>
             <div>Irrigation : <strong>${this.escapeHtml(this.irrigationLabel(parcel.irrigationMode))}</strong></div>
