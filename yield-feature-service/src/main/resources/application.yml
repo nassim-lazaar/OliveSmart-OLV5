@@ -32,7 +32,7 @@ olivesmart:
     wapor-url: ${WAPOR_URL:https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
     sentinel2-mode: ${SENTINEL2_MODE:fallback}
     timeout-seconds: 8
-    dataset-version: olv5-morocco-v1.0
+    dataset-version: olv5-morocco-realclimate-sim-v2.0
 
 eureka:
   client:

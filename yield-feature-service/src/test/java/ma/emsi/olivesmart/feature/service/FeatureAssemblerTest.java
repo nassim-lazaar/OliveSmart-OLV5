@@ -34,7 +34,7 @@ class FeatureAssemblerTest {
     void shouldRejectForecastDateAfterCampaignHarvestToPreventTemporalLeakage() {
         FeatureAssembler assembler = new FeatureAssembler(
                 featureSetRepository, farmClient, harvestClient, externalDataClient,
-                featurePublisher, parcelGuard, "olv5-morocco-v1.0"
+                featurePublisher, parcelGuard, "olv5-morocco-realclimate-sim-v2.0"
         );
 
         FeatureSetRequest leakyRequest = new FeatureSetRequest(

@@ -151,6 +151,7 @@ services:
   minio:
     image: pgsty/minio:latest
     container_name: olivesmart-minio
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 192m
     command: server /data --console-address ":9001"
@@ -173,6 +174,7 @@ services:
   minio-init:
     image: pgsty/mc:latest
     container_name: olivesmart-minio-init
+    profiles: ["monitoring"]
     depends_on:
       minio:
         condition: service_healthy
@@ -191,6 +193,7 @@ services:
     build:
       context: ./infra/mlflow
     container_name: olivesmart-mlflow
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 256m
     environment:
@@ -218,6 +221,7 @@ services:
   zipkin:
     image: openzipkin/zipkin:3.4
     container_name: olivesmart-zipkin
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 256m
     environment:
@@ -230,6 +234,7 @@ services:
   prometheus:
     image: prom/prometheus:v2.55.1
     container_name: olivesmart-prometheus
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 192m
     ports:
@@ -242,6 +247,7 @@ services:
   grafana:
     image: grafana/grafana:11.3.0
     container_name: olivesmart-grafana
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 192m
     environment:
@@ -261,11 +267,17 @@ services:
   mailhog:
     image: mailhog/mailhog:v1.0.1
     container_name: olivesmart-mailhog
+    profiles: ["monitoring"]
     restart: unless-stopped
     mem_limit: 64m
     ports:
       - "1025:1025"
       - "8025:8025"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8025/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - olivesmart-net
 
@@ -280,9 +292,10 @@ services:
         MODULE: config-server
     container_name: olivesmart-config-server
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 256m
     environment:
       SPRING_PROFILES_ACTIVE: native
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8888:8888"
     volumes:
@@ -304,10 +317,11 @@ services:
         MODULE: eureka-server
     container_name: olivesmart-eureka-server
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 256m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8761:8761"
     depends_on:
@@ -330,7 +344,7 @@ services:
         MODULE: api-gateway
     container_name: olivesmart-api-gateway
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -338,15 +352,22 @@ services:
       KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/OliveSmart
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
       SPRING_DATA_REDIS_HOST: redis
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms64m -Xmx192m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k -Dnetworkaddress.cache.ttl=5 -Dnetworkaddress.cache.negative.ttl=0"
     ports:
       - "8080:8080"
     depends_on:
+      config-server:
+        condition: service_healthy
       eureka-server:
         condition: service_healthy
       redis:
         condition: service_healthy
       keycloak:
+        condition: service_healthy
+      yield-ml-worker:
         condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
@@ -368,7 +389,7 @@ services:
         MODULE: farm-service
     container_name: olivesmart-farm-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -378,11 +399,16 @@ services:
       FARM_DB_PASS: ${FARM_DB_PASS:-farm_pass}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8081:8081"
     depends_on:
       postgres-farm:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -405,7 +431,7 @@ services:
         MODULE: harvest-record-service
     container_name: olivesmart-harvest-record-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -418,13 +444,18 @@ services:
       RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8082:8082"
     depends_on:
       postgres-services:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -447,7 +478,7 @@ services:
         MODULE: notification-service
     container_name: olivesmart-notification-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -462,13 +493,18 @@ services:
       MAIL_PORT: 1025
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8086:8086"
     depends_on:
       postgres-services:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -494,7 +530,7 @@ services:
         MODULE: yield-feature-service
     container_name: olivesmart-yield-feature-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -511,13 +547,18 @@ services:
       SENTINEL2_MODE: ${SENTINEL2_MODE:-fallback}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8083:8083"
     depends_on:
       postgres-services:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -540,7 +581,7 @@ services:
         MODULE: yield-forecast-service
     container_name: olivesmart-yield-forecast-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -553,13 +594,18 @@ services:
       RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8084:8084"
     depends_on:
       postgres-services:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -582,7 +628,7 @@ services:
         MODULE: harvest-planning-service
     container_name: olivesmart-harvest-planning-service
     restart: unless-stopped
-    mem_limit: 288m
+    mem_limit: 320m
     environment:
       SPRING_PROFILES_ACTIVE: docker
       SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
@@ -595,13 +641,18 @@ services:
       RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://zipkin:9411/api/v2/spans
+      MANAGEMENT_TRACING_ENABLED: "false"
+      MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "0.0"
+      MANAGEMENT_ZIPKIN_TRACING_EXPORT_ENABLED: "false"
+      JAVA_OPTS: "-XX:+UseContainerSupport -Xms48m -Xmx160m -XX:MaxMetaspaceSize=160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss256k"
     ports:
       - "8085:8085"
     depends_on:
       postgres-services:
         condition: service_healthy
       rabbitmq:
+        condition: service_healthy
+      config-server:
         condition: service_healthy
       eureka-server:
         condition: service_healthy
@@ -625,13 +676,14 @@ services:
       dockerfile: yield-ml-worker/Dockerfile
     container_name: olivesmart-yield-ml-worker
     restart: unless-stopped
-    mem_limit: 768m
+    mem_limit: 512m
     environment:
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
       RABBITMQ_USER: ${RABBITMQ_USER:-olivesmart}
       RABBITMQ_PASS: ${RABBITMQ_PASS:-olivesmart_mq}
       MLFLOW_TRACKING_URI: http://mlflow:5000
+      MINIO_ENABLED: ${MINIO_ENABLED:-false}
       MINIO_ENDPOINT: http://minio:9000
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-olivesmart_minio}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-olivesmart_minio_secret}
@@ -648,8 +700,6 @@ services:
     depends_on:
       rabbitmq:
         condition: service_healthy
-      minio-init:
-        condition: service_completed_successfully
     networks:
       - olivesmart-net
 

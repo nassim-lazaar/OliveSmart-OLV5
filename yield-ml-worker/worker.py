@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import threading
 import time
 from datetime import datetime, timezone
@@ -44,7 +45,8 @@ except ImportError:
 
 def _upload_to_minio(job_id: str, payload: Dict[str, Any]) -> str:
     uri = f"s3://{FORECAST_BUCKET}/{job_id}.json"
-    if boto3 is None:
+    minio_enabled = os.getenv("MINIO_ENABLED", "true").lower() in ("1", "true", "yes")
+    if not minio_enabled or boto3 is None:
         return uri
     try:
         s3 = boto3.client(
@@ -52,7 +54,12 @@ def _upload_to_minio(job_id: str, payload: Dict[str, Any]) -> str:
             endpoint_url=MINIO_ENDPOINT,
             aws_access_key_id=MINIO_ACCESS_KEY,
             aws_secret_access_key=MINIO_SECRET_KEY,
-            config=BotoConfig(signature_version="s3v4"),
+            config=BotoConfig(
+                signature_version="s3v4",
+                connect_timeout=2,
+                read_timeout=3,
+                retries={"max_attempts": 1},
+            ),
             region_name="us-east-1",
         )
         s3.put_object(

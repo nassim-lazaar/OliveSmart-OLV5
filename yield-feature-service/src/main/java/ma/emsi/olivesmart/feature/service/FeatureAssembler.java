@@ -53,7 +53,7 @@ public class FeatureAssembler {
             ExternalDataClient externalDataClient,
             FeaturePublisher featurePublisher,
             ParcelGuard parcelGuard,
-            @Value("${olivesmart.external.dataset-version:olv5-morocco-v1.0}") String datasetVersion
+            @Value("${olivesmart.external.dataset-version:olv5-morocco-realclimate-sim-v2.0}") String datasetVersion
     ) {
         this.featureSetRepository = featureSetRepository;
         this.farmClient = farmClient;

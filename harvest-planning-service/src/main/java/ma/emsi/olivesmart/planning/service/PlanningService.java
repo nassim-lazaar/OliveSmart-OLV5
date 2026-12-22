@@ -70,8 +70,7 @@ public class PlanningService {
         List<ScenarioResponse> results = new ArrayList<>();
 
         for (ScenarioType type : ScenarioType.values()) {
-            Scenario scenario = scenarioRepository.findByCampaignAndType(request.campaign(), type)
-                    .orElseGet(() -> new Scenario(null, request.campaign(), type, 0.0, 0, ""));
+            Scenario scenario = getOrCreateScenarioForUpdate(request.campaign(), type);
 
             scenario.getPlans().clear();
             double totalKg = 0.0;
@@ -151,8 +150,7 @@ public class PlanningService {
 
         double defaultAreaHa = 10.0;
         for (ScenarioType type : ScenarioType.values()) {
-            Scenario scenario = scenarioRepository.findByCampaignAndType(event.campaign(), type)
-                    .orElseGet(() -> scenarioRepository.save(new Scenario(null, event.campaign(), type, 0.0, 0, "")));
+            Scenario scenario = getOrCreateScenarioForUpdate(event.campaign(), type);
 
             double yieldKgHa = switch (type) {
                 case PRUDENT -> event.lowerKgHa() != null ? event.lowerKgHa() : event.estimateKgHa() * 0.85;
@@ -220,6 +218,12 @@ public class PlanningService {
                 ));
             }
         }
+    }
+
+    private Scenario getOrCreateScenarioForUpdate(int campaign, ScenarioType type) {
+        scenarioRepository.insertIfAbsent(UUID.randomUUID(), campaign, type.name());
+        return scenarioRepository.findByCampaignAndTypeForUpdate(campaign, type)
+                .orElseThrow(() -> new IllegalStateException("Failed to load scenario after upsert for campaign=" + campaign + " type=" + type));
     }
 
     private void recalculateScenarioResources(Scenario scenario, double totalKg) {

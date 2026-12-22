@@ -434,7 +434,7 @@ export class AppComponent {
 
   onAuthenticated(): void {
     this.activeTab.set('map');
-    this.refreshAll();
+    // Initial data load is triggered reactively by the constructor effect() on auth.isAuthenticated()
   }
 
   logout(): void {
