@@ -9,17 +9,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
+RUN groupadd --system appuser && useradd --system --gid appuser --home-dir /app --create-home appuser
+
 COPY yield-ml-worker/requirements.txt .
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install --default-timeout=180 --retries=10 --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu
-RUN --mount=type=cache,target=/root/.cache/pip \
-    grep -v '^torch==' requirements.txt > /tmp/req_notorch.txt && \
-    pip install --default-timeout=180 --retries=10 -r /tmp/req_notorch.txt && \
-    rm -f /tmp/req_notorch.txt
+RUN pip install --no-cache-dir --default-timeout=180 --retries=10 --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu \
+    && grep -v '^torch==' requirements.txt > /tmp/req_notorch.txt \
+    && pip install --no-cache-dir --default-timeout=180 --retries=10 -r /tmp/req_notorch.txt \
+    && rm -f /tmp/req_notorch.txt
 
-COPY yield-ml-worker/ ./
+COPY --chown=appuser:appuser yield-ml-worker/ ./
 
-RUN mkdir -p /app/artifacts /app/data/raw /app/data/processed
+RUN mkdir -p /app/artifacts /app/data/raw /app/data/processed \
+    && chown -R appuser:appuser /app
+
+USER appuser
 
 EXPOSE 8090
 

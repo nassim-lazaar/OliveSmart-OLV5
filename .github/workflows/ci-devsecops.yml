@@ -38,6 +38,7 @@ jobs:
           path: |
             **/target/site/jacoco/jacoco.xml
             **/target/classes/**
+            **/target/test-classes/**
           if-no-files-found: error
 
   python-test-coverage:
@@ -152,8 +153,22 @@ jobs:
           ls -la frontend/coverage/olivesmart-frontend/lcov.info
           ls -la */target/site/jacoco/jacoco.xml
 
+      - name: Set up JDK 21 (restore Maven cache for Sonar libraries)
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Set Maven JAR glob for SonarQube
+        run: echo "M2_JARS=$HOME/.m2/repository/**/*.jar" >> "$GITHUB_ENV"
+
       - name: Run SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v9.0.0
+        with:
+          args: >-
+            -Dsonar.java.libraries=${{ env.M2_JARS }}
+            -Dsonar.java.test.libraries=${{ env.M2_JARS }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
