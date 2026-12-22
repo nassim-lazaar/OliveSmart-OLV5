@@ -12,10 +12,25 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN groupadd --system appuser && useradd --system --gid appuser --home-dir /app --create-home appuser
 
 COPY yield-ml-worker/requirements.txt .
-RUN pip install --no-cache-dir --default-timeout=180 --retries=10 --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu \
-    && grep -v '^torch==' requirements.txt > /tmp/req_notorch.txt \
-    && pip install --no-cache-dir --default-timeout=180 --retries=10 -r /tmp/req_notorch.txt \
-    && rm -f /tmp/req_notorch.txt
+RUN pip install --no-cache-dir --only-binary :all: --default-timeout=180 --retries=10 --index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu \
+    && pip install --no-cache-dir --only-binary :all: --default-timeout=180 --retries=10 \
+      fastapi==0.115.6 \
+      "uvicorn[standard]==0.32.1" \
+      pydantic==2.10.3 \
+      numpy==1.26.4 \
+      pandas==2.2.3 \
+      scikit-learn==1.5.2 \
+      xgboost==2.1.3 \
+      catboost==1.2.7 \
+      optuna==4.1.0 \
+      shap==0.46.0 \
+      joblib==1.4.2 \
+      requests==2.32.3 \
+      pika==1.3.2 \
+      mlflow==2.19.0 \
+      boto3==1.35.90 \
+      prometheus-client==0.21.1 \
+      psutil==6.1.0
 
 COPY --chown=appuser:appuser yield-ml-worker/ ./
 
