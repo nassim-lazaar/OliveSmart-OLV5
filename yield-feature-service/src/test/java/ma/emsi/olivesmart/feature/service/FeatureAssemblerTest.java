@@ -62,17 +62,17 @@ class FeatureAssemblerTest {
     @Test
     void shouldAssembleVersionedFeatureSetUsingOnlyPastValidatedHarvests() {
         FarmClient.ParcelDto parcel = new FarmClient.ParcelDto(
-                parcelId, UUID.randomUUID(), "Domaine", "Marrakech-Safi", "P1",
+                parcelId, UUID.randomUUID(), "Domaine", "Marrakech-Safi", "farmer1", "P1",
                 12.5, 31.6, -7.9, "Haouzia", 18, "DRIP", 3000, 240.0
         );
         HarvestClient.HarvestDto oldValid = new HarvestClient.HarvestDto(
-                UUID.randomUUID(), parcelId, 2025, LocalDate.of(2025, 11, 15), 3000.0, "VALIDATED");
+                UUID.randomUUID(), parcelId, 2025, LocalDate.of(2025, 11, 15), 37500.0, 12.5, 3000.0, "VALIDATED");
         HarvestClient.HarvestDto olderValid = new HarvestClient.HarvestDto(
-                UUID.randomUUID(), parcelId, 2024, LocalDate.of(2024, 11, 15), 2000.0, "VALIDATED");
+                UUID.randomUUID(), parcelId, 2024, LocalDate.of(2024, 11, 15), 25000.0, 12.5, 2000.0, "VALIDATED");
         HarvestClient.HarvestDto futureLeak = new HarvestClient.HarvestDto(
-                UUID.randomUUID(), parcelId, 2026, LocalDate.of(2026, 11, 15), 9999.0, "VALIDATED");
+                UUID.randomUUID(), parcelId, 2026, LocalDate.of(2026, 11, 15), 124987.5, 12.5, 9999.0, "VALIDATED");
         HarvestClient.HarvestDto unvalidated = new HarvestClient.HarvestDto(
-                UUID.randomUUID(), parcelId, 2023, LocalDate.of(2023, 11, 15), 9999.0, "DECLARED");
+                UUID.randomUUID(), parcelId, 2023, LocalDate.of(2023, 11, 15), 124987.5, 12.5, 9999.0, "DECLARED");
 
         when(farmClient.getParcel(parcelId)).thenReturn(parcel);
         when(harvestClient.getHarvestsByParcel(parcelId)).thenReturn(List.of(oldValid, olderValid, futureLeak, unvalidated));
@@ -99,7 +99,7 @@ class FeatureAssemblerTest {
     @Test
     void shouldPublishMissingEventWhenFarmDataInvalid() {
         FarmClient.ParcelDto badParcel = new FarmClient.ParcelDto(
-                parcelId, UUID.randomUUID(), "Domaine", "Marrakech-Safi", "P1",
+                parcelId, UUID.randomUUID(), "Domaine", "Marrakech-Safi", "farmer1", "P1",
                 0.0, 31.6, -7.9, "Picholine", 18, "MIXED", 0, 0.0
         );
         when(farmClient.getParcel(parcelId)).thenReturn(badParcel);

@@ -10,13 +10,13 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from config import ARTIFACTS_DIR, DATASET_VERSION, FEATURE_COLUMNS
+from config import ARTIFACTS_DIR, DATASET_VERSION
 from train_pipeline import run_experiments_and_train
 
 logger = logging.getLogger("olivesmart.inference")
@@ -29,7 +29,7 @@ except ImportError:
 
 class YieldInferenceEngine:
     def __init__(self) -> None:
-        self.bundle: Optional[Dict[str, Any]] = None
+        self.bundle: dict[str, Any] | None = None
         self.explainer: Any = None
         self.ensure_loaded()
 
@@ -53,13 +53,13 @@ class YieldInferenceEngine:
         logger.info("Loaded inference model bundle: %s (dataset=%s)",
                     self.bundle.get("model_version"), self.bundle.get("dataset_version"))
 
-    def predict(self, features: Dict[str, float], requested_model_version: Optional[str] = None) -> Dict[str, Any]:
+    def predict(self, features: dict[str, float], requested_model_version: str | None = None) -> dict[str, Any]:
         t0 = time.perf_counter()
         if self.bundle is None:
             self.ensure_loaded()
 
-        cols: List[str] = self.bundle["feature_columns"]
-        means: Dict[str, float] = self.bundle.get("background_means", {})
+        cols: list[str] = self.bundle["feature_columns"]
+        means: dict[str, float] = self.bundle.get("background_means", {})
         row = {col: float(features.get(col, means.get(col, 0.0))) for col in cols}
         X = pd.DataFrame([row], columns=cols)
 
@@ -73,7 +73,7 @@ class YieldInferenceEngine:
         high = float(max(est + 60.0, float(q_high.predict(X)[0]) + cqr_margin))
 
         explanations = self._compute_shap(X, cols, means, est)
-        duration_ms = int(round((time.perf_counter() - t0) * 1000.0))
+        duration_ms = round((time.perf_counter() - t0) * 1000.0)
 
         return {
             "estimateKgHa": round(est, 2),
@@ -95,14 +95,14 @@ class YieldInferenceEngine:
     def _compute_shap(
         self,
         X: pd.DataFrame,
-        cols: List[str],
-        means: Dict[str, float],
+        cols: list[str],
+        means: dict[str, float],
         est: float,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         if self.explainer is not None:
             try:
                 sv = np.asarray(self.explainer.shap_values(X)).reshape(-1)
-                pairs = sorted(zip(cols, sv), key=lambda p: abs(p[1]), reverse=True)[:10]
+                pairs = sorted(zip(cols, sv, strict=False), key=lambda p: abs(p[1]), reverse=True)[:10]
                 return [{"featureName": k, "shapValue": round(float(v), 2)} for k, v in pairs]
             except Exception as exc:
                 logger.warning("SHAP computation failed (%s); using feature perturbation fallback", exc)
@@ -118,7 +118,7 @@ class YieldInferenceEngine:
         contribs.sort(key=lambda p: abs(p[1]), reverse=True)
         return [{"featureName": k, "shapValue": round(float(v), 2)} for k, v in contribs[:10]]
 
-    def get_experiments_report(self) -> Dict[str, Any]:
+    def get_experiments_report(self) -> dict[str, Any]:
         report_path: Path = ARTIFACTS_DIR / "experiments_report.json"
         if not report_path.exists():
             return run_experiments_and_train(fast_mode=True, allow_live_fetch=True)

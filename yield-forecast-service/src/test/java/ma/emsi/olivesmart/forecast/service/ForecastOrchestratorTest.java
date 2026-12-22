@@ -83,7 +83,7 @@ class ForecastOrchestratorTest {
                 "fcst-" + reqId, "COMPLETED", reqId, parcelId, 2026, "s3://uri",
                 4100.0, 2800.0, 4800.0, 0.90,
                 List.of(new ForecastCompletedEvent.ExplanationItem("irrigation_encoded", 900.0)),
-                Map.of(), "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 120,
+                Map.of(), "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 120L,
                 null, "agronomist1", "trace-1", Instant.now()
         );
 
@@ -101,7 +101,7 @@ class ForecastOrchestratorTest {
         ForecastCompletedEvent failEvent = new ForecastCompletedEvent(
                 "fcst-fail", "FAILED", reqId, parcelId, 2026, null,
                 null, null, null, null, List.of(), Map.of(),
-                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 0, "ERR_WORKER",
+                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 0L, "ERR_WORKER",
                 "agronomist1", "t", Instant.now()
         );
         when(processedEventRepository.existsById("forecast.completed:fcst-fail")).thenReturn(false);
@@ -115,7 +115,7 @@ class ForecastOrchestratorTest {
         UUID reqId = UUID.randomUUID();
         ForecastRequest req = new ForecastRequest(reqId, parcelId, 2026, LocalDate.of(2026, 8, 15),
                 UUID.randomUUID(), "olv5-morocco-realclimate-sim-v2.0", "catboost-v2", "agronomist1");
-        Forecast f = new Forecast(UUID.randomUUID(), req, 4100.0, 2800.0, 4800.0, 0.9, "s3://u", 100, "disc");
+        Forecast f = new Forecast(UUID.randomUUID(), req, 4100.0, 2800.0, 4800.0, 0.9, "s3://u", 100L, "disc");
         f.addExplanation("area_ha", 120.0);
 
         when(requestRepository.findById(reqId)).thenReturn(Optional.of(req));

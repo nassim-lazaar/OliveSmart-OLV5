@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.cloud.gateway.filter.ratelimit.KeyResolver;
 import org.springframework.mock.http.server.reactive.MockServerHttpRequest;
 import org.springframework.mock.web.server.MockServerWebExchange;
+import org.springframework.web.server.ServerWebExchange;
 
 import java.net.InetSocketAddress;
 import java.security.Principal;
@@ -17,7 +18,7 @@ class RateLimiterConfigTest {
     @Test
     void resolvesAuthenticatedPrincipalName() {
         Principal principal = () -> "agronomist1";
-        MockServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest.get("/api/farms"))
+        ServerWebExchange exchange = MockServerWebExchange.from(MockServerHttpRequest.get("/api/farms"))
                 .mutate().principal(reactor.core.publisher.Mono.just(principal)).build();
 
         assertEquals("user:agronomist1", resolver.resolve(exchange).block());

@@ -20,7 +20,6 @@ import calendar
 import io
 import logging
 import zipfile
-from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -129,7 +128,7 @@ def fetch_faostat_morocco_olives(force_refresh: bool = False) -> pd.DataFrame:
         return df
 
 
-def _faostat_yield_series_kg_ha(faostat_df: pd.DataFrame) -> Dict[int, float]:
+def _faostat_yield_series_kg_ha(faostat_df: pd.DataFrame) -> dict[int, float]:
     """Extracts Morocco annual olive yields (kg/ha) from FAOSTAT DataFrame."""
     if faostat_df.empty:
         return {}
@@ -150,7 +149,7 @@ def _faostat_yield_series_kg_ha(faostat_df: pd.DataFrame) -> Dict[int, float]:
     return {}
 
 
-def _faostat_yield_index(faostat_df: pd.DataFrame) -> Dict[int, float]:
+def _faostat_yield_index(faostat_df: pd.DataFrame) -> dict[int, float]:
     """Converts real FAOSTAT Morocco olive yields into an annual multiplicative macro index."""
     series = _faostat_yield_series_kg_ha(faostat_df)
     if not series:
@@ -186,7 +185,7 @@ def fetch_nasa_power_regional_monthly(
             "Synthetic sine-wave fallback has been disabled."
         )
 
-    records: List[Dict] = []
+    records: list[dict] = []
     for reg in MOROCCO_REGIONS:
         params = {
             "parameters": "T2M,PRECTOTCORR,ALLSKY_SFC_SW_DWN,RH2M",
@@ -237,8 +236,8 @@ def fetch_nasa_power_regional_monthly(
 
 def build_parcel_campaign_dataset(
     n_parcels: int = 90,
-    campaigns: Tuple[int, ...] = (2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025),
-    horizons: Tuple[int, ...] = (6, 3, 1),
+    campaigns: tuple[int, ...] = (2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025),
+    horizons: tuple[int, ...] = (6, 3, 1),
     allow_live_fetch: bool = True,
 ) -> pd.DataFrame:
     """
@@ -290,7 +289,7 @@ def build_parcel_campaign_dataset(
         area_ha = round(float(rng.uniform(3.0, 25.0)), 2)
         age_years = int(rng.integers(6, 45))
         density = float(rng.uniform(180, 380) if irr_name in ("DRIP", "MIXED") else rng.uniform(90, 190))
-        tree_count = int(round(area_ha * density))
+        tree_count = round(area_ha * density)
         parcels.append({
             "parcel_id": f"MA-OLV-{i + 1:04d}",
             "region": reg["region"],
@@ -312,26 +311,29 @@ def build_parcel_campaign_dataset(
         })
 
     # Pre-index real NASA POWER climate by (region, year, month)
-    climate_lookup: Dict[Tuple[str, int, int], Tuple[float, float, float, float]] = {}
+    climate_lookup: dict[tuple[str, int, int], tuple[float, float, float, float]] = {}
     for _, r in power_df.iterrows():
         climate_lookup[(r["region"], int(r["year"]), int(r["month"]))] = (
             float(r["t2m"]), float(r["precip_mm"]), float(r["solar_mj"]), float(r["rh_pct"])
         )
 
-    def aggregate_climate_strictly_before(region: str, campaign: int, cutoff_month: int) -> Tuple[float, float, float, float]:
+    def aggregate_climate_strictly_before(region: str, campaign: int, cutoff_month: int) -> tuple[float, float, float, float]:
         # Agro-campaign runs Oct(campaign-1) .. month(cutoff_month - 1) strictly < forecast_date
         months_window = [(campaign - 1, m) for m in (10, 11, 12)] + [(campaign, m) for m in range(1, cutoff_month)]
         ts, ps, ss, rhs = [], [], [], []
         for y, m in months_window:
             vals = climate_lookup.get((region, y, m))
             if vals:
-                ts.append(vals[0]); ps.append(vals[1]); ss.append(vals[2]); rhs.append(vals[3])
+                ts.append(vals[0])
+                ps.append(vals[1])
+                ss.append(vals[2])
+                rhs.append(vals[3])
         if not ts:
             raise RuntimeError(f"Missing real NASA POWER months for {region} campaign={campaign} cutoff={cutoff_month}")
         return float(np.mean(ts)), float(np.sum(ps)), float(np.mean(ss)), float(np.mean(rhs))
 
-    rows: List[Dict] = []
-    parcel_history: Dict[str, List[float]] = {p["parcel_id"]: [] for p in parcels}
+    rows: list[dict] = []
+    parcel_history: dict[str, list[float]] = {p["parcel_id"]: [] for p in parcels}
 
     for camp_idx, campaign in enumerate(campaigns):
         # For 2025 (beyond 2024 FAOSTAT release), use neutral macro index 1.0 (driven by real 2025 climate)
@@ -341,7 +343,7 @@ def build_parcel_campaign_dataset(
             age_curve = 1.0 - 0.004 * abs(age_now - 22)
 
             # Full-season (Oct t-1 .. Oct t) REAL climate drives the ground-truth harvest outcome
-            t_full, p_full, sol_full, rh_full = aggregate_climate_strictly_before(p["region"], campaign, 11)
+            t_full, p_full, _sol_full, rh_full = aggregate_climate_strictly_before(p["region"], campaign, 11)
             irr_supply = {"DRIP": 340.0, "MIXED": 230.0, "SURFACE": 180.0, "RAINFED": 0.0}[p["irrigation_mode"]]
             water_avail = p_full * 0.78 + irr_supply * 0.85
             et_pot = 470.0 + (t_full - 16.0) * 22.0

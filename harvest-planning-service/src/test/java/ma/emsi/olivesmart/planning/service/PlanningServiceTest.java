@@ -98,7 +98,7 @@ class PlanningServiceTest {
         ForecastCompletedEvent fc = new ForecastCompletedEvent(
                 "fc-1", "COMPLETED", UUID.randomUUID(), parcelId, 2026, "s3://u",
                 4000.0, 3000.0, 5000.0, 0.9, List.of(), Map.of(),
-                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 100, null, "agronomist1", "t", Instant.now()
+                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 100L, null, "agronomist1", "t", Instant.now()
         );
         when(processedEventRepository.existsById("planning:forecast.completed:fc-1")).thenReturn(false);
         for (ScenarioType t : ScenarioType.values()) {

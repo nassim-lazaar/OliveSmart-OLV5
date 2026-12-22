@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 import threading
 from contextlib import asynccontextmanager
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import BackgroundTasks, FastAPI, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
@@ -27,7 +27,7 @@ INFERENCE_LATENCY = Histogram("olivesmart_ml_inference_seconds", "Yield forecast
 
 engine = YieldInferenceEngine()
 training_lock = threading.Lock()
-training_state: Dict[str, Any] = {"running": False, "last_status": "idle", "last_error": None}
+training_state: dict[str, Any] = {"running": False, "last_status": "idle", "last_error": None}
 
 
 def _record_metric(status: str, duration_s: float) -> None:
@@ -57,8 +57,8 @@ app = FastAPI(
 
 
 class PredictRequest(BaseModel):
-    features: Dict[str, float] = Field(default_factory=dict)
-    modelVersion: Optional[str] = None
+    features: dict[str, float] = Field(default_factory=dict)
+    modelVersion: str | None = None
 
 
 class TrainRequest(BaseModel):
@@ -121,7 +121,7 @@ def _run_training_bg(fast_mode: bool, allow_live_fetch: bool) -> None:
         engine.reload()
         training_state.update({"running": False, "last_status": "completed"})
     except Exception as exc:
-        logger.exception("Training pipeline failed: %s", exc)
+        logger.exception("Training pipeline failed")
         training_state.update({"running": False, "last_status": "failed", "last_error": str(exc)})
     finally:
         training_lock.release()

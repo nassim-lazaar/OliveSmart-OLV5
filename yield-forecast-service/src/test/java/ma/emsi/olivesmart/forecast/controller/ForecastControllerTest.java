@@ -35,7 +35,7 @@ class ForecastControllerTest {
                 UUID.randomUUID(), "olv5-morocco-realclimate-sim-v2.0", "catboost-v2", RequestStatus.PENDING, Instant.now());
         ForecastResponse res = new ForecastResponse(reqId, null, parcelId, 2026, date, UUID.randomUUID(),
                 "olv5-morocco-realclimate-sim-v2.0", "catboost-v2", RequestStatus.COMPLETED,
-                4000.0, 2800.0, 4800.0, 0.9, "s3://u", 100, "disc", null, Instant.now(), List.of());
+                4000.0, 2800.0, 4800.0, 0.9, "s3://u", 100L, "disc", null, Instant.now(), List.of());
 
         when(orchestrator.submitForecast(dto)).thenReturn(status);
         when(orchestrator.getForecast(reqId)).thenReturn(res);

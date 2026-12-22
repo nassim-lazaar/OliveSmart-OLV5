@@ -41,7 +41,7 @@ class AlertEventListenerTest {
         ForecastCompletedEvent fc = new ForecastCompletedEvent(
                 "j1", "COMPLETED", UUID.randomUUID(), parcelId, 2026, "s3://u",
                 4000.0, 2800.0, 4800.0, 0.9, List.of(), Map.of(),
-                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 50, null, "agronomist1", "t", Instant.now()
+                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 50L, null, "agronomist1", "t", Instant.now()
         );
         listener.onEvent(new Message(mapper.writeValueAsBytes(fc)), OliveEventConstants.RK_FORECAST_COMPLETED);
         verify(notificationService).recordAlertIdempotently(

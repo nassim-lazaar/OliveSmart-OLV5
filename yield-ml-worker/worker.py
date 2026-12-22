@@ -12,9 +12,8 @@ import json
 import logging
 import os
 import threading
-import time
-from datetime import datetime, timezone
-from typing import Any, Dict
+from datetime import UTC, datetime
+from typing import Any
 
 import pika
 
@@ -43,7 +42,7 @@ except ImportError:
     boto3 = None
 
 
-def _upload_to_minio(job_id: str, payload: Dict[str, Any]) -> str:
+def _upload_to_minio(job_id: str, payload: dict[str, Any]) -> str:
     uri = f"s3://{FORECAST_BUCKET}/{job_id}.json"
     minio_enabled = os.getenv("MINIO_ENABLED", "true").lower() in ("1", "true", "yes")
     if not minio_enabled or boto3 is None:
@@ -116,7 +115,7 @@ class ForecastRabbitWorker(threading.Thread):
                 logger.info("Connected to RabbitMQ %s:%d, listening on %s",
                             RABBITMQ_HOST, RABBITMQ_PORT, QUEUE_FORECAST_REQUESTED)
 
-                for method, properties, body in channel.consume(QUEUE_FORECAST_REQUESTED, inactivity_timeout=1.0):
+                for method, _properties, body in channel.consume(QUEUE_FORECAST_REQUESTED, inactivity_timeout=1.0):
                     if self._stop_event.is_set():
                         break
                     if method is None:
@@ -131,7 +130,7 @@ class ForecastRabbitWorker(threading.Thread):
 
     def _handle_message(self, channel, method, body: bytes) -> None:
         job_id = "unknown"
-        req: Dict[str, Any] = {}
+        req: dict[str, Any] = {}
         try:
             req = json.loads(body.decode("utf-8"))
             job_id = req.get("jobId", "unknown")
@@ -165,7 +164,7 @@ class ForecastRabbitWorker(threading.Thread):
                 "errorCode": None,
                 "requestedBy": req.get("requestedBy"),
                 "traceId": req.get("traceId"),
-                "createdAt": datetime.now(timezone.utc).isoformat(),
+                "createdAt": datetime.now(UTC).isoformat(),
             }
 
             channel.basic_publish(
@@ -180,7 +179,7 @@ class ForecastRabbitWorker(threading.Thread):
             logger.info("Completed forecast jobId=%s -> %.1f kg/ha [%.1f - %.1f]",
                         job_id, result["estimateKgHa"], result["lowerKgHa"], result["upperKgHa"])
         except Exception as exc:
-            logger.exception("Failed forecast jobId=%s: %s", job_id, exc)
+            logger.exception("Failed forecast jobId=%s", job_id)
             if req.get("requestId"):
                 failed_event = {
                     "jobId": job_id,
@@ -201,7 +200,7 @@ class ForecastRabbitWorker(threading.Thread):
                     "errorCode": str(exc)[:75],
                     "requestedBy": req.get("requestedBy"),
                     "traceId": req.get("traceId"),
-                    "createdAt": datetime.now(timezone.utc).isoformat(),
+                    "createdAt": datetime.now(UTC).isoformat(),
                 }
                 channel.basic_publish(
                     exchange=EXCHANGE,

@@ -23,8 +23,8 @@ import json
 import logging
 import os
 import time
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import UTC, datetime
+from typing import Any
 
 import joblib
 import numpy as np
@@ -168,7 +168,7 @@ class PyTorchMLPRegressor(BaseEstimator, RegressorMixin):
         self.y_mean_ = 0.0
         self.y_std_ = 1.0
         self.in_dim_ = 0
-        self.weights_: Optional[Dict[str, np.ndarray]] = None
+        self.weights_: dict[str, np.ndarray] | None = None
 
     def fit(self, X, y, X_val=None, y_val=None):
         import torch
@@ -199,7 +199,7 @@ class PyTorchMLPRegressor(BaseEstimator, RegressorMixin):
         if X_val is not None and y_val is not None:
             Xv = torch.from_numpy(self.scaler_.transform(np.asarray(X_val, dtype=np.float32)))
             yv = torch.from_numpy(
-                ((np.asarray(y_val, dtype=np.float32) - self.y_mean_) / self.y_std_)
+                (np.asarray(y_val, dtype=np.float32) - self.y_mean_) / self.y_std_
             ).unsqueeze(1)
         else:
             Xv, yv = None, None
@@ -253,7 +253,7 @@ def robust_relative_error_pct(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     return float(np.median(np.abs(y_true - y_pred) / denom) * 100.0)
 
 
-def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> Dict[str, float]:
+def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     return {
         "mae_kg_ha": round(float(mean_absolute_error(y_true, y_pred)), 2),
         "rmse_kg_ha": round(float(root_mean_squared_error(y_true, y_pred)), 2),
@@ -275,7 +275,7 @@ def _fit_quantile_and_conformal(
     y_cal: np.ndarray,
     point_model: Any,
     alpha: float = 0.10,
-) -> Tuple[Any, Any, float]:
+) -> tuple[Any, Any, float]:
     """Trains 5% and 95% quantile regressors + CQR calibration on chronological calibration split."""
     q_low = GradientBoostingRegressor(
         loss="quantile", alpha=alpha / 2, n_estimators=120, max_depth=4, random_state=RANDOM_SEED
@@ -300,7 +300,7 @@ def _fit_quantile_and_conformal(
 
 def _predict_interval(
     point_model, q_low, q_high, cqr_margin: float, X: pd.DataFrame
-) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     est = point_model.predict(X)
     low = np.minimum(est - 50.0, q_low.predict(X) - cqr_margin)
     high = np.maximum(est + 50.0, q_high.predict(X) + cqr_margin)
@@ -308,7 +308,7 @@ def _predict_interval(
     return est, low, high
 
 
-def _tune_xgboost(X_tr, y_tr, X_val, y_val, n_trials: int) -> Tuple[str, Any]:
+def _tune_xgboost(X_tr, y_tr, X_val, y_val, n_trials: int) -> tuple[str, Any]:
     """Returns (honest_model_name, fitted_model). Never spoofs sklearn GBR as XGBoost."""
     if xgb is None:
         logger.warning("xgboost not installed; training honestly labeled 'gradient_boosting_sklearn'")
@@ -317,15 +317,15 @@ def _tune_xgboost(X_tr, y_tr, X_val, y_val, n_trials: int) -> Tuple[str, Any]:
         ).fit(X_tr, y_tr)
         return "gradient_boosting_sklearn", model
 
-    best_params: Dict[str, Any] = dict(
-        n_estimators=280,
-        max_depth=5,
-        learning_rate=0.05,
-        subsample=0.85,
-        colsample_bytree=0.85,
-        reg_alpha=0.1,
-        reg_lambda=1.0,
-    )
+    best_params: dict[str, Any] = {
+        "n_estimators": 280,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+    }
     if optuna is not None and n_trials > 0:
         def objective(trial):
             params = {
@@ -357,7 +357,7 @@ def _tune_catboost(X_tr, y_tr, X_val, y_val, n_trials: int) -> Any:
     if CatBoostRegressor is None:
         return None
 
-    best_params: Dict[str, Any] = dict(iterations=320, depth=6, learning_rate=0.06, l2_leaf_reg=3.0)
+    best_params: dict[str, Any] = {"iterations": 320, "depth": 6, "learning_rate": 0.06, "l2_leaf_reg": 3.0}
     if optuna is not None and n_trials > 0:
         def objective(trial):
             params = {
@@ -381,18 +381,18 @@ def _tune_catboost(X_tr, y_tr, X_val, y_val, n_trials: int) -> Any:
     return model
 
 
-def _compute_bias_by_group(df_eval: pd.DataFrame, preds: np.ndarray, col: str) -> Dict[str, Dict[str, float]]:
+def _compute_bias_by_group(df_eval: pd.DataFrame, preds: np.ndarray, col: str) -> dict[str, dict[str, float]]:
     if col not in df_eval.columns:
         return {}
     tmp = df_eval[[col, "yield_kg_ha"]].copy()
     tmp["pred"] = preds
     tmp["err"] = tmp["pred"] - tmp["yield_kg_ha"]
-    out: Dict[str, Dict[str, float]] = {}
+    out: dict[str, dict[str, float]] = {}
     for grp, g in tmp.groupby(col):
         mean_true = max(1.0, float(g["yield_kg_ha"].mean()))
         bias_kg = float(g["err"].mean())
         out[str(grp)] = {
-            "count": int(len(g)),
+            "count": len(g),
             "mae_kg_ha": round(float(np.abs(g["err"]).mean()), 2),
             "bias_kg_ha": round(bias_kg, 2),
             "bias_pct": round((bias_kg / mean_true) * 100.0, 2),
@@ -400,7 +400,7 @@ def _compute_bias_by_group(df_eval: pd.DataFrame, preds: np.ndarray, col: str) -
     return out
 
 
-def _compute_global_importance(best_model: Any, X_eval: pd.DataFrame, y_eval: np.ndarray) -> Dict[str, float]:
+def _compute_global_importance(best_model: Any, X_eval: pd.DataFrame, y_eval: np.ndarray) -> dict[str, float]:
     try:
         if shap is not None and hasattr(best_model, "feature_importances_"):
             explainer = shap.TreeExplainer(best_model)
@@ -409,12 +409,12 @@ def _compute_global_importance(best_model: Any, X_eval: pd.DataFrame, y_eval: np
             mean_abs = np.mean(np.abs(sv), axis=0)
             return {
                 col: round(float(val), 2)
-                for col, val in sorted(zip(FEATURE_COLUMNS, mean_abs), key=lambda x: x[1], reverse=True)
+                for col, val in sorted(zip(FEATURE_COLUMNS, mean_abs, strict=False), key=lambda x: x[1], reverse=True)
             }
         if hasattr(best_model, "feature_importances_"):
             return {
                 col: round(float(val * 1000.0), 2)
-                for col, val in sorted(zip(FEATURE_COLUMNS, best_model.feature_importances_), key=lambda x: x[1], reverse=True)
+                for col, val in sorted(zip(FEATURE_COLUMNS, best_model.feature_importances_, strict=False), key=lambda x: x[1], reverse=True)
             }
         # Permutation MAE delta importance fallback for linear / neural models
         rng = np.random.default_rng(RANDOM_SEED)
@@ -430,7 +430,7 @@ def _compute_global_importance(best_model: Any, X_eval: pd.DataFrame, y_eval: np
         return {}
 
 
-def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = True) -> Dict[str, Any]:
+def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = True) -> dict[str, Any]:
     """Runs the complete OLV-5 scientific comparison and saves the best calibrated model bundle."""
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     df = build_parcel_campaign_dataset(allow_live_fetch=allow_live_fetch)
@@ -450,9 +450,9 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
     X_test, y_test = test_df[FEATURE_COLUMNS], test_df["yield_kg_ha"].to_numpy()
 
     n_trials = 3 if fast_mode else 12
-    comparison: Dict[str, Dict[str, Any]] = {}
-    models_map: Dict[str, Any] = {}
-    skipped_models: Dict[str, str] = {}
+    comparison: dict[str, dict[str, Any]] = {}
+    models_map: dict[str, Any] = {}
+    skipped_models: dict[str, str] = {}
 
     def benchmark(name: str, builder):
         t0 = time.perf_counter()
@@ -534,7 +534,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
     comparison[best_name]["avg_interval_width_kg_ha"] = round(avg_width, 2)
 
     # Inter-region spatial generalization test
-    inter_region_metrics: Dict[str, Any] = {}
+    inter_region_metrics: dict[str, Any] = {}
     if not df_region_test.empty:
         X_reg = df_region_test[FEATURE_COLUMNS]
         y_reg = df_region_test["yield_kg_ha"].to_numpy()
@@ -546,7 +546,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         }
 
     # Horizon comparison: 6 months vs 3 months vs 1 month before harvest
-    horizon_results: Dict[str, Dict[str, float]] = {}
+    horizon_results: dict[str, dict[str, float]] = {}
     for h in (6, 3, 1):
         sub = test_df[test_df["months_before_harvest"] == float(h)]
         if not sub.empty:
@@ -566,7 +566,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         "full_standard": FEATURE_COLUMNS,
         "full_plus_drone": FEATURE_COLUMNS + [c for c in DRONE_FEATURES if c in df.columns],
     }
-    ablation_results: Dict[str, Dict[str, float]] = {}
+    ablation_results: dict[str, dict[str, float]] = {}
     for abl_name, cols in ablation_groups.items():
         abl_model = RandomForestRegressor(n_estimators=100, max_depth=10, random_state=RANDOM_SEED, n_jobs=2)
         abl_model.fit(train_df[cols], y_train)
@@ -605,7 +605,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         gate_failures.append(f"Coverage {coverage:.3f} < {MIN_ALLOWED_COVERAGE}")
 
     report = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "dataset_version": DATASET_VERSION,
         "synthetic_parcel_disaggregation": SYNTHETIC_PARCEL_DISAGGREGATION,
         "data_provenance": {
@@ -613,7 +613,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
             "macro_yield": "FAOSTAT QCL Morocco Olives (real, 1961-2024)",
             "parcel_disaggregation": "Synthetic simulation anchored to real climate and FAOSTAT scale (not field ground truth)",
         },
-        "dataset_rows": int(len(df)),
+        "dataset_rows": len(df),
         "campaigns": sorted(int(c) for c in df["campaign"].unique()),
         "mean_yield_kg_ha": round(float(df["yield_kg_ha"].mean()), 2),
         "random_seed": RANDOM_SEED,
