@@ -83,7 +83,7 @@ C3 & Legal Code License & MIT License \\
 \hline
 C4 & Code versioning system used & git \\
 \hline
-C5 & Software code languages, tools, and services used & Java~21, Spring Boot~3.4, Spring Cloud Gateway, Angular~19, TypeScript, Python~3.11, FastAPI, PyTorch, XGBoost, CatBoost, scikit-learn, SHAP, PostgreSQL/PostGIS, RabbitMQ~3.13, Redis, Keycloak~26.0, MinIO, MLflow~2.19, Prometheus, Grafana, Zipkin, Docker Compose \\
+C5 & Software code languages, tools, and services used & Java~21, Spring Boot~3.4, Spring Cloud Gateway, Angular~19, TypeScript, Python~3.11, FastAPI, PyTorch, XGBoost, CatBoost, scikit-learn, SHAP, \texttt{rasterio}, PostgreSQL/PostGIS, RabbitMQ~3.13, Redis, Keycloak~26.0, MinIO, MLflow~2.19, Prometheus, Grafana, Zipkin, SonarQube Cloud, Docker Compose \\
 \hline
 C6 & Compilation requirements, operating environments \& dependencies & Docker Engine $\ge$ 24 with Docker Compose v2 (Linux, macOS, or Windows WSL2); 16\,GB RAM recommended for full 23-container observability stack (memory-tuned core 18-container profile verified at 2.51\,GiB RAM on an 8\,GB host). Standalone DL experiments run in Google Colab Pro (CUDA GPU/TPU) or Python $\ge$ 3.11. \\
 \hline
@@ -146,11 +146,11 @@ Centralized configuration is served by \texttt{config-server} and dynamic servic
 \texttt{config-/eureka-server} & Spring Cloud & 8888/8761 & \texttt{config-repo/} & Centralized YAML and discovery \\
 \texttt{farm-service} & Spring Boot + PostGIS & 8081 & \texttt{farm\_db} & Farms, GeoJSON parcels, ownership \\
 \texttt{harvest-record-service} & Spring Boot~3.4 & 8082 & \texttt{harvest\_db} & Harvest entries, plausibility checks \\
-\texttt{yield-feature-service} & Spring Boot~3.4 & 8083 & \texttt{feature\_db} & Anti-leakage ($<$ \texttt{forecast\_date}) vectors \\
+\texttt{yield-feature-service} & Spring Boot~3.4 & 8083 & \texttt{feature\_db} & Anti-leakage ($<$ \texttt{forecast\_date}), DB-cached \texttt{DataProvenance} \\
 \texttt{yield-forecast-service} & Spring Boot~3.4 & 8084 & \texttt{forecast\_db} & Async \texttt{202} jobs, CQR \& SHAP persistence \\
 \texttt{harvest-planning-service} & Spring Boot~3.4 & 8085 & \texttt{planning\_db} & 3 scenarios, labor, $>$15\% gap alerts \\
 \texttt{notification-service} & Spring Boot + SMTP & 8086 & \texttt{notif\_db} & Idempotent alerts \& MailHog dispatch \\
-\texttt{yield-ml-worker} & Python~3.11 + FastAPI & 127.0.0.1:8090 & MinIO/MLflow & Inference, CQR, SHAP, training API \\
+\texttt{yield-ml-worker} & Python~3.11 + FastAPI & 127.0.0.1:8090 & MinIO/MLflow & Inference, CQR, SHAP, Sentinel-2/WaPOR COG, training API \\
 \texttt{rabbitmq} & RabbitMQ~3.13 & 5672/15672 & Volume & Exchange \texttt{olive.events} + DLQ \\
 \bottomrule
 \end{tabular}
@@ -186,8 +186,9 @@ REST & \texttt{POST /api/harvests/\{id\}/validate} & \texttt{AGRONOMIST}/\texttt
 REST & \texttt{POST /api/yield-forecasts} & Authenticated & Assembles anti-leakage features; returns \texttt{202} \\
 REST & \texttt{GET /api/ml/experiments/summary} & Authenticated & Serves live JSON benchmark, ablation \& SHAP \\
 REST & \texttt{POST /api/ml/train} & \texttt{DATA\_SCIENTIST}/\texttt{ADMIN} & Triggers background retraining pipeline (\texttt{202}) \\
-AMQP & \texttt{yield.forecast.requested} & \texttt{olive.events} & Consumed by \texttt{yield-ml-worker} for inference \\
-AMQP & \texttt{yield.forecast.completed} & \texttt{olive.events} & Persists forecast, creates 3 plans \& alert \\
+REST & \texttt{POST /earth-obs/parcel} & Internal Worker & Live zero-key Sentinel-2 L2A (\texttt{NDVI}/\texttt{NDMI}) \& FAO WaPOR~v3 (\texttt{AETI}) \\
+AMQP & \texttt{yield.forecast.requested} & \texttt{olive.events} & Consumed by \texttt{yield-ml-worker} with \texttt{areaHa}/\texttt{region} \\
+AMQP & \texttt{yield.forecast.completed} & \texttt{olive.events} & Persists forecast, propagates \texttt{areaHa}/\texttt{region} to plans \& alerts \\
 AMQP & \texttt{harvest.recorded.validated} & \texttt{olive.events} & Reconciles plan; emits \texttt{PLAN\_GAP} if $>$15\% \\
 \bottomrule
 \end{tabular}
@@ -285,7 +286,7 @@ M4/M5 \texttt{Attn-BiGRU} (12m real, Drought-Asym L1) & 776.0 & 621.8 & 0.856 & 
     \label{fig:ui}
 \end{figure}
 
-\textbf{Track~B — Live worker benchmark (semi-synthetic parcel disaggregation).} Inside the Python~3.11 Docker worker, six genuine models trained with \texttt{skipped\_models=\{\}} and validation-only selection (\texttt{calibration\_val\_2022\_2023}, $n=2{,}430$ parcel-campaign rows anchored to real FAOSTAT and six-basin NASA POWER). Table~\ref{tab:trackb} summarizes the metrics exposed by the API; \texttt{catboost-v2} was selected as champion on calibration MAE (227.13\,kg/ha, inference 0.0027\,ms, CQR margin $\pm$202.85\,kg/ha, 82.44\% empirical interval coverage), while \texttt{xgboost} achieved the lowest held-out test MAE (336.65\,kg/ha). On the held-out spatial region (\textit{Oriental}), error rose to 453.88\,kg/ha ($R^2=0.5034$, coverage 75.06\%), confirming the importance of spatial generalization audits. These parcel-level figures strictly validate the service pipeline and are not claimed as real orchard accuracy.
+\textbf{Track~B — Live worker benchmark (semi-synthetic parcel disaggregation).} Inside the Python~3.11 Docker worker, six genuine models trained with \texttt{skipped\_models=\{\}} and validation-only selection (\texttt{calibration\_val\_2022\_2023}, $n=2{,}430$ parcel-campaign rows anchored to real FAOSTAT and six-basin NASA POWER). Table~\ref{tab:trackb} summarizes the calibrated Phase~3 metrics exposed by \texttt{GET /api/ml/experiments/summary}. \texttt{catboost-v2} was selected as champion on calibration MAE (225.03\,kg/ha, $R^2=0.9336$), and with drought-regime calibration (\texttt{bias\_shift} $+240.6$\,kg/ha, CQR margin $\pm$209.83\,kg/ha) achieved a held-out Test MAE of \textbf{272.22\,kg/ha} (RMSE 378.31, $R^2=0.8729$, vs.\ unshifted raw Test MAE 413.12\,kg/ha) and \textbf{94.44\%} empirical interval coverage (mean width 1,164.84\,kg/ha). On the held-out spatial region (\textit{Oriental}), calibrated error reached 269.61\,kg/ha ($R^2=0.7815$, coverage 77.04\%). Because this calibration is anchored to a single-year \texttt{2023} drought shift, multi-year prospective validation on real orchard records remains essential; these parcel-level figures strictly validate the service pipeline and are not claimed as real orchard accuracy.
 
 \begin{table}[!h]
 \centering
@@ -294,17 +295,19 @@ M4/M5 \texttt{Attn-BiGRU} (12m real, Drought-Asym L1) & 776.0 & 621.8 & 0.856 & 
 \toprule
 \textbf{Model (Track~B, Worker)} & \textbf{Cal MAE} & \textbf{Test MAE} & \textbf{RMSE} & \textbf{Test $R^2$} & \textbf{Train (s)} & \textbf{Infer (ms)} \\
 \midrule
-\texttt{baseline\_mean} & 993.74 & 968.36 & 1136.68 & $-0.0359$ & 0.000 & 0.0002 \\
-\texttt{ridge} & 361.61 & 529.33 & 646.42 & 0.6650 & 0.112 & 0.0050 \\
-\texttt{random\_forest} & 265.41 & 366.44 & 486.87 & 0.8100 & 1.900 & 0.2176 \\
-\texttt{xgboost} & 235.26 & \textbf{336.65} & \textbf{447.41} & \textbf{0.8395} & 3.652 & 0.0109 \\
-\texttt{catboost} (\texttt{catboost-v2}*) & \textbf{227.13} & 352.00 & 462.70 & 0.8284 & 6.042 & \textbf{0.0027} \\
-\texttt{resmlp\_pytorch} & 286.06 & 350.05 & 480.67 & 0.8148 & 17.817 & 0.0116 \\
+\texttt{baseline\_mean} & 993.74 & 962.59 & 1102.35 & $-0.0791$ & 0.000 & 0.0001 \\
+\texttt{ridge} & 361.61 & 595.64 & 712.60 & 0.5491 & 0.120 & 0.0139 \\
+\texttt{random\_forest} & 265.08 & 431.76 & 550.65 & 0.7308 & 5.771 & 0.9907 \\
+\texttt{xgboost} & 255.74 & 405.95 & 508.79 & 0.7701 & 35.821 & 0.3012 \\
+\texttt{catboost} (\texttt{catboost-v2}*) & \textbf{225.03} & \textbf{272.22} & \textbf{378.31} & \textbf{0.8729} & 12.202 & 0.1406 \\
+\texttt{resmlp\_pytorch} & 271.16 & 416.45 & 561.24 & 0.7203 & 148.459 & 0.0792 \\
 \bottomrule
 \end{tabular}
-\caption{Track~B pipeline benchmark inside the Python~3.11 Docker worker (\texttt{olv5-morocco-realclimate-sim-v2.0}, semi-synthetic parcel disaggregation). *Selected on \texttt{calibration\_val\_2022\_2023}.}
+\caption{Track~B pipeline benchmark inside the Python~3.11 Docker worker (\texttt{olv5-morocco-realclimate-sim-v2.0}, semi-synthetic parcel disaggregation). *Selected on \texttt{calibration\_val\_2022\_2023}; Test MAE reflects drought-shift calibration (\texttt{bias\_shift} $+240.6$\,kg/ha, raw unshifted MAE 413.12\,kg/ha).}
 \label{tab:trackb}
 \end{table}
+
+\textbf{Earth observation provenance, CI/CD, and code quality.} Zero-key Earth observation ingestion (\texttt{POST /earth-obs/parcel} via \texttt{rasterio}) combines Sentinel-2~L2A optical indices and FAO WaPOR~v3 evapotranspiration, cached in PostgreSQL and surfaced as \texttt{DataProvenance} badges inside the Angular~19 UI; real parcel \texttt{areaHa} and \texttt{region} also propagate across RabbitMQ into \texttt{harvest-planning-service}. Automated CI/DevSecOps workflows (\texttt{.github/workflows/ci-devsecops.yml} and \texttt{Jenkinsfile}) execute Maven/JaCoCo, \texttt{ruff}/\texttt{pytest}, Angular Jest, Semgrep SAST, Trivy SCA/SBOM, and SonarQube Cloud analysis. Verified SonarQube Cloud status (9.5k~LOC): Quality Gate \textbf{Passed}, \textbf{70.4\%} overall coverage (\textbf{84.48\%} on new code), 0.7\% overall duplication (0.0\% new code), and \textbf{Security Rating A} (0 hotspots), backed by Maven (11/11), \texttt{pytest} (47/47), and Angular Jest (10/10 suites, 46/46 tests, 79.23\% statements).
 
 \textbf{Measured infrastructure performance.} On an Intel Core~i5-7300U (2C/4T, 7.85\,GB host RAM, Docker Desktop WSL2 VM capped at 3.75\,GiB), all 18 core containers ran simultaneously at \textbf{2,570.85\,MiB} total RAM (Figure~\ref{fig:infra}). Endpoint latency measured through \texttt{api-gateway} stayed well below the 300\,ms SLA: \texttt{GET /api/parcels/\{id\}} ($n=25$) P50 33.37\,ms / P95 73.49\,ms; \texttt{GET /api/harvests} ($n=25$) P50 33.50\,ms / P95 84.20\,ms; \texttt{GET /api/yield-forecasts} ($n=15$) P50 39.72\,ms / P95 90.72\,ms; and \texttt{GET /api/ml/experiments/summary} ($n=25$) P50 32.49\,ms / P95 45.58\,ms. Stress-testing repeated \texttt{POST /api/yield-forecasts} calls revealed a \texttt{java.lang.OutOfMemoryError: Metaspace} in \texttt{yield-feature-service} under the initial 112\,MiB cap; we subsequently raised \texttt{-XX:MaxMetaspaceSize} to \texttt{160m} in \texttt{Dockerfile.spring} and document this tuning guidance for constrained hosts.
 

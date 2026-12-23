@@ -28,12 +28,8 @@ Developed at **EMSI Marrakech** (5e année IIR / 2DSI, Sujet 2.3), it decouples 
   - [Installation](#installation)
   - [Running with Docker Compose](#running-with-docker-compose)
   - [Access Points & Demo Accounts](#access-points--demo-accounts)
-- [Scientific Evaluation & Deep Learning (M1–M8)](#scientific-evaluation--deep-learning-m1m8)
-- [Code Quality, Testing & Performance](#code-quality-testing--performance)
-- [Project Structure](#project-structure)
-- [Screenshots](#screenshots)
-- [Contributing](#contributing)
-- [Team & Supervisors](#team--supervisors)
+- [CI/CD, DevSecOps & Code Quality](#cicd-devsecops--code-quality)
+- [Scientific Evaluation & Track Summary](#scientific-evaluation--track-summary)
 - [License](#license)
 
 ---
@@ -105,10 +101,11 @@ Zero ML training runs inside the JVM. **Spring Cloud Gateway** enforces Keycloak
 
 ## Swagger & API Documentation
 
-All external HTTP calls enter through **API Gateway (`http://localhost:8080`)** with a Keycloak Bearer JWT. The Python ML worker also exposes interactive **OpenAPI / Swagger UI** directly for inspection and testing:
+All external HTTP calls enter through **API Gateway (`http://localhost:8080`)** with a Keycloak Bearer JWT. The Python ML worker and all six Spring Boot domain services (`springdoc-openapi-starter-webmvc-ui:2.8.5`) expose interactive **OpenAPI / Swagger UI**:
 
 - **ML Worker Swagger UI:** `http://localhost:8090/docs`
 - **ML Worker ReDoc / OpenAPI Spec:** `http://localhost:8090/redoc` · `http://localhost:8090/openapi.json`
+- **Domain Services Swagger UI:** `http://localhost:<port>/swagger-ui.html` (`8081` `farm-service`, `8082` `harvest-record-service`, `8083` `yield-feature-service`, `8084` `yield-forecast-service`, `8085` `harvest-planning-service`, `8086` `notification-service`)
 - **API Gateway Base URL:** `http://localhost:8080/api`
 
 ### Core REST Endpoints
@@ -149,5 +146,76 @@ All external HTTP calls enter through **API Gateway (`http://localhost:8080`)** 
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/nassim-lazaar/OliveSmart-OLV5.git](https://github.com/nassim-lazaar/OliveSmart-OLV5.git)
+   git clone https://github.com/nassim-lazaar/OliveSmart-OLV5.git
    cd OliveSmart-OLV5
+   ```
+
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+
+### Running with Docker Compose
+
+```bash
+# Build and start the stack
+docker compose up --build -d
+
+# Follow service logs
+docker compose logs -f api-gateway yield-forecast-service yield-ml-worker
+```
+
+On 8 GB hosts, use staged startup with `COMPOSE_PARALLEL_LIMIT=2` (core 18 containers measured at **2.51 GiB RAM**).
+
+### Access Points & Demo Accounts
+
+| Service | URL |
+|---|---|
+| Angular 19 Dashboard | `http://localhost:3000` |
+| API Gateway | `http://localhost:8080/api` |
+| Keycloak Admin / OIDC | `http://localhost:8180` (realm `OliveSmart`) |
+| RabbitMQ Management | `http://localhost:15672` |
+| MLflow Registry | `http://localhost:5000` |
+| Prometheus / Grafana / Zipkin | `http://localhost:9090` · `http://localhost:3001` · `http://localhost:9411` |
+| ML Worker Swagger UI | `http://localhost:8090/docs` |
+
+Seeded demo roles: `admin`, `data_scientist`, `agronomist1`, `farmer1` (parcel-scoped `parcel_ids` claims). Run the end-to-end verifier after startup:
+
+```powershell
+.\scripts\e2e_demo.ps1
+```
+
+---
+
+## CI/CD, DevSecOps & Code Quality
+
+Automated pipelines in [`.github/workflows/ci-devsecops.yml`](.github/workflows/ci-devsecops.yml) (triggered on `push`/`pull_request` to `main`/`develop`, `v*` tags, and `workflow_dispatch`) and [`Jenkinsfile`](Jenkinsfile) run:
+
+- **Java Backend:** Maven `./mvnw -B verify` with **JaCoCo** XML coverage reports
+- **Python ML Worker:** `ruff check .` and `pytest` with coverage (`yield-ml-worker/coverage.xml`)
+- **Angular 19 Frontend:** `npm run test:ci` (**Jest** + LCOV coverage) and production build
+- **DevSecOps SAST/SCA:** **Semgrep** (`p/java`, `p/python`, `p/typescript`, `p/owasp-top-ten`) and **Trivy** vulnerability scan + CycloneDX SBOM (`sbom-olivesmart-olv5.cdx.json`)
+- **Quality Gate:** **SonarQube Cloud** analysis + GHCR Docker image publishing on tags / manual dispatch
+
+| Metric | Verified Value |
+|---|---|
+| SonarQube Quality Gate | **Passed** (`9.5k` LOC) |
+| Coverage | **70.4% Overall** · **84.48% New Code** (`>= 80%` required) |
+| Duplications | **0.7% Overall** · **0.0% New Code** |
+| Security Review Rating | **A** (`0` Security Hotspots) |
+| Verified Test Suites | Maven `11/11` · Pytest `47/47` · Angular Jest `10/10` (`46/46` tests, `79.23%` statements) |
+
+---
+
+## Scientific Evaluation & Track Summary
+
+- **Track A (Real Data — FAOSTAT + 6-basin NASA POWER):** 8 manipulations (M1–M8) reducing Morocco 2023–2024 drought MAE by 47% vs. Ridge (`Attn-BiGRU` Drought-Asymmetric L1: `408.3 kg/ha`) with 100% local drought coverage via 90% `True_CQR`.
+- **Track B (Live Worker Pipeline — `catboost-v2`):** Semi-synthetic parcel disaggregation (`n=2,430` rows) calibrated for drought regime shift (`bias_shift` `+240.6 kg/ha`, CQR margin `±209.83 kg/ha`): Test MAE **`272.22 kg/ha`**, RMSE **`378.31`**, R² **`0.8729`**, coverage **`94.44%`**, Oriental MAE **`269.61 kg/ha`**.
+
+![Track A drought regime and CQR evaluation](softwarex/figures/fig3_ml_drought_conformal.png)
+
+---
+
+## License
+
+Released under the **MIT License** — see [`Licence.txt`](Licence.txt).
