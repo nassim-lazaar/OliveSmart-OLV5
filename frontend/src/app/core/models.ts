@@ -71,6 +71,8 @@ export interface Harvest {
   rejectionReason: string | null;
 }
 
+export type DataProvenance = 'LIVE' | 'FALLBACK' | 'PROXY';
+
 export interface ShapItem {
   featureName: string;
   shapValue: number;
@@ -96,6 +98,7 @@ export interface Forecast {
   errorCode: string | null;
   createdAt: string;
   explanations: ShapItem[];
+  sourceProvenance?: Record<string, DataProvenance>;
 }
 
 export interface ForecastAcceptedResponse {

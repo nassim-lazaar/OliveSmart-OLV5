@@ -47,6 +47,9 @@ public class ForecastRequest {
     @Column(name = "error_code", length = 80)
     private String errorCode;
 
+    @Column(name = "source_provenance_json", length = 400)
+    private String sourceProvenanceJson;
+
     protected ForecastRequest() {
     }
 
@@ -78,4 +81,6 @@ public class ForecastRequest {
     public Instant getCreatedAt() { return createdAt; }
     public String getErrorCode() { return errorCode; }
     public void setErrorCode(String errorCode) { this.errorCode = errorCode; }
+    public String getSourceProvenanceJson() { return sourceProvenanceJson; }
+    public void setSourceProvenanceJson(String sourceProvenanceJson) { this.sourceProvenanceJson = sourceProvenanceJson; }
 }

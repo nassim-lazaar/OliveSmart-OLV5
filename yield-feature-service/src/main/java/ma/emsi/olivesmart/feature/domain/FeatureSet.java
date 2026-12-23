@@ -54,7 +54,11 @@ public class FeatureSet {
     }
 
     public void addValue(String name, double value, DataSource source) {
-        this.values.add(new FeatureValue(null, this, name, value, source));
+        addValue(name, value, source, DataProvenance.PROXY);
+    }
+
+    public void addValue(String name, double value, DataSource source, DataProvenance provenance) {
+        this.values.add(new FeatureValue(null, this, name, value, source, provenance));
     }
 
     public UUID getId() { return id; }

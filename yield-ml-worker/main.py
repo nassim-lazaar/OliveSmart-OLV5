@@ -15,6 +15,7 @@ from fastapi import BackgroundTasks, FastAPI, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import BaseModel, Field
 
+from earth_obs import fetch_parcel_earth_obs
 from inference import YieldInferenceEngine
 from train_pipeline import run_experiments_and_train
 from worker import ForecastRabbitWorker
@@ -66,6 +67,14 @@ class TrainRequest(BaseModel):
     allow_live_fetch: bool = True
 
 
+class EarthObsRequest(BaseModel):
+    lat: float = Field(..., ge=-90.0, le=90.0)
+    lon: float = Field(..., ge=-180.0, le=180.0)
+    start_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    end_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    bbox: list[float] | None = Field(default=None, min_length=4, max_length=4)
+
+
 @app.get("/health")
 def health():
     return {
@@ -110,6 +119,17 @@ def predict(req: PredictRequest):
     _record_metric("success", result["durationMs"] / 1000.0)
     result["disclaimer"] = "Prévision statistique avec intervalle de prédiction — sans garantie de rendement."
     return result
+
+
+@app.post("/earth-obs/parcel")
+def earth_obs_parcel(req: EarthObsRequest):
+    return fetch_parcel_earth_obs(
+        lat=req.lat,
+        lon=req.lon,
+        start_date=req.start_date,
+        end_date=req.end_date,
+        bbox=req.bbox,
+    )
 
 
 def _run_training_bg(fast_mode: bool, allow_live_fetch: bool) -> None:

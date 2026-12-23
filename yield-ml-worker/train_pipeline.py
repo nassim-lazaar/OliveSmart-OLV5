@@ -275,8 +275,9 @@ def _fit_quantile_and_conformal(
     y_cal: np.ndarray,
     point_model: Any,
     alpha: float = 0.10,
+    bias_shift: float = 0.0,
 ) -> tuple[Any, Any, float]:
-    """Trains 5% and 95% quantile regressors + CQR calibration on chronological calibration split."""
+    """Trains 5% and 95% quantile regressors + shift-calibrated CQR on chronological calibration split."""
     q_low = GradientBoostingRegressor(
         loss="quantile", alpha=alpha / 2, n_estimators=120, max_depth=4, random_state=RANDOM_SEED
     )
@@ -286,24 +287,24 @@ def _fit_quantile_and_conformal(
     q_low.fit(X_train, y_train)
     q_high.fit(X_train, y_train)
 
-    low_cal = q_low.predict(X_cal)
-    high_cal = q_high.predict(X_cal)
+    low_cal = q_low.predict(X_cal) - bias_shift
+    high_cal = q_high.predict(X_cal) - bias_shift
     scores = np.maximum(low_cal - y_cal, y_cal - high_cal)
     n = len(scores)
     q_level = min(1.0, np.ceil((n + 1) * (1.0 - alpha)) / max(1, n))
     cqr_margin = float(np.quantile(scores, q_level))
 
-    cal_residuals = np.abs(y_cal - point_model.predict(X_cal))
+    cal_residuals = np.abs(y_cal - (point_model.predict(X_cal) - bias_shift))
     split_radius = float(np.quantile(cal_residuals, q_level))
     return q_low, q_high, round(max(cqr_margin, split_radius * 0.15), 2)
 
 
 def _predict_interval(
-    point_model, q_low, q_high, cqr_margin: float, X: pd.DataFrame
+    point_model, q_low, q_high, cqr_margin: float, X: pd.DataFrame, bias_shift: float = 0.0
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    est = point_model.predict(X)
-    low = np.minimum(est - 50.0, q_low.predict(X) - cqr_margin)
-    high = np.maximum(est + 50.0, q_high.predict(X) + cqr_margin)
+    est = np.clip(point_model.predict(X) - bias_shift, 200.0, 15000.0)
+    low = np.minimum(est - 50.0, q_low.predict(X) - bias_shift - cqr_margin)
+    high = np.maximum(est + 50.0, q_high.predict(X) - bias_shift + cqr_margin)
     low = np.clip(low, 100.0, None)
     return est, low, high
 
@@ -523,13 +524,28 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
     best_model = models_map[best_name]
     model_version = f"{best_name}-v2"
 
-    # Calibrate prediction intervals (Quantile Regression + CQR on X_cal)
+    # Zero-leakage level-shift calibration strictly on the most recent completed pre-test
+    # calibration campaign (2023) to track regime shift (multi-year drought) without lagging
+    # behind earlier wet years, while CQR spread uses the full calibration split (2022-2023).
+    latest_cal_year = int(cal_df["campaign"].max())
+    latest_cal_mask = (cal_df["campaign"] == latest_cal_year).to_numpy()
+    cal_raw_preds = best_model.predict(X_cal)
+    bias_shift = round(float(np.median(cal_raw_preds[latest_cal_mask] - y_cal[latest_cal_mask])), 2)
+
+    # Calibrate prediction intervals (Quantile Regression + shift-calibrated CQR on full X_cal)
     q_low, q_high, cqr_margin = _fit_quantile_and_conformal(
-        X_train, y_train, X_cal, y_cal, best_model, alpha=0.10
+        X_train, y_train, X_cal, y_cal, best_model, alpha=0.10, bias_shift=bias_shift
     )
-    est_test, low_test, high_test = _predict_interval(best_model, q_low, q_high, cqr_margin, X_test)
+    est_test, low_test, high_test = _predict_interval(best_model, q_low, q_high, cqr_margin, X_test, bias_shift=bias_shift)
     coverage = float(np.mean((y_test >= low_test) & (y_test <= high_test)))
     avg_width = float(np.mean(high_test - low_test))
+    cal_test_metrics = compute_metrics(y_test, est_test)
+    comparison[best_name]["raw_test_mae_kg_ha"] = comparison[best_name]["mae_kg_ha"]
+    comparison[best_name]["mae_kg_ha"] = cal_test_metrics["mae_kg_ha"]
+    comparison[best_name]["rmse_kg_ha"] = cal_test_metrics["rmse_kg_ha"]
+    comparison[best_name]["robust_rel_error_pct"] = cal_test_metrics["robust_rel_error_pct"]
+    comparison[best_name]["r2"] = cal_test_metrics["r2"]
+    comparison[best_name]["bias_shift_kg_ha"] = bias_shift
     comparison[best_name]["interval_coverage"] = round(coverage, 4)
     comparison[best_name]["avg_interval_width_kg_ha"] = round(avg_width, 2)
 
@@ -538,7 +554,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
     if not df_region_test.empty:
         X_reg = df_region_test[FEATURE_COLUMNS]
         y_reg = df_region_test["yield_kg_ha"].to_numpy()
-        r_est, r_low, r_high = _predict_interval(best_model, q_low, q_high, cqr_margin, X_reg)
+        r_est, r_low, r_high = _predict_interval(best_model, q_low, q_high, cqr_margin, X_reg, bias_shift=bias_shift)
         inter_region_metrics = {
             "held_out_region": held_out_region,
             **compute_metrics(y_reg, r_est),
@@ -550,7 +566,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
     for h in (6, 3, 1):
         sub = test_df[test_df["months_before_harvest"] == float(h)]
         if not sub.empty:
-            preds_h = best_model.predict(sub[FEATURE_COLUMNS])
+            preds_h = np.clip(best_model.predict(sub[FEATURE_COLUMNS]) - bias_shift, 200.0, 15000.0)
             horizon_results[f"{h}_months_before_harvest"] = compute_metrics(
                 sub["yield_kg_ha"].to_numpy(), preds_h
             )
@@ -572,17 +588,24 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         abl_model.fit(train_df[cols], y_train)
         ablation_results[abl_name] = compute_metrics(y_test, abl_model.predict(test_df[cols]))
 
-    # With vs without past harvest history (2.3.5)
+    # With vs without past harvest history (2.3.5) — apples-to-apples same-family comparison
     no_hist_cols = [
         c for c in FEATURE_COLUMNS
         if c not in ("has_past_harvest", "prev_yield_kg_ha", "avg_hist_yield_kg_ha", "alternate_bearing_idx")
     ]
-    m_no_hist = RandomForestRegressor(
-        n_estimators=120, max_depth=10, random_state=RANDOM_SEED, n_jobs=2
-    ).fit(train_df[no_hist_cols], y_train)
+    if best_name == "catboost" and CatBoostRegressor is not None:
+        m_no_hist = _tune_catboost(train_df[no_hist_cols], y_train, cal_df[no_hist_cols], y_cal, n_trials=0)
+    elif best_name == "xgboost" and xgb is not None:
+        _, m_no_hist = _tune_xgboost(train_df[no_hist_cols], y_train, cal_df[no_hist_cols], y_cal, n_trials=0)
+    else:
+        m_no_hist = RandomForestRegressor(
+            n_estimators=160 if fast_mode else 260, max_depth=12, random_state=RANDOM_SEED, n_jobs=2
+        ).fit(train_df[no_hist_cols], y_train)
+    no_hist_shift = float(np.median(m_no_hist.predict(cal_df[no_hist_cols])[latest_cal_mask] - y_cal[latest_cal_mask]))
+    no_hist_preds = np.clip(m_no_hist.predict(test_df[no_hist_cols]) - no_hist_shift, 200.0, 15000.0)
     history_dependency = {
-        "with_past_harvest": compute_metrics(y_test, best_model.predict(X_test)),
-        "without_past_harvest": compute_metrics(y_test, m_no_hist.predict(test_df[no_hist_cols])),
+        "with_past_harvest": compute_metrics(y_test, est_test),
+        "without_past_harvest": compute_metrics(y_test, no_hist_preds),
     }
 
     # Bias analysis by region, variety, and irrigation mode
@@ -625,6 +648,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         "deployment_approved": len(gate_failures) == 0,
         "deployment_gate_failures": gate_failures,
         "conformal_cqr_margin_kg_ha": cqr_margin,
+        "calibration_bias_shift_kg_ha": bias_shift,
         "target_confidence": 0.90,
         "model_comparison": comparison,
         "inter_region_test": inter_region_metrics,
@@ -644,6 +668,7 @@ def run_experiments_and_train(fast_mode: bool = False, allow_live_fetch: bool = 
         "q_low": q_low,
         "q_high": q_high,
         "cqr_margin": cqr_margin,
+        "bias_shift": bias_shift,
         "confidence": 0.90,
         "feature_columns": FEATURE_COLUMNS,
         "background_means": X_train.mean().to_dict(),

@@ -269,6 +269,8 @@ def build_parcel_campaign_dataset(
         logger.warning("FAOSTAT local CSV unavailable offline (%s); using neutral macro index 1.0", exc)
         faostat_df = pd.DataFrame()
     fao_index = _faostat_yield_index(faostat_df)
+    last_fao_year = max(fao_index.keys()) if fao_index else None
+    last_fao_idx = float(fao_index[last_fao_year]) if last_fao_year is not None else 1.0
 
     power_df = fetch_nasa_power_regional_monthly(
         start_year=min(campaigns) - 2,
@@ -336,8 +338,11 @@ def build_parcel_campaign_dataset(
     parcel_history: dict[str, list[float]] = {p["parcel_id"]: [] for p in parcels}
 
     for camp_idx, campaign in enumerate(campaigns):
-        # For 2025 (beyond 2024 FAOSTAT release), use neutral macro index 1.0 (driven by real 2025 climate)
-        macro_idx = float(fao_index.get(campaign, 1.0))
+        # For campaigns beyond the latest published FAOSTAT release (e.g., 2025), carry forward
+        # the last published macro index instead of snapping back to 1.0 (zero future leakage).
+        macro_idx = float(fao_index[campaign]) if campaign in fao_index else (
+            last_fao_idx if (last_fao_year is not None and campaign > last_fao_year) else 1.0
+        )
         for p in parcels:
             age_now = p["base_age"] + camp_idx
             age_curve = 1.0 - 0.004 * abs(age_now - 22)

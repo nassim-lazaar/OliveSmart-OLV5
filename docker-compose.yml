@@ -544,7 +544,7 @@ services:
       QCL_URL: ${QCL_URL:-https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
       POWER_URL: ${POWER_URL:-https://power.larc.nasa.gov/api/temporal/monthly/point}
       WAPOR_URL: ${WAPOR_URL:-https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
-      SENTINEL2_MODE: ${SENTINEL2_MODE:-fallback}
+      ML_WORKER_URL: ${ML_WORKER_URL:-http://yield-ml-worker:8090}
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/OliveSmart/protocol/openid-connect/certs
       MANAGEMENT_TRACING_ENABLED: "false"

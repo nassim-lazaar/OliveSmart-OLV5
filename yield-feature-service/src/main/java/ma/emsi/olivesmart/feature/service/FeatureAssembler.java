@@ -9,6 +9,7 @@ import ma.emsi.olivesmart.common.security.ParcelGuard;
 import ma.emsi.olivesmart.feature.client.ExternalDataClient;
 import ma.emsi.olivesmart.feature.client.FarmClient;
 import ma.emsi.olivesmart.feature.client.HarvestClient;
+import ma.emsi.olivesmart.feature.domain.DataProvenance;
 import ma.emsi.olivesmart.feature.domain.DataSource;
 import ma.emsi.olivesmart.feature.domain.FeatureSet;
 import ma.emsi.olivesmart.feature.domain.FeatureValue;
@@ -101,18 +102,21 @@ public class FeatureAssembler {
             log.warn("Could not fetch past harvests for parcel {}: {}", request.parcelId(), ex.getMessage());
         }
 
-        Map<String, Double> climate = externalDataClient.fetchNasaPowerClimate(
+        ExternalDataClient.SourceResult climateRes = externalDataClient.fetchNasaPowerClimateWithProvenance(
                 parcel.centroidLat(), parcel.centroidLon(), request.campaign(), request.forecastDate()
         );
-        Map<String, Double> s2 = externalDataClient.fetchSentinel2Indices(
-                parcel.centroidLat(), parcel.centroidLon(), parcel.irrigationMode(), request.forecastDate()
-        );
-        Map<String, Double> wapor = externalDataClient.fetchWaporEvapotranspiration(
+        Map<String, Double> climate = climateRes.values();
+
+        ExternalDataClient.EarthObsResult eoRes = externalDataClient.fetchEarthObservations(
+                parcel.centroidLat(),
+                parcel.centroidLon(),
                 climate.getOrDefault("temp_mean_c", 19.0),
                 climate.getOrDefault("precip_cum_mm", 300.0),
                 parcel.irrigationMode(),
                 request.forecastDate()
         );
+        ExternalDataClient.SourceResult s2Res = eoRes.sentinel2();
+        ExternalDataClient.SourceResult waporRes = eoRes.wapor();
 
         if (!missingSources.isEmpty()) {
             featurePublisher.publishFeaturesMissing(new FeaturesMissingEvent(
@@ -146,17 +150,17 @@ public class FeatureAssembler {
 
         // Temporal horizon feature (6m / 3m / 1m before harvest)
         long monthsBeforeHarvest = Math.max(0, ChronoUnit.MONTHS.between(request.forecastDate(), nominalHarvestDate));
-        featureSet.addValue("months_before_harvest", (double) monthsBeforeHarvest, DataSource.FARM);
+        featureSet.addValue("months_before_harvest", (double) monthsBeforeHarvest, DataSource.FARM, DataProvenance.LIVE);
 
         // Farm & parcel features
-        featureSet.addValue("area_ha", parcel.areaHa(), DataSource.FARM);
-        featureSet.addValue("age_years", parcel.ageYears(), DataSource.FARM);
-        featureSet.addValue("tree_count", parcel.treeCount(), DataSource.FARM);
-        featureSet.addValue("tree_density", parcel.treeDensityPerHa(), DataSource.FARM);
-        featureSet.addValue("irrigation_encoded", encodeIrrigation(parcel.irrigationMode()), DataSource.FARM);
-        featureSet.addValue("variety_encoded", encodeVariety(parcel.variety()), DataSource.FARM);
-        featureSet.addValue("latitude", parcel.centroidLat(), DataSource.FARM);
-        featureSet.addValue("longitude", parcel.centroidLon(), DataSource.FARM);
+        featureSet.addValue("area_ha", parcel.areaHa(), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("age_years", parcel.ageYears(), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("tree_count", parcel.treeCount(), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("tree_density", parcel.treeDensityPerHa(), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("irrigation_encoded", encodeIrrigation(parcel.irrigationMode()), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("variety_encoded", encodeVariety(parcel.variety()), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("latitude", parcel.centroidLat(), DataSource.FARM, DataProvenance.LIVE);
+        featureSet.addValue("longitude", parcel.centroidLon(), DataSource.FARM, DataProvenance.LIVE);
 
         // Historical yield & alternate bearing (alternance) features (strictly past!)
         double prevYield = pastHarvests.isEmpty() ? 0.0 : pastHarvests.get(0).yieldKgHa();
@@ -168,25 +172,26 @@ public class FeatureAssembler {
                 ? (prevYield - avgHistYield) / avgHistYield
                 : 0.0;
 
-        featureSet.addValue("has_past_harvest", hasHistory, DataSource.FARM);
-        featureSet.addValue("prev_yield_kg_ha", round2(prevYield), DataSource.FARM);
-        featureSet.addValue("avg_hist_yield_kg_ha", round2(avgHistYield), DataSource.FARM);
-        featureSet.addValue("alternate_bearing_idx", round3(alternateBearingIdx), DataSource.FARM);
+        DataProvenance histProv = pastHarvests.isEmpty() ? DataProvenance.PROXY : DataProvenance.LIVE;
+        featureSet.addValue("has_past_harvest", hasHistory, DataSource.FARM, histProv);
+        featureSet.addValue("prev_yield_kg_ha", round2(prevYield), DataSource.FARM, histProv);
+        featureSet.addValue("avg_hist_yield_kg_ha", round2(avgHistYield), DataSource.FARM, histProv);
+        featureSet.addValue("alternate_bearing_idx", round3(alternateBearingIdx), DataSource.FARM, DataProvenance.PROXY);
 
-        // NASA POWER climate features
-        climate.forEach((k, v) -> featureSet.addValue(k, v, DataSource.NASA_POWER));
+        // NASA POWER climate features (LIVE or FALLBACK explicitly recorded)
+        climate.forEach((k, v) -> featureSet.addValue(k, v, DataSource.NASA_POWER, climateRes.provenance()));
 
-        // Sentinel-2 vegetation features
-        s2.forEach((k, v) -> featureSet.addValue(k, v, DataSource.SENTINEL2));
+        // Sentinel-2 vegetation features (LIVE COG read or FALLBACK explicitly recorded)
+        s2Res.values().forEach((k, v) -> featureSet.addValue(k, v, DataSource.SENTINEL2, s2Res.provenance()));
 
-        // FAO WaPOR evapotranspiration features
-        wapor.forEach((k, v) -> featureSet.addValue(k, v, DataSource.WAPOR));
+        // FAO WaPOR v3 evapotranspiration features (LIVE COG read or FALLBACK explicitly recorded)
+        waporRes.values().forEach((k, v) -> featureSet.addValue(k, v, DataSource.WAPOR, waporRes.provenance()));
 
-        // Simple agronomic disease risk proxy from humidity + temperature
+        // Heuristic agronomic disease risk proxy from humidity + temperature
         double rh = climate.getOrDefault("rh_mean_pct", 55.0);
         double temp = climate.getOrDefault("temp_mean_c", 19.0);
         double diseaseRisk = Math.max(0.0, Math.min(1.0, ((rh - 45.0) / 50.0) * (temp >= 14 && temp <= 24 ? 1.0 : 0.5)));
-        featureSet.addValue("disease_risk_score", round3(diseaseRisk), DataSource.FARM);
+        featureSet.addValue("disease_risk_score", round3(diseaseRisk), DataSource.FARM, DataProvenance.PROXY);
 
         FeatureSet saved = featureSetRepository.save(featureSet);
 
@@ -202,7 +207,7 @@ public class FeatureAssembler {
                 Instant.now()
         ));
 
-        return toResponse(saved);
+        return toResponse(saved, parcel.region());
     }
 
     public FeatureSetResponse getLatestFeatureSet(UUID parcelId, LocalDate forecastDate) {
@@ -267,11 +272,18 @@ public class FeatureAssembler {
     }
 
     private FeatureSetResponse toResponse(FeatureSet fs) {
+        return toResponse(fs, null);
+    }
+
+    private FeatureSetResponse toResponse(FeatureSet fs, String region) {
         Map<String, Double> vector = new LinkedHashMap<>();
         List<FeatureSetResponse.FeatureItem> items = new ArrayList<>();
+        Map<String, DataProvenance> sourceProvenance = new LinkedHashMap<>();
         for (FeatureValue fv : fs.getValues()) {
             vector.put(fv.getName(), fv.getValue());
-            items.add(new FeatureSetResponse.FeatureItem(fv.getName(), fv.getValue(), fv.getSource()));
+            DataProvenance prov = fv.getProvenance() != null ? fv.getProvenance() : DataProvenance.PROXY;
+            items.add(new FeatureSetResponse.FeatureItem(fv.getName(), fv.getValue(), fv.getSource(), prov));
+            sourceProvenance.merge(fv.getSource().name(), prov, FeatureAssembler::combineProvenance);
         }
         return new FeatureSetResponse(
                 fs.getId(),
@@ -282,8 +294,21 @@ public class FeatureAssembler {
                 fs.getDatasetVersion(),
                 fs.getCreatedAt(),
                 vector,
-                items
+                items,
+                sourceProvenance,
+                vector.get("area_ha"),
+                region
         );
+    }
+
+    private static DataProvenance combineProvenance(DataProvenance existing, DataProvenance candidate) {
+        if (existing == DataProvenance.LIVE || candidate == DataProvenance.LIVE) {
+            return DataProvenance.LIVE;
+        }
+        if (existing == DataProvenance.FALLBACK || candidate == DataProvenance.FALLBACK) {
+            return DataProvenance.FALLBACK;
+        }
+        return DataProvenance.PROXY;
     }
 
     private double encodeIrrigation(String mode) {

@@ -148,7 +148,11 @@ public class PlanningService {
         }
         processedEventRepository.save(new ProcessedPlanningEvent(dedupKey));
 
-        double defaultAreaHa = 10.0;
+        double resolvedAreaHa = (event.areaHa() != null && event.areaHa() > 0.0) ? event.areaHa() : 10.0;
+        boolean usedDefaultArea = event.areaHa() == null || event.areaHa() <= 0.0;
+        String resolvedRegion = (event.region() != null && !event.region().isBlank()) ? event.region() : "Inconnue";
+        boolean usedDefaultRegion = event.region() == null || event.region().isBlank();
+
         for (ScenarioType type : ScenarioType.values()) {
             Scenario scenario = getOrCreateScenarioForUpdate(event.campaign(), type);
 
@@ -169,11 +173,14 @@ public class PlanningService {
                     existing.setGapPct(round2(((existing.getActualKg() - existing.getExpectedKg()) / existing.getExpectedKg()) * 100.0));
                 }
             } else {
-                log.warn("No existing plan metadata for campaign={} parcelId={}; falling back to defaultAreaHa={} and region='Inconnue'",
-                        event.campaign(), event.parcelId(), defaultAreaHa);
+                if (usedDefaultArea || usedDefaultRegion) {
+                    log.warn("Missing parcel metadata in forecast.completed for campaign={} parcelId={}; "
+                                    + "using last-resort fallback (areaHa={} default={}, region='{}' default={})",
+                            event.campaign(), event.parcelId(), resolvedAreaHa, usedDefaultArea, resolvedRegion, usedDefaultRegion);
+                }
                 scenario.getPlans().add(new HarvestPlan(
-                        null, scenario, event.campaign(), event.parcelId(), "Inconnue",
-                        defaultAreaHa, LocalDate.of(event.campaign(), 11, 15), round2(yieldKgHa * defaultAreaHa)
+                        null, scenario, event.campaign(), event.parcelId(), resolvedRegion,
+                        resolvedAreaHa, LocalDate.of(event.campaign(), 11, 15), round2(yieldKgHa * resolvedAreaHa)
                 ));
             }
 

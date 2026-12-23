@@ -120,4 +120,31 @@ class PlanningServiceTest {
         assertEquals(-37.5, hp.getGapPct());
         verify(messaging).publishPlanGapDetected(any(PlanGapDetectedEvent.class));
     }
+
+    @Test
+    void propagatesRealAreaHaAndRegionFromForecastCompletedEvent() {
+        UUID newParcelId = UUID.randomUUID();
+        ForecastCompletedEvent fc = new ForecastCompletedEvent(
+                "fc-meta", "COMPLETED", UUID.randomUUID(), newParcelId, 2026, "s3://u",
+                3000.0, 2500.0, 3500.0, 0.9, List.of(), Map.of(),
+                "catboost-v2", "olv5-morocco-realclimate-sim-v2.0", 90L, null, "agronomist1", "t", Instant.now(),
+                18.5, "Fes-Meknes"
+        );
+        Scenario median = new Scenario(UUID.randomUUID(), 2026, ScenarioType.MEDIAN, 0.0, 0, "");
+        when(processedEventRepository.existsById("planning:forecast.completed:fc-meta")).thenReturn(false);
+        when(scenarioRepository.findByCampaignAndTypeForUpdate(2026, ScenarioType.PRUDENT))
+                .thenReturn(Optional.of(new Scenario(UUID.randomUUID(), 2026, ScenarioType.PRUDENT, 0.0, 0, "")));
+        when(scenarioRepository.findByCampaignAndTypeForUpdate(2026, ScenarioType.MEDIAN))
+                .thenReturn(Optional.of(median));
+        when(scenarioRepository.findByCampaignAndTypeForUpdate(2026, ScenarioType.OPTIMISTIC))
+                .thenReturn(Optional.of(new Scenario(UUID.randomUUID(), 2026, ScenarioType.OPTIMISTIC, 0.0, 0, "")));
+
+        service.handleForecastCompleted(fc);
+
+        assertEquals(1, median.getPlans().size());
+        HarvestPlan created = median.getPlans().get(0);
+        assertEquals(18.5, created.getAreaHa());
+        assertEquals("Fes-Meknes", created.getRegion());
+        assertEquals(55500.0, created.getExpectedKg());
+    }
 }

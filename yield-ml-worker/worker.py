@@ -151,6 +151,8 @@ class ForecastRabbitWorker(threading.Thread):
                 "requestId": req.get("requestId"),
                 "parcelId": req.get("parcelId"),
                 "campaign": req.get("campaign"),
+                "areaHa": req.get("areaHa") if req.get("areaHa") is not None else features.get("area_ha"),
+                "region": req.get("region"),
                 "resultUri": artifact_uri,
                 "estimateKgHa": result["estimateKgHa"],
                 "lowerKgHa": result["lowerKgHa"],

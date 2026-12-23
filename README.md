@@ -33,11 +33,11 @@ OliveSmart (OLV-5) is a reproducible, containerized polyglot microservices platf
 |---:|---|---|---|---:|---|---|
 | 1 | **api-gateway** | Spring Cloud | Spring Cloud Gateway (WebFlux) | `8080` | Redis (`6379`) | OIDC JWT validation, RBAC (`POST /api/ml/train` restricted), `RequestRateLimiter` (`30 req/s`, burst `60`), routing |
 | 2 | **eureka-server** | Spring Cloud | Spring Cloud Netflix Eureka | `8761` | — | Dynamic service registry & discovery |
-| 3 | **config-server** | Spring Cloud | Spring Cloud Config Server | `8888` | `config-repo/` | Centralized YAML configuration (`timeout-seconds: 3`, `timeoutDuration: 10s`, `xgboost-v2`) |
+| 3 | **config-server** | Spring Cloud | Spring Cloud Config Server | `8888` | `config-repo/` | Centralized YAML configuration (`timeout-seconds: 7`, `timeoutDuration: 10s`, `catboost-v2`) |
 | 4 | **farm-service** | Domain | Spring Boot 3.4 + PostGIS | `8081` | `farm_db` (PostGIS `EPSG:4326`) | Farms, parcels, GeoJSON polygons, tree density & `parcel_ids` ownership checks |
 | 5 | **harvest-record-service** | Domain | Spring Boot 3.4 | `8082` | `harvest_db` | Harvest declarations, plausibility checks, agronomic validation |
 | 6 | **yield-feature-service** | Domain | Spring Boot 3.4 | `8083` | `feature_db` | Anti-leakage (`< forecast_date`) feature assembly; live NASA POWER (`3s` timeout + fallback) & deterministic S2/WaPOR agronomic proxies |
-| 7 | **yield-forecast-service** | Domain | Spring Boot 3.4 | `8084` | `forecast_db` | Async `202 Accepted` orchestration, CQR 90% interval & SHAP persistence (`default-model-version: xgboost-v2`) |
+| 7 | **yield-forecast-service** | Domain | Spring Boot 3.4 | `8084` | `forecast_db` | Async `202 Accepted` orchestration, CQR 90% interval & SHAP persistence (`default-model-version: catboost-v2`) |
 | 8 | **harvest-planning-service** | Domain | Spring Boot 3.4 | `8085` | `planning_db` | `PRUDENT / MEDIAN / OPTIMISTIC` scenarios, labor/logistics & `>15%` gap detection |
 | 9 | **notification-service** | Domain | Spring Boot 3.4 + SMTP | `8086` | `notif_db` | Idempotent alerts (`FORECAST_READY`, `PLAN_GAP`, `MISSING_DATA`) + MailHog SMTP |
 | 10 | **yield-ml-worker** | ML/DL Worker | Python 3.11 + FastAPI + PyTorch | `127.0.0.1:8090` | MinIO + MLflow | Model inference, CQR conformal intervals, SHAP explanations, training API & RabbitMQ consumer |

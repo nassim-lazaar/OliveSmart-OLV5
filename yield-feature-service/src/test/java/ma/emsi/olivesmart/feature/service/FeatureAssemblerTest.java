@@ -8,6 +8,7 @@ import ma.emsi.olivesmart.common.security.ParcelGuard;
 import ma.emsi.olivesmart.feature.client.ExternalDataClient;
 import ma.emsi.olivesmart.feature.client.FarmClient;
 import ma.emsi.olivesmart.feature.client.HarvestClient;
+import ma.emsi.olivesmart.feature.domain.DataProvenance;
 import ma.emsi.olivesmart.feature.domain.FeatureSet;
 import ma.emsi.olivesmart.feature.dto.FeatureSetRequest;
 import ma.emsi.olivesmart.feature.dto.FeatureSetResponse;
@@ -76,12 +77,15 @@ class FeatureAssemblerTest {
 
         when(farmClient.getParcel(parcelId)).thenReturn(parcel);
         when(harvestClient.getHarvestsByParcel(parcelId)).thenReturn(List.of(oldValid, olderValid, futureLeak, unvalidated));
-        when(externalDataClient.fetchNasaPowerClimate(anyDouble(), anyDouble(), anyInt(), any()))
-                .thenReturn(Map.of("temp_mean_c", 20.0, "precip_cum_mm", 320.0, "rh_mean_pct", 60.0));
-        when(externalDataClient.fetchSentinel2Indices(anyDouble(), anyDouble(), anyString(), any()))
-                .thenReturn(Map.of("ndvi_mean", 0.55));
-        when(externalDataClient.fetchWaporEvapotranspiration(anyDouble(), anyDouble(), anyString(), any()))
-                .thenReturn(Map.of("eta_mm", 380.0));
+        when(externalDataClient.fetchNasaPowerClimateWithProvenance(anyDouble(), anyDouble(), anyInt(), any()))
+                .thenReturn(new ExternalDataClient.SourceResult(
+                        Map.of("temp_mean_c", 20.0, "precip_cum_mm", 320.0, "rh_mean_pct", 60.0),
+                        DataProvenance.LIVE, null));
+        when(externalDataClient.fetchEarthObservations(anyDouble(), anyDouble(), anyDouble(), anyDouble(), anyString(), any()))
+                .thenReturn(new ExternalDataClient.EarthObsResult(
+                        new ExternalDataClient.SourceResult(Map.of("ndvi_mean", 0.55), DataProvenance.LIVE, null),
+                        new ExternalDataClient.SourceResult(Map.of("eta_mm", 380.0), DataProvenance.FALLBACK, "timeout")
+                ));
         when(featureSetRepository.findTopByParcelIdAndCampaignAndForecastDateOrderByVersionDesc(any(), anyInt(), any()))
                 .thenReturn(Optional.empty());
         when(featureSetRepository.save(any(FeatureSet.class))).thenAnswer(inv -> inv.getArgument(0));
@@ -93,6 +97,11 @@ class FeatureAssemblerTest {
         assertEquals(2500.0, res.featureVector().get("avg_hist_yield_kg_ha"));
         assertEquals(3.0, res.featureVector().get("irrigation_encoded"));
         assertEquals(2.0, res.featureVector().get("variety_encoded"));
+        assertEquals(DataProvenance.LIVE, res.sourceProvenance().get("NASA_POWER"));
+        assertEquals(DataProvenance.LIVE, res.sourceProvenance().get("SENTINEL2"));
+        assertEquals(DataProvenance.FALLBACK, res.sourceProvenance().get("WAPOR"));
+        assertEquals(12.5, res.areaHa());
+        assertEquals("Marrakech-Safi", res.region());
         verify(featurePublisher).publishFeaturesReady(any(FeaturesReadyEvent.class));
     }
 
@@ -104,9 +113,13 @@ class FeatureAssemblerTest {
         );
         when(farmClient.getParcel(parcelId)).thenReturn(badParcel);
         when(harvestClient.getHarvestsByParcel(parcelId)).thenThrow(new RuntimeException("down"));
-        when(externalDataClient.fetchNasaPowerClimate(anyDouble(), anyDouble(), anyInt(), any())).thenReturn(Map.of());
-        when(externalDataClient.fetchSentinel2Indices(anyDouble(), anyDouble(), anyString(), any())).thenReturn(Map.of());
-        when(externalDataClient.fetchWaporEvapotranspiration(anyDouble(), anyDouble(), anyString(), any())).thenReturn(Map.of());
+        when(externalDataClient.fetchNasaPowerClimateWithProvenance(anyDouble(), anyDouble(), anyInt(), any()))
+                .thenReturn(new ExternalDataClient.SourceResult(Map.of(), DataProvenance.FALLBACK, "down"));
+        when(externalDataClient.fetchEarthObservations(anyDouble(), anyDouble(), anyDouble(), anyDouble(), anyString(), any()))
+                .thenReturn(new ExternalDataClient.EarthObsResult(
+                        new ExternalDataClient.SourceResult(Map.of(), DataProvenance.FALLBACK, "down"),
+                        new ExternalDataClient.SourceResult(Map.of(), DataProvenance.FALLBACK, "down")
+                ));
         when(parcelGuard.getCurrentUsername()).thenReturn("agronomist1");
 
         assertThrows(BusinessRuleException.class, () ->

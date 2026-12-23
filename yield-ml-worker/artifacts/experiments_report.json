@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T01:05:31.274441+00:00",
+  "generated_at": "2026-12-23T21:58:37.786774+00:00",
   "dataset_version": "olv5-morocco-realclimate-sim-v2.0",
   "synthetic_parcel_disaggregation": true,
   "data_provenance": {
@@ -19,276 +19,279 @@
     2024,
     2025
   ],
-  "mean_yield_kg_ha": 1793.61,
+  "mean_yield_kg_ha": 1775.05,
   "random_seed": 42,
   "model_selection_split": "calibration_val_2022_2023",
-  "optuna_trials": 12,
+  "optuna_trials": 0,
   "best_model": "catboost",
   "model_version": "catboost-v2",
   "skipped_models": {},
   "deployment_approved": true,
   "deployment_gate_failures": [],
-  "conformal_cqr_margin_kg_ha": 202.85,
+  "conformal_cqr_margin_kg_ha": 209.83,
+  "calibration_bias_shift_kg_ha": 240.6,
   "target_confidence": 0.9,
   "model_comparison": {
     "baseline_mean": {
-      "mae_kg_ha": 968.36,
-      "rmse_kg_ha": 1136.68,
-      "robust_rel_error_pct": 54.33,
-      "r2": -0.0359,
+      "mae_kg_ha": 962.59,
+      "rmse_kg_ha": 1102.35,
+      "robust_rel_error_pct": 61.19,
+      "r2": -0.0791,
       "cal_mae_kg_ha": 993.74,
       "cal_rmse_kg_ha": 1173.06,
       "cal_r2": -0.0194,
       "train_time_s": 0.0,
-      "inference_latency_ms": 0.0002,
-      "ram_mb": 321.2
+      "inference_latency_ms": 0.0001,
+      "ram_mb": 193.2
     },
     "ridge": {
-      "mae_kg_ha": 529.33,
-      "rmse_kg_ha": 646.42,
-      "robust_rel_error_pct": 30.72,
-      "r2": 0.665,
+      "mae_kg_ha": 595.64,
+      "rmse_kg_ha": 712.6,
+      "robust_rel_error_pct": 38.08,
+      "r2": 0.5491,
       "cal_mae_kg_ha": 361.61,
       "cal_rmse_kg_ha": 464.57,
       "cal_r2": 0.8401,
-      "train_time_s": 0.112,
-      "inference_latency_ms": 0.005,
-      "ram_mb": 317.5
+      "train_time_s": 0.12,
+      "inference_latency_ms": 0.0139,
+      "ram_mb": 193.7
     },
     "random_forest": {
-      "mae_kg_ha": 366.44,
-      "rmse_kg_ha": 486.87,
-      "robust_rel_error_pct": 19.49,
-      "r2": 0.81,
-      "cal_mae_kg_ha": 265.41,
-      "cal_rmse_kg_ha": 345.89,
-      "cal_r2": 0.9114,
-      "train_time_s": 1.9,
-      "inference_latency_ms": 0.2176,
-      "ram_mb": 309.2
+      "mae_kg_ha": 431.76,
+      "rmse_kg_ha": 550.65,
+      "robust_rel_error_pct": 24.88,
+      "r2": 0.7308,
+      "cal_mae_kg_ha": 265.08,
+      "cal_rmse_kg_ha": 345.18,
+      "cal_r2": 0.9117,
+      "train_time_s": 5.771,
+      "inference_latency_ms": 0.9907,
+      "ram_mb": 206.6
     },
     "xgboost": {
-      "mae_kg_ha": 336.65,
-      "rmse_kg_ha": 447.41,
-      "robust_rel_error_pct": 16.35,
-      "r2": 0.8395,
-      "cal_mae_kg_ha": 235.26,
-      "cal_rmse_kg_ha": 313.03,
-      "cal_r2": 0.9274,
-      "train_time_s": 3.652,
-      "inference_latency_ms": 0.0109,
-      "ram_mb": 306.0
+      "mae_kg_ha": 405.95,
+      "rmse_kg_ha": 508.79,
+      "robust_rel_error_pct": 23.27,
+      "r2": 0.7701,
+      "cal_mae_kg_ha": 255.74,
+      "cal_rmse_kg_ha": 328.81,
+      "cal_r2": 0.9199,
+      "train_time_s": 35.821,
+      "inference_latency_ms": 0.3012,
+      "ram_mb": 210.2
     },
     "catboost": {
-      "mae_kg_ha": 352.0,
-      "rmse_kg_ha": 462.7,
-      "robust_rel_error_pct": 18.27,
-      "r2": 0.8284,
-      "cal_mae_kg_ha": 227.13,
-      "cal_rmse_kg_ha": 305.33,
-      "cal_r2": 0.9309,
-      "train_time_s": 6.042,
-      "inference_latency_ms": 0.0027,
-      "ram_mb": 327.4,
-      "interval_coverage": 0.8244,
-      "avg_interval_width_kg_ha": 1148.62
+      "mae_kg_ha": 272.22,
+      "rmse_kg_ha": 378.31,
+      "robust_rel_error_pct": 14.57,
+      "r2": 0.8729,
+      "cal_mae_kg_ha": 225.03,
+      "cal_rmse_kg_ha": 299.32,
+      "cal_r2": 0.9336,
+      "train_time_s": 12.202,
+      "inference_latency_ms": 0.1406,
+      "ram_mb": 217.3,
+      "raw_test_mae_kg_ha": 413.12,
+      "bias_shift_kg_ha": 240.6,
+      "interval_coverage": 0.9444,
+      "avg_interval_width_kg_ha": 1164.84
     },
     "resmlp_pytorch": {
-      "mae_kg_ha": 350.05,
-      "rmse_kg_ha": 480.67,
-      "robust_rel_error_pct": 19.51,
-      "r2": 0.8148,
-      "cal_mae_kg_ha": 286.06,
-      "cal_rmse_kg_ha": 392.14,
-      "cal_r2": 0.8861,
-      "train_time_s": 17.817,
-      "inference_latency_ms": 0.0116,
-      "ram_mb": 447.0
+      "mae_kg_ha": 416.45,
+      "rmse_kg_ha": 561.24,
+      "robust_rel_error_pct": 24.59,
+      "r2": 0.7203,
+      "cal_mae_kg_ha": 271.16,
+      "cal_rmse_kg_ha": 382.6,
+      "cal_r2": 0.8916,
+      "train_time_s": 148.459,
+      "inference_latency_ms": 0.0792,
+      "ram_mb": 471.9
     }
   },
   "inter_region_test": {
     "held_out_region": "Oriental",
-    "mae_kg_ha": 453.88,
-    "rmse_kg_ha": 529.92,
-    "robust_rel_error_pct": 32.45,
-    "r2": 0.5034,
-    "interval_coverage": 0.7506
+    "mae_kg_ha": 269.61,
+    "rmse_kg_ha": 347.91,
+    "robust_rel_error_pct": 17.05,
+    "r2": 0.7815,
+    "interval_coverage": 0.7704
   },
   "horizon_comparison": {
     "6_months_before_harvest": {
-      "mae_kg_ha": 360.5,
-      "rmse_kg_ha": 468.34,
-      "robust_rel_error_pct": 19.18,
-      "r2": 0.8241
+      "mae_kg_ha": 275.72,
+      "rmse_kg_ha": 388.22,
+      "robust_rel_error_pct": 14.5,
+      "r2": 0.8662
     },
     "3_months_before_harvest": {
-      "mae_kg_ha": 337.97,
-      "rmse_kg_ha": 449.7,
-      "robust_rel_error_pct": 17.78,
-      "r2": 0.8379
+      "mae_kg_ha": 266.55,
+      "rmse_kg_ha": 368.61,
+      "robust_rel_error_pct": 14.5,
+      "r2": 0.8794
     },
     "1_months_before_harvest": {
-      "mae_kg_ha": 357.54,
-      "rmse_kg_ha": 469.78,
-      "robust_rel_error_pct": 18.12,
-      "r2": 0.8231
+      "mae_kg_ha": 274.4,
+      "rmse_kg_ha": 377.86,
+      "robust_rel_error_pct": 14.62,
+      "r2": 0.8732
     }
   },
   "ablation_study": {
     "history_only": {
-      "mae_kg_ha": 387.77,
-      "rmse_kg_ha": 540.52,
-      "robust_rel_error_pct": 18.05,
-      "r2": 0.7658
+      "mae_kg_ha": 442.73,
+      "rmse_kg_ha": 595.33,
+      "robust_rel_error_pct": 25.76,
+      "r2": 0.6853
     },
     "weather_only": {
-      "mae_kg_ha": 914.13,
-      "rmse_kg_ha": 1122.1,
-      "robust_rel_error_pct": 52.2,
-      "r2": -0.0095
+      "mae_kg_ha": 897.56,
+      "rmse_kg_ha": 1073.45,
+      "robust_rel_error_pct": 55.83,
+      "r2": -0.0232
     },
     "weather_plus_satellite": {
-      "mae_kg_ha": 480.9,
-      "rmse_kg_ha": 683.29,
-      "robust_rel_error_pct": 23.25,
-      "r2": 0.6257
+      "mae_kg_ha": 482.52,
+      "rmse_kg_ha": 663.56,
+      "robust_rel_error_pct": 24.92,
+      "r2": 0.609
     },
     "full_standard": {
-      "mae_kg_ha": 368.93,
-      "rmse_kg_ha": 491.99,
-      "robust_rel_error_pct": 19.62,
-      "r2": 0.8059
+      "mae_kg_ha": 433.6,
+      "rmse_kg_ha": 554.35,
+      "robust_rel_error_pct": 25.5,
+      "r2": 0.7271
     },
     "full_plus_drone": {
-      "mae_kg_ha": 335.35,
-      "rmse_kg_ha": 444.54,
-      "robust_rel_error_pct": 18.91,
-      "r2": 0.8416
+      "mae_kg_ha": 403.61,
+      "rmse_kg_ha": 517.12,
+      "robust_rel_error_pct": 25.02,
+      "r2": 0.7625
     }
   },
   "history_dependency": {
     "with_past_harvest": {
-      "mae_kg_ha": 352.0,
-      "rmse_kg_ha": 462.7,
-      "robust_rel_error_pct": 18.27,
-      "r2": 0.8284
+      "mae_kg_ha": 272.22,
+      "rmse_kg_ha": 378.31,
+      "robust_rel_error_pct": 14.57,
+      "r2": 0.8729
     },
     "without_past_harvest": {
-      "mae_kg_ha": 324.54,
-      "rmse_kg_ha": 422.88,
-      "robust_rel_error_pct": 15.85,
-      "r2": 0.8566
+      "mae_kg_ha": 293.0,
+      "rmse_kg_ha": 374.44,
+      "robust_rel_error_pct": 17.93,
+      "r2": 0.8755
     }
   },
   "bias_analysis": {
     "by_region": {
       "Beni Mellal-Khenifra": {
         "count": 90,
-        "mae_kg_ha": 344.97,
-        "bias_kg_ha": 329.86,
-        "bias_pct": 21.51
+        "mae_kg_ha": 245.69,
+        "bias_kg_ha": 183.2,
+        "bias_pct": 12.55
       },
       "Fes-Meknes": {
         "count": 90,
-        "mae_kg_ha": 342.87,
-        "bias_kg_ha": 269.07,
-        "bias_pct": 12.06
+        "mae_kg_ha": 288.3,
+        "bias_kg_ha": 136.77,
+        "bias_pct": 6.46
       },
       "Marrakech-Safi": {
         "count": 90,
-        "mae_kg_ha": 457.22,
-        "bias_kg_ha": 443.68,
-        "bias_pct": 22.45
+        "mae_kg_ha": 372.58,
+        "bias_kg_ha": 300.57,
+        "bias_pct": 16.01
       },
       "Souss-Massa": {
         "count": 90,
-        "mae_kg_ha": 276.0,
-        "bias_kg_ha": 240.75,
-        "bias_pct": 18.3
+        "mae_kg_ha": 209.2,
+        "bias_kg_ha": 36.7,
+        "bias_pct": 2.93
       },
       "Tanger-Tetouan-Al Hoceima": {
         "count": 90,
-        "mae_kg_ha": 338.96,
-        "bias_kg_ha": 308.07,
-        "bias_pct": 18.24
+        "mae_kg_ha": 245.35,
+        "bias_kg_ha": 137.39,
+        "bias_pct": 8.57
       }
     },
     "by_variety": {
       "Arbequina": {
         "count": 132,
-        "mae_kg_ha": 285.72,
-        "bias_kg_ha": 244.46,
-        "bias_pct": 14.6
+        "mae_kg_ha": 238.64,
+        "bias_kg_ha": 64.76,
+        "bias_pct": 4.07
       },
       "Haouzia": {
         "count": 138,
-        "mae_kg_ha": 351.37,
-        "bias_kg_ha": 299.57,
-        "bias_pct": 16.52
+        "mae_kg_ha": 256.2,
+        "bias_kg_ha": 140.8,
+        "bias_pct": 8.18
       },
       "Menara": {
         "count": 90,
-        "mae_kg_ha": 431.86,
-        "bias_kg_ha": 426.24,
-        "bias_pct": 20.13
+        "mae_kg_ha": 330.68,
+        "bias_kg_ha": 303.82,
+        "bias_pct": 15.08
       },
       "Picholine Marocaine": {
         "count": 90,
-        "mae_kg_ha": 370.33,
-        "bias_kg_ha": 347.29,
-        "bias_pct": 24.95
+        "mae_kg_ha": 287.59,
+        "bias_kg_ha": 179.94,
+        "bias_pct": 13.61
       }
     },
     "by_irrigation_mode": {
       "DRIP": {
         "count": 90,
-        "mae_kg_ha": 601.19,
-        "bias_kg_ha": 579.0,
-        "bias_pct": 16.37
+        "mae_kg_ha": 507.45,
+        "bias_kg_ha": 503.44,
+        "bias_pct": 14.95
       },
       "MIXED": {
         "count": 60,
-        "mae_kg_ha": 466.64,
-        "bias_kg_ha": 446.8,
-        "bias_pct": 19.25
+        "mae_kg_ha": 329.93,
+        "bias_kg_ha": 282.98,
+        "bias_pct": 12.82
       },
       "RAINFED": {
         "count": 246,
-        "mae_kg_ha": 235.11,
-        "bias_kg_ha": 192.9,
-        "bias_pct": 18.74
+        "mae_kg_ha": 173.99,
+        "bias_kg_ha": 1.74,
+        "bias_pct": 0.18
       },
       "SURFACE": {
         "count": 54,
-        "mae_kg_ha": 341.83,
-        "bias_kg_ha": 312.14,
-        "bias_pct": 22.08
+        "mae_kg_ha": 263.55,
+        "bias_kg_ha": 162.94,
+        "bias_pct": 12.12
       }
     }
   },
   "global_shap_importance": {
-    "irrigation_encoded": 365.59,
-    "tree_density": 232.28,
-    "alternate_bearing_idx": 218.04,
-    "avg_hist_yield_kg_ha": 112.07,
-    "prev_yield_kg_ha": 50.79,
-    "water_stress_idx": 48.86,
-    "tree_count": 43.64,
-    "ndwi_mean": 38.71,
-    "ndvi_peak": 37.18,
-    "eta_mm": 35.87,
-    "area_ha": 34.99,
-    "longitude": 30.19,
-    "variety_encoded": 24.45,
-    "ndvi_mean": 24.13,
-    "latitude": 22.48,
-    "age_years": 20.35,
-    "temp_mean_c": 14.39,
-    "rh_mean_pct": 14.3,
-    "precip_cum_mm": 13.12,
-    "disease_risk_score": 12.91,
-    "solar_rad_mj": 6.96,
-    "has_past_harvest": 6.41,
-    "months_before_harvest": 2.84
+    "irrigation_encoded": 34077.52,
+    "tree_density": 16135.11,
+    "alternate_bearing_idx": 12647.02,
+    "avg_hist_yield_kg_ha": 5357.97,
+    "tree_count": 4158.67,
+    "prev_yield_kg_ha": 3912.42,
+    "precip_cum_mm": 3035.65,
+    "area_ha": 2772.7,
+    "age_years": 2499.22,
+    "longitude": 2496.76,
+    "latitude": 2335.81,
+    "variety_encoded": 1853.6,
+    "disease_risk_score": 1665.31,
+    "ndvi_mean": 1190.76,
+    "rh_mean_pct": 1010.49,
+    "ndwi_mean": 944.53,
+    "water_stress_idx": 782.71,
+    "ndvi_peak": 758.72,
+    "eta_mm": 685.56,
+    "temp_mean_c": 640.77,
+    "has_past_harvest": 514.05,
+    "solar_rad_mj": 450.58,
+    "months_before_harvest": 74.08
   }
 }

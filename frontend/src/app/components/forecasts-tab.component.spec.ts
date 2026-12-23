@@ -159,4 +159,31 @@ describe('ForecastsTabComponent', () => {
     expect(component.statusMsg()).toBeNull();
     expect(component.busy()).toBe(false);
   });
+
+  it('renders data provenance badges (LIVE / FALLBACK / PROXY) for external sources', () => {
+    fixture.componentRef.setInput('forecasts', [
+      {
+        ...sampleForecast,
+        sourceProvenance: {
+          NASA_POWER: 'LIVE',
+          SENTINEL2: 'LIVE',
+          WAPOR: 'FALLBACK',
+        },
+      },
+    ]);
+    fixture.detectChanges();
+
+    const badges = Array.from(
+      fixture.nativeElement.querySelectorAll('.prov-badge')
+    ) as HTMLElement[];
+    expect(badges.length).toBe(3);
+    expect(badges[0].textContent).toContain('NASA POWER');
+    expect(badges[0].textContent).toContain('LIVE');
+    expect(badges[0].classList.contains('prov-live')).toBe(true);
+    expect(badges[1].textContent).toContain('Sentinel-2');
+    expect(badges[1].classList.contains('prov-live')).toBe(true);
+    expect(badges[2].textContent).toContain('WaPOR v3');
+    expect(badges[2].textContent).toContain('FALLBACK');
+    expect(badges[2].classList.contains('prov-fallback')).toBe(true);
+  });
 });

@@ -67,10 +67,11 @@ class YieldInferenceEngine:
         q_low = self.bundle["q_low"]
         q_high = self.bundle["q_high"]
         cqr_margin = float(self.bundle["cqr_margin"])
+        bias_shift = float(self.bundle.get("bias_shift", 0.0))
 
-        est = float(np.clip(model.predict(X)[0], 200.0, 15000.0))
-        low = float(np.clip(min(est - 60.0, float(q_low.predict(X)[0]) - cqr_margin), 100.0, est))
-        high = float(max(est + 60.0, float(q_high.predict(X)[0]) + cqr_margin))
+        est = float(np.clip(model.predict(X)[0] - bias_shift, 200.0, 15000.0))
+        low = float(np.clip(min(est - 60.0, float(q_low.predict(X)[0]) - bias_shift - cqr_margin), 100.0, est))
+        high = float(max(est + 60.0, float(q_high.predict(X)[0]) - bias_shift + cqr_margin))
 
         explanations = self._compute_shap(X, cols, means, est)
         duration_ms = round((time.perf_counter() - t0) * 1000.0)
@@ -81,11 +82,12 @@ class YieldInferenceEngine:
             "upperKgHa": round(high, 2),
             "confidence": float(self.bundle.get("confidence", 0.90)),
             "explanations": explanations,
-            "modelVersion": self.bundle.get("model_version", requested_model_version or "xgboost-v2"),
+            "modelVersion": self.bundle.get("model_version", requested_model_version or "catboost-v2"),
             "datasetVersion": self.bundle.get("dataset_version", DATASET_VERSION),
             "durationMs": max(1, duration_ms),
             "metrics": {
                 "cqr_margin_kg_ha": cqr_margin,
+                "bias_shift_kg_ha": bias_shift,
                 "interval_width_kg_ha": round(high - low, 2),
                 "deployment_approved": bool(self.bundle.get("deployment_approved", True)),
                 "synthetic_parcel_disaggregation": bool(self.bundle.get("synthetic_parcel_disaggregation", True)),

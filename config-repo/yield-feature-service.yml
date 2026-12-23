@@ -15,5 +15,8 @@ olivesmart:
     faostat-qcl-url: ${QCL_URL:https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip}
     nasa-power-url: ${POWER_URL:https://power.larc.nasa.gov/api/temporal/monthly/point}
     wapor-url: ${WAPOR_URL:https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets}
-    sentinel2-mode: ${SENTINEL2_MODE:fallback}
-    timeout-seconds: 3
+    ml-worker-url: ${ML_WORKER_URL:http://yield-ml-worker:8090}
+    timeout-seconds: 7
+    earth-obs-timeout-seconds: 8
+    cache-ttl-hours: 6
+    fallback-cache-minutes: 10

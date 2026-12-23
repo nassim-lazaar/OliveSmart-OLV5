@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DecimalPipe } from '@angular/common';
-import { Forecast, Parcel } from '../core/models';
+import { DataProvenance, Forecast, Parcel } from '../core/models';
 import { OliveApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 
@@ -135,6 +135,18 @@ import { AuthService } from '../core/auth.service';
                 <p class="panel-subtitle mono">
                   Modèle: <strong>{{ fc.modelVersion }}</strong> · Dataset: <strong>{{ fc.datasetVersion }}</strong> · Latence: <strong>{{ fc.durationMs ?? '—' }} ms</strong>
                 </p>
+                <div class="prov-row" aria-label="Provenance des données">
+                  @for (badge of provenanceBadges(); track badge.key) {
+                    <span
+                      class="prov-badge mono"
+                      [class.prov-live]="badge.status === 'LIVE'"
+                      [class.prov-fallback]="badge.status === 'FALLBACK'"
+                      [class.prov-proxy]="badge.status === 'PROXY'"
+                    >
+                      {{ badge.label }}: <strong>{{ badge.status }}</strong>
+                    </span>
+                  }
+                </div>
               </div>
               <span class="pill pill-olive mono">
                 Confiance conforme {{ ((fc.confidence ?? 0.9) * 100) | number: '1.0-0' }}%
@@ -378,6 +390,44 @@ import { AuthService } from '../core/auth.service';
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 18px;
+    }
+
+    .prov-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .prov-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+    }
+
+    .prov-live {
+      background: rgba(62, 123, 79, 0.12);
+      border-color: rgba(62, 123, 79, 0.45);
+      color: #215732;
+    }
+
+    .prov-fallback {
+      background: rgba(196, 126, 36, 0.14);
+      border-color: rgba(196, 126, 36, 0.5);
+      color: #7a4b0b;
+    }
+
+    .prov-proxy {
+      background: rgba(96, 108, 124, 0.12);
+      border-color: rgba(96, 108, 124, 0.4);
+      color: #3e4856;
     }
 
     /* 90% Conformal Interval visual bar */
@@ -640,6 +690,20 @@ export class ForecastsTabComponent {
   readonly activeForecast = computed<Forecast | null>(() => {
     const id = this.selectedId();
     return this.forecasts().find((f) => f.requestId === id) ?? this.forecasts()[0] ?? null;
+  });
+
+  readonly provenanceBadges = computed<Array<{ key: string; label: string; status: DataProvenance }>>(() => {
+    const map = this.activeForecast()?.sourceProvenance ?? {};
+    const defs: Array<{ key: string; label: string }> = [
+      { key: 'NASA_POWER', label: 'NASA POWER' },
+      { key: 'SENTINEL2', label: 'Sentinel-2' },
+      { key: 'WAPOR', label: 'WaPOR v3' },
+    ];
+    return defs.map(({ key, label }) => ({
+      key,
+      label,
+      status: map[key] ?? 'PROXY',
+    }));
   });
 
   readonly sortedExplanations = computed(() => {

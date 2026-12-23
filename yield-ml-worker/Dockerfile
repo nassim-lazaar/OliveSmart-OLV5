@@ -26,6 +26,7 @@ RUN pip install --no-cache-dir --only-binary :all: --default-timeout=180 --retri
       shap==0.46.0 \
       joblib==1.4.2 \
       requests==2.32.3 \
+      rasterio==1.4.3 \
       pika==1.3.2 \
       mlflow==2.19.0 \
       boto3==1.35.90 \

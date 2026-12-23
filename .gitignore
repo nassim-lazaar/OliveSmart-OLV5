@@ -46,3 +46,5 @@ frontend/out/
 # OS
 .DS_Store
 Thumbs.db
+
+yield-ml-worker/catboost_info/

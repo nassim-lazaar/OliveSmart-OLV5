@@ -28,7 +28,22 @@ public interface FeatureClient {
             LocalDate forecastDate,
             int version,
             String datasetVersion,
-            Map<String, Double> featureVector
+            Map<String, Double> featureVector,
+            Map<String, String> sourceProvenance,
+            Double areaHa,
+            String region
     ) {
+        public FeatureSetDto(
+                UUID id,
+                UUID parcelId,
+                int campaign,
+                LocalDate forecastDate,
+                int version,
+                String datasetVersion,
+                Map<String, Double> featureVector
+        ) {
+            this(id, parcelId, campaign, forecastDate, version, datasetVersion, featureVector,
+                    Map.of(), featureVector != null ? featureVector.get("area_ha") : null, null);
+        }
     }
 }

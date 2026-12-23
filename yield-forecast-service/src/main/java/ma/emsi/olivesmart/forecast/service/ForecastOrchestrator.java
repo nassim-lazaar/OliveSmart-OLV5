@@ -1,5 +1,7 @@
 package ma.emsi.olivesmart.forecast.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.FeignException;
 import ma.emsi.olivesmart.common.events.ForecastCompletedEvent;
 import ma.emsi.olivesmart.common.events.ForecastRequestedEvent;
@@ -25,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -32,6 +35,8 @@ import java.util.UUID;
 public class ForecastOrchestrator {
 
     private static final Logger log = LoggerFactory.getLogger(ForecastOrchestrator.class);
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final TypeReference<Map<String, String>> PROVENANCE_MAP_TYPE = new TypeReference<>() {};
 
     private final ForecastRequestRepository requestRepository;
     private final ForecastRepository forecastRepository;
@@ -49,7 +54,7 @@ public class ForecastOrchestrator {
             FeatureClient featureClient,
             ForecastMessaging messaging,
             ParcelGuard parcelGuard,
-            @Value("${olivesmart.forecast.default-model-version:xgboost-v1}") String defaultModelVersion,
+            @Value("${olivesmart.forecast.default-model-version:catboost-v2}") String defaultModelVersion,
             @Value("${olivesmart.forecast.disclaimer:Prévision statistique avec intervalle — sans garantie de rendement.}") String disclaimer
     ) {
         this.requestRepository = requestRepository;
@@ -81,7 +86,7 @@ public class ForecastOrchestrator {
                 ? dto.modelVersion()
                 : defaultModelVersion;
 
-        ForecastRequest savedReq = requestRepository.save(new ForecastRequest(
+        ForecastRequest newReq = new ForecastRequest(
                 null,
                 dto.parcelId(),
                 dto.campaign(),
@@ -90,7 +95,19 @@ public class ForecastOrchestrator {
                 featureSet.datasetVersion(),
                 modelVersion,
                 parcelGuard.getCurrentUsername()
-        ));
+        );
+        if (featureSet.sourceProvenance() != null && !featureSet.sourceProvenance().isEmpty()) {
+            try {
+                newReq.setSourceProvenanceJson(OBJECT_MAPPER.writeValueAsString(featureSet.sourceProvenance()));
+            } catch (Exception ex) {
+                log.debug("Could not serialize source provenance: {}", ex.getMessage());
+            }
+        }
+        ForecastRequest savedReq = requestRepository.save(newReq);
+
+        Double areaHa = featureSet.areaHa() != null
+                ? featureSet.areaHa()
+                : (featureSet.featureVector() != null ? featureSet.featureVector().get("area_ha") : null);
 
         String jobId = "fcst-" + savedReq.getId();
         ForecastRequestedEvent event = new ForecastRequestedEvent(
@@ -107,7 +124,9 @@ public class ForecastOrchestrator {
                 modelVersion,
                 savedReq.getRequestedBy(),
                 MDC.get("traceId"),
-                Instant.now()
+                Instant.now(),
+                areaHa,
+                featureSet.region()
         );
         messaging.publishForecastRequested(event);
 
@@ -209,6 +228,15 @@ public class ForecastOrchestrator {
                 .map(e -> new ForecastResponse.ShapItem(e.getFeatureName(), e.getShapValue()))
                 .toList();
 
+        Map<String, String> sourceProvenance = Collections.emptyMap();
+        if (req.getSourceProvenanceJson() != null && !req.getSourceProvenanceJson().isBlank()) {
+            try {
+                sourceProvenance = OBJECT_MAPPER.readValue(req.getSourceProvenanceJson(), PROVENANCE_MAP_TYPE);
+            } catch (Exception ex) {
+                log.debug("Could not parse stored source provenance for request {}: {}", req.getId(), ex.getMessage());
+            }
+        }
+
         return new ForecastResponse(
                 req.getId(),
                 f != null ? f.getId() : null,
@@ -228,7 +256,8 @@ public class ForecastOrchestrator {
                 f != null ? f.getDisclaimer() : disclaimer,
                 req.getErrorCode(),
                 req.getCreatedAt(),
-                shaps
+                shaps,
+                sourceProvenance
         );
     }
 }
