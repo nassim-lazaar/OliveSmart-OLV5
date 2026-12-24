@@ -191,7 +191,7 @@ The **Angular 19 + Leaflet** web interface combines geospatial parcel monitoring
 ## Contributors
 
 - **Nassim Lazaar** — EMSI Marrakech (5IIR / 2DSI) · `nassimlazaar7@gmail.com`
-- **Rania Et-Thami** — EMSI Marrakech (5IIR / 2DSI)
+- **Rania Et-Thami** — EMSI Marrakech (5IIR / 2DSI) · `ktearan@gmail.com`
 - **Jad Charif Chakiri** — EMSI Marrakech (5IIR / 2DSI) · `chakirijad3@gmail.com`
 
 ### Academic Supervision
