@@ -58,9 +58,9 @@
 
 ## Software Architecture
 
-![OliveSmart (OLV-5) Microservices Architecture](assets/architecture.svg)
+![OliveSmart (OLV-5) Microservices Architecture](assets/architecture_olv5.png)
 
-![OliveSmart Yield Forecasting & Gap Alert Workflow](assets/workflow.svg)
+![OliveSmart (OLV-5) BPMN 2.0 Processes P1, P2 & P3](assets/bpmn_processes.png)
 
 ### Services & Ports
 
@@ -190,9 +190,9 @@ The **Angular 19 + Leaflet** web interface combines geospatial parcel monitoring
 
 ## Contributors
 
-- **Nassim Lazaar** — EMSI Marrakech (5IIR / 2DSI)
+- **Nassim Lazaar** — EMSI Marrakech (5IIR / 2DSI) · `nassimlazaar7@gmail.com`
 - **Rania Et-Thami** — EMSI Marrakech (5IIR / 2DSI)
-- **Jad Charif Chakiri** — EMSI Marrakech (5IIR / 2DSI)
+- **Jad Charif Chakiri** — EMSI Marrakech (5IIR / 2DSI) · `chakirijad3@gmail.com`
 
 ### Academic Supervision
 
