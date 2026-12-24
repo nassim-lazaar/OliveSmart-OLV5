@@ -94,7 +94,7 @@ def _read_cog_window(
     env_opts = {
         "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
         "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif,.tiff,.TIF,.TIFF",
-        "GDAL_HTTP_TIMEOUT": str(max(1, int(math.ceil(timeout_s)))),
+        "GDAL_HTTP_TIMEOUT": str(max(1, math.ceil(timeout_s))),
         "GDAL_HTTP_MAX_RETRY": "1",
         "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
         "AWS_NO_SIGN_REQUEST": "YES",
@@ -290,7 +290,7 @@ def _read_cog_point(href: str, lat: float, lon: float, timeout_s: float) -> tupl
     env_opts = {
         "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",
         "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif,.tiff,.TIF,.TIFF",
-        "GDAL_HTTP_TIMEOUT": str(max(1, int(math.ceil(timeout_s)))),
+        "GDAL_HTTP_TIMEOUT": str(max(1, math.ceil(timeout_s))),
         "GDAL_HTTP_MAX_RETRY": "0",
     }
     with rasterio.Env(**env_opts), rasterio.open(href) as src:
@@ -336,7 +336,7 @@ def _select_evenly_spaced(items: list[dict[str, Any]], max_count: int) -> list[d
     seen: set[int] = set()
     picked: list[dict[str, Any]] = []
     for raw_idx in indices:
-        idx = int(round(raw_idx))
+        idx = round(raw_idx)
         if idx not in seen:
             seen.add(idx)
             picked.append(items[idx])

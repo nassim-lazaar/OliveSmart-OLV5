@@ -111,6 +111,12 @@
 
 ## Platform Preview
 
+The **Angular 19 + Leaflet** web interface combines geospatial parcel monitoring, asynchronous yield forecasting, and explainable ML analytics in a single workspace:
+
+- **Interactive Parcel Map (PostGIS):** Visualizes parcel polygons (`EPSG:4326`), region filters, and live **Sentinel-2** / **WaPOR v3** provenance badges (`LIVE` / `FALLBACK` / `PROXY`).
+- **Forecast & CQR Panel:** Displays point yield estimates (`kg/ha`), calibrated **90% Conformalized Quantile Regression** bounds, and **Prudent / Median / Optimistic** harvest scenarios.
+- **SHAP & ML Lab:** Breaks down per-parcel feature drivers alongside live benchmark metrics and one-click retraining (restricted to `DATA_SCIENTIST` / `ADMIN`).
+
 ![OliveSmart Angular 19 Dashboard](softwarex/figures/fig4_angular_dashboard.png)
 
 ---
