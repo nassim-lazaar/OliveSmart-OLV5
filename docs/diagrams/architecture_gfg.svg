@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" width="1600" height="920" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#546E7A"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Background -->
+  <rect width="1600" height="920" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="800" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2937">OliveSmart (OLV-5) — Event-Driven Microservices Architecture</text>
+  <text x="800" y="59" text-anchor="middle" font-size="12" fill="#546E7A">Polyglot Java 21 / Spring Boot 3.4 + Python 3.11 FastAPI ML Worker + Angular 19 + RabbitMQ + PostGIS</text>
+
+  <!-- Subtle Column Group Frames -->
+  <rect x="30" y="82" width="230" height="630" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="145" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#546E7A" letter-spacing="0.8">1. CLIENT &amp; EDGE</text>
+
+  <rect x="300" y="82" width="320" height="630" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="460" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#546E7A" letter-spacing="0.8">2. DOMAIN SERVICES (SPRING BOOT)</text>
+
+  <rect x="665" y="82" width="325" height="630" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="827" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#546E7A" letter-spacing="0.8">3. MESSAGING &amp; ML WORKER</text>
+
+  <rect x="1035" y="82" width="535" height="630" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="1302" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#546E7A" letter-spacing="0.8">4. DATA, CONTROL PLANE &amp; EXTERNAL EO</text>
+
+  <!-- ==================== COLUMN 1: CLIENT & GATEWAY ==================== -->
+  <!-- Angular 19 SPA -->
+  <rect x="50" y="135" width="190" height="68" rx="8" fill="#E8F5E9" stroke="#2F8D46" stroke-width="2"/>
+  <text x="145" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1B5E20">Angular 19 SPA</text>
+  <text x="145" y="185" text-anchor="middle" font-size="12" fill="#2E7D32">Nginx · :3000</text>
+
+  <!-- REST / Swagger Client -->
+  <rect x="50" y="230" width="190" height="68" rx="8" fill="#E8F5E9" stroke="#2F8D46" stroke-width="2"/>
+  <text x="145" y="259" text-anchor="middle" font-size="15" font-weight="700" fill="#1B5E20">REST / Swagger</text>
+  <text x="145" y="280" text-anchor="middle" font-size="12" fill="#2E7D32">OpenAPI v3 Client</text>
+
+  <!-- Spring Cloud Gateway -->
+  <rect x="50" y="365" width="190" height="84" rx="8" fill="#E8F5E9" stroke="#2F8D46" stroke-width="2"/>
+  <text x="145" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#1B5E20">API Gateway</text>
+  <text x="145" y="422" text-anchor="middle" font-size="12" fill="#2E7D32">Spring Cloud · :8080</text>
+
+  <!-- Control Plane mini-note inside Col 1 bottom -->
+  <rect x="50" y="515" width="190" height="62" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="145" y="542" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Redis</text>
+  <text x="145" y="562" text-anchor="middle" font-size="12" fill="#455A64">Rate Limit · :6379</text>
+
+  <rect x="50" y="605" width="190" height="62" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="145" y="632" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Keycloak OIDC</text>
+  <text x="145" y="652" text-anchor="middle" font-size="12" fill="#455A64">JWT / RBAC · :8180</text>
+
+  <!-- ==================== COLUMN 2: 6 DOMAIN SERVICES ==================== -->
+  <!-- 1. farm-service -->
+  <rect x="330" y="128" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">farm-service</text>
+  <text x="460" y="178" text-anchor="middle" font-size="12" fill="#1565C0">Parcels &amp; GeoJSON · :8081</text>
+
+  <!-- 2. harvest-record-service -->
+  <rect x="330" y="218" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="247" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">harvest-record-service</text>
+  <text x="460" y="268" text-anchor="middle" font-size="12" fill="#1565C0">Harvest Validation · :8082</text>
+
+  <!-- 3. yield-feature-service -->
+  <rect x="330" y="308" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="337" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">yield-feature-service</text>
+  <text x="460" y="358" text-anchor="middle" font-size="12" fill="#1565C0">Anti-Leakage Features · :8083</text>
+
+  <!-- 4. yield-forecast-service -->
+  <rect x="330" y="398" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="427" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">yield-forecast-service</text>
+  <text x="460" y="448" text-anchor="middle" font-size="12" fill="#1565C0">Async 202 Jobs · :8084</text>
+
+  <!-- 5. harvest-planning-service -->
+  <rect x="330" y="488" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="517" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">harvest-planning-service</text>
+  <text x="460" y="538" text-anchor="middle" font-size="12" fill="#1565C0">Scenarios &amp; Gaps · :8085</text>
+
+  <!-- 6. notification-service -->
+  <rect x="330" y="578" width="260" height="68" rx="8" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="460" y="607" text-anchor="middle" font-size="15" font-weight="700" fill="#0D47A1">notification-service</text>
+  <text x="460" y="628" text-anchor="middle" font-size="12" fill="#1565C0">Alerts &amp; MailHog · :8086</text>
+
+  <!-- ==================== COLUMN 3: EVENT BUS & ML WORKER ==================== -->
+  <!-- RabbitMQ Event Bus -->
+  <rect x="695" y="195" width="265" height="96" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="827" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#BF360C">RabbitMQ Event Bus</text>
+  <text x="827" y="254" text-anchor="middle" font-size="12" fill="#E65100">olive.events + olive.dlq</text>
+  <text x="827" y="274" text-anchor="middle" font-size="12" fill="#E65100">AMQP · :5672 / :15672</text>
+
+  <!-- Python FastAPI ML Worker -->
+  <rect x="695" y="385" width="265" height="106" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="827" y="421" text-anchor="middle" font-size="15" font-weight="700" fill="#BF360C">Python FastAPI ML Worker</text>
+  <text x="827" y="443" text-anchor="middle" font-size="12" fill="#E65100">CatBoost · CQR · SHAP · COG</text>
+  <text x="827" y="464" text-anchor="middle" font-size="12" fill="#E65100">yield-ml-worker · :8090</text>
+
+  <!-- Control Plane: Eureka & Config -->
+  <rect x="695" y="565" width="125" height="68" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="757" y="594" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Eureka</text>
+  <text x="757" y="614" text-anchor="middle" font-size="12" fill="#455A64">Discovery · :8761</text>
+
+  <rect x="835" y="565" width="125" height="68" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="897" y="594" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Config</text>
+  <text x="897" y="614" text-anchor="middle" font-size="12" fill="#455A64">Server · :8888</text>
+
+  <!-- ==================== COLUMN 4: DATA STORES & EXTERNAL EO ==================== -->
+  <!-- PostGIS Cylinder -->
+  <g>
+    <path d="M1070,152 L1070,210 A105,12 0 0,0 1280,210 L1280,152" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+    <ellipse cx="1175" cy="152" rx="105" ry="12" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+    <text x="1175" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">PostGIS DB</text>
+    <text x="1175" y="201" text-anchor="middle" font-size="12" fill="#455A64">farm_db · EPSG:4326</text>
+  </g>
+
+  <!-- 5 PostgreSQL DBs Cylinder -->
+  <g>
+    <path d="M1070,262 L1070,326 A105,12 0 0,0 1280,326 L1280,262" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+    <ellipse cx="1175" cy="262" rx="105" ry="12" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+    <text x="1175" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">5× PostgreSQL</text>
+    <text x="1175" y="314" text-anchor="middle" font-size="12" fill="#455A64">harvest · feature · forecast · plan · notif</text>
+  </g>
+
+  <!-- MinIO / MLflow Cylinder -->
+  <g>
+    <path d="M1070,388 L1070,452 A105,12 0 0,0 1280,452 L1280,388" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+    <ellipse cx="1175" cy="388" rx="105" ry="12" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+    <text x="1175" y="420" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">MinIO / MLflow</text>
+    <text x="1175" y="440" text-anchor="middle" font-size="12" fill="#455A64">S3 :9000 · Registry :5000</text>
+  </g>
+
+  <!-- External EO APIs -->
+  <rect x="1335" y="160" width="205" height="64" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="1437" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">NASA POWER</text>
+  <text x="1437" y="208" text-anchor="middle" font-size="12" fill="#455A64">Climate Time Series</text>
+
+  <rect x="1335" y="254" width="205" height="64" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="1437" y="282" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Sentinel-2 L2A</text>
+  <text x="1437" y="302" text-anchor="middle" font-size="12" fill="#455A64">STAC · NDVI / NDMI COG</text>
+
+  <rect x="1335" y="348" width="205" height="64" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="1437" y="376" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">FAO WaPOR v3</text>
+  <text x="1437" y="396" text-anchor="middle" font-size="12" fill="#455A64">L2-AETI-D Evapotransp.</text>
+
+  <!-- ==================== ORTHOGONAL CONNECTORS ==================== -->
+  <!-- Clients -> Gateway -->
+  <path d="M145,203 L145,230" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <path d="M145,298 L145,365" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="155" y="336" font-size="11" font-weight="600" fill="#333333">HTTP / JWT</text>
+
+  <!-- Gateway -> Redis & Keycloak -->
+  <path d="M145,449 L145,515" stroke="#546E7A" stroke-width="1.8" fill="none" marker-end="url(#arrow-muted)"/>
+  <path d="M50,407 L38,407 L38,636 L50,636" stroke="#546E7A" stroke-width="1.8" fill="none" marker-end="url(#arrow-muted)"/>
+
+  <!-- Gateway -> 6 Domain Services Bus -->
+  <path d="M240,407 L292,407" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <path d="M292,162 L292,612" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <path d="M292,162 L330,162" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M292,252 L330,252" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M292,342 L330,342" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M292,432 L330,432" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M292,522 L330,522" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M292,612 L330,612" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="266" y="399" text-anchor="middle" font-size="11" font-weight="600" fill="#333333">REST</text>
+
+  <!-- Domain Services -> RabbitMQ Bus -->
+  <path d="M590,252 L642,252 L642,243 L695,243" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M590,432 L642,432 L642,243" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <path d="M590,522 L642,522 L642,432" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <path d="M590,612 L642,612 L642,522" stroke="#333333" stroke-width="1.8" fill="none"/>
+  <text x="642" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#333333">AMQP</text>
+
+  <!-- RabbitMQ <-> ML Worker -->
+  <path d="M827,291 L827,385" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="837" y="342" font-size="11" font-weight="600" fill="#333333">AMQP</text>
+
+  <!-- yield-feature-service -> ML Worker (sync REST /earth-obs) -->
+  <path d="M590,342 L672,342 L672,418 L695,418" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="632" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#333333">REST</text>
+
+  <!-- Domain Services -> PostGIS & PostgreSQL -->
+  <path d="M590,162 L1070,162" stroke="#546E7A" stroke-width="1.8" fill="none" marker-end="url(#arrow-muted)"/>
+  <path d="M1012,162 L1012,294 L1070,294" stroke="#546E7A" stroke-width="1.8" fill="none" marker-end="url(#arrow-muted)"/>
+
+  <!-- ML Worker -> MinIO / MLflow -->
+  <path d="M960,422 L1070,422" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- ML Worker -> External EO APIs -->
+  <path d="M960,470 L1310,470 L1310,192 L1335,192" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1310,286 L1335,286" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1310,380 L1335,380" stroke="#333333" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+  <text x="1220" y="463" text-anchor="middle" font-size="11" font-weight="600" fill="#333333">STAC / COG</text>
+
+  <!-- ==================== BOTTOM BAR: OBSERVABILITY & DEVSECOPS ==================== -->
+  <rect x="30" y="742" width="1540" height="72" rx="8" fill="#F5F7FA" stroke="#546E7A" stroke-width="2"/>
+  <text x="800" y="772" text-anchor="middle" font-size="15" font-weight="700" fill="#263238">Observability &amp; DevSecOps</text>
+  <text x="800" y="796" text-anchor="middle" font-size="13" fill="#455A64">Prometheus :9090   |   Grafana :3001   |   Zipkin :9411   |   GitHub Actions &amp; SonarQube Cloud</text>
+
+  <!-- Dashed scrape arrow from Control/Services area to Bottom Bar -->
+  <path d="M800,712 L800,742" stroke="#546E7A" stroke-width="1.6" stroke-dasharray="5,4" fill="none" marker-end="url(#arrow-muted)"/>
+
+  <!-- ==================== 1-LINE LEGEND (BOTTOM RIGHT) ==================== -->
+  <g transform="translate(815, 855)">
+    <rect x="0" y="0" width="16" height="16" rx="3" fill="#E8F5E9" stroke="#2F8D46" stroke-width="1.8"/>
+    <text x="23" y="13" font-size="12" fill="#333333">Client / Gateway</text>
+
+    <rect x="145" y="0" width="16" height="16" rx="3" fill="#E3F2FD" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="168" y="13" font-size="12" fill="#333333">Spring Boot Services</text>
+
+    <rect x="315" y="0" width="16" height="16" rx="3" fill="#FFF3E0" stroke="#E65100" stroke-width="1.8"/>
+    <text x="338" y="13" font-size="12" fill="#333333">RabbitMQ &amp; ML Worker</text>
+
+    <rect x="505" y="0" width="16" height="16" rx="3" fill="#F5F7FA" stroke="#546E7A" stroke-width="1.8"/>
+    <text x="528" y="13" font-size="12" fill="#333333">Data / Control Plane / EO APIs</text>
+  </g>
+</svg>

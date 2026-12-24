@@ -1,0 +1,118 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T00:00:00.000Z" agent="OliveSmart" version="24.7.17" type="device">
+  <diagram id="olivesmart-gfg" name="OliveSmart Architecture">
+    <mxGraphModel dx="1600" dy="920" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="920" background="#FFFFFF">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="OliveSmart (OLV-5) — Event-Driven Microservices Architecture" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=20;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="300" y="16" width="1000" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Polyglot Java 21 / Spring Boot 3.4 + Python 3.11 FastAPI ML Worker + Angular 19 + RabbitMQ + PostGIS" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=12;fontColor=#546E7A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="46" width="1000" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- Column 1: Client & Gateway -->
+        <mxCell id="c_angular" value="&lt;b&gt;Angular 19 SPA&lt;/b&gt;&lt;br&gt;Nginx · :3000" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2F8D46;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="50" y="135" width="190" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_swagger" value="&lt;b&gt;REST / Swagger&lt;/b&gt;&lt;br&gt;OpenAPI v3 Client" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2F8D46;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="50" y="230" width="190" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_gateway" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;Spring Cloud · :8080" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2F8D46;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#1B5E20;" vertex="1" parent="1">
+          <mxGeometry x="50" y="365" width="190" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_redis" value="&lt;b&gt;Redis&lt;/b&gt;&lt;br&gt;Rate Limit · :6379" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="50" y="515" width="190" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_keycloak" value="&lt;b&gt;Keycloak OIDC&lt;/b&gt;&lt;br&gt;JWT / RBAC · :8180" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="50" y="605" width="190" height="62" as="geometry"/>
+        </mxCell>
+
+        <!-- Column 2: 6 Domain Services -->
+        <mxCell id="s_farm" value="&lt;b&gt;farm-service&lt;/b&gt;&lt;br&gt;Parcels &amp; GeoJSON · :8081" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="128" width="260" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_harvest" value="&lt;b&gt;harvest-record-service&lt;/b&gt;&lt;br&gt;Harvest Validation · :8082" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="218" width="260" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_feature" value="&lt;b&gt;yield-feature-service&lt;/b&gt;&lt;br&gt;Anti-Leakage Features · :8083" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="308" width="260" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_forecast" value="&lt;b&gt;yield-forecast-service&lt;/b&gt;&lt;br&gt;Async 202 Jobs · :8084" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="398" width="260" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_plan" value="&lt;b&gt;harvest-planning-service&lt;/b&gt;&lt;br&gt;Scenarios &amp; Gaps · :8085" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="488" width="260" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_notif" value="&lt;b&gt;notification-service&lt;/b&gt;&lt;br&gt;Alerts &amp; MailHog · :8086" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#0D47A1;" vertex="1" parent="1">
+          <mxGeometry x="330" y="578" width="260" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Column 3: RabbitMQ & ML Worker -->
+        <mxCell id="m_rabbit" value="&lt;b&gt;RabbitMQ Event Bus&lt;/b&gt;&lt;br&gt;olive.events + olive.dlq · :5672" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="695" y="195" width="265" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_worker" value="&lt;b&gt;Python FastAPI ML Worker&lt;/b&gt;&lt;br&gt;CatBoost · CQR · SHAP · COG · :8090" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#BF360C;" vertex="1" parent="1">
+          <mxGeometry x="695" y="385" width="265" height="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_eureka" value="&lt;b&gt;Eureka&lt;/b&gt;&lt;br&gt;Discovery · :8761" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="695" y="565" width="125" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_config" value="&lt;b&gt;Config&lt;/b&gt;&lt;br&gt;Server · :8888" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="835" y="565" width="125" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Column 4: Data Stores & External EO -->
+        <mxCell id="d_postgis" value="&lt;b&gt;PostGIS DB&lt;/b&gt;&lt;br&gt;farm_db · EPSG:4326" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="140" width="210" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_pg" value="&lt;b&gt;5× PostgreSQL&lt;/b&gt;&lt;br&gt;harvest · feature · forecast · plan · notif" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="250" width="210" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_minio" value="&lt;b&gt;MinIO / MLflow&lt;/b&gt;&lt;br&gt;S3 :9000 · Registry :5000" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="376" width="210" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_nasa" value="&lt;b&gt;NASA POWER&lt;/b&gt;&lt;br&gt;Climate Time Series" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="160" width="205" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_s2" value="&lt;b&gt;Sentinel-2 L2A&lt;/b&gt;&lt;br&gt;STAC · NDVI / NDMI COG" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="254" width="205" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_wapor" value="&lt;b&gt;FAO WaPOR v3&lt;/b&gt;&lt;br&gt;L2-AETI-D Evapotransp." style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="1335" y="348" width="205" height="64" as="geometry"/>
+        </mxCell>
+
+        <!-- Bottom Bar -->
+        <mxCell id="b_obs" value="&lt;b&gt;Observability &amp; DevSecOps&lt;/b&gt;&lt;br&gt;Prometheus :9090  |  Grafana :3001  |  Zipkin :9411  |  GitHub Actions &amp; SonarQube Cloud" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#546E7A;strokeWidth=2;fontFamily=Segoe UI;fontSize=13;fontColor=#263238;" vertex="1" parent="1">
+          <mxGeometry x="30" y="742" width="1540" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- Orthogonal Connectors -->
+        <mxCell id="e1" value="HTTP / JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="c_swagger" target="c_gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="c_gateway" target="s_forecast">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="AMQP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="s_forecast" target="m_rabbit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="AMQP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;startArrow=block;startFill=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="m_rabbit" target="m_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="REST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="s_feature" target="m_worker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="m_worker" target="d_minio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="STAC / COG" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;strokeWidth=1.8;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="m_worker" target="e_s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
