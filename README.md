@@ -58,9 +58,9 @@
 
 ## Software Architecture
 
-![OliveSmart (OLV-5) Distributed Microservices Reference Architecture](docs/diagrams/fig1_architecture.png)
+![OliveSmart (OLV-5) Microservices Architecture](assets/architecture.svg)
 
-![OliveSmart (OLV-5) BPMN 2.0 Core Process Orchestration](docs/diagrams/fig2_workflow.png)
+![OliveSmart Yield Forecasting & Gap Alert Workflow](assets/workflow.svg)
 
 ### Services & Ports
 
@@ -89,7 +89,7 @@
 - **API Gateway Base URL:** `http://localhost:8080/api`
 - **Domain Services Swagger UI:** `http://localhost:<port>/swagger-ui.html` (`8081`–`8086`)
 
-![Swagger UI — ML Worker Endpoints](docs/screenshots/swagger_ml_endpoints.png)
+![Swagger UI — ML Worker Endpoints](assets/swagger_ml_endpoints.png)
 
 ### Key REST & AMQP Endpoints
 
